@@ -29,5 +29,12 @@ done
 grep -q 'harness: enhance' "$R/templates/omh.config.yaml" || bad "ac3: config template is not enhance's"
 grep -q 'R-B, V-B, V-R' "$R/templates/omh.config.yaml" || bad "ac3: config template missing hard pairs"
 
+# --- init, adapter, stacks ---
+[ -f "$R/init/INIT.md" ] || bad "ac3: missing $R/init/INIT.md"
+[ -f "$R/adapters/DSH.md" ] || bad "ac3: missing $R/adapters/DSH.md"
+[ -f "$R/stacks/README.md" ] || bad "ac3: missing $R/stacks/README.md"
+[ -f "$R/stacks/java.md" ] || bad "ac3: missing $R/stacks/java.md"
+grep -q 'pins_move' "$R/init/INIT.md" || bad "ac3: INIT.md missing the always-human pins gate"
+
 if [ $fail -eq 0 ]; then say "OK: enhance check green"; fi
 exit $fail
