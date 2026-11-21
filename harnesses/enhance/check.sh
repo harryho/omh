@@ -18,5 +18,16 @@ grep -qF 'Roles are configured as `{ provider, model }` pairs. A bare model name
   || bad "core: D5 law line missing from enhance MODELS.md"
 grep -q 'not done' "$R/HARNESS.md" || bad "core: HARNESS.md missing the flow rule ('not done')"
 
+# --- templates exist ---
+for p in TEMPLATE-capability-ledger TEMPLATE-environment-pins TEMPLATE-demo-catalogue \
+         TEMPLATE-traps-ledger TEMPLATE-capability-note TEMPLATE-review-N1 \
+         TEMPLATE-review-N2 TEMPLATE-verify-report TEMPLATE-tranche-close \
+         TEMPLATE-project-rules; do
+  [ -f "$R/templates/$p.md" ] || bad "ac3: missing $R/templates/$p.md"
+done
+[ -f "$R/templates/omh.config.yaml" ] || bad "ac3: missing $R/templates/omh.config.yaml"
+grep -q 'harness: enhance' "$R/templates/omh.config.yaml" || bad "ac3: config template is not enhance's"
+grep -q 'R-B, V-B, V-R' "$R/templates/omh.config.yaml" || bad "ac3: config template missing hard pairs"
+
 if [ $fail -eq 0 ]; then say "OK: enhance check green"; fi
 exit $fail
