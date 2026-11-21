@@ -31,6 +31,23 @@ Three disciplines hold the contract:
   tranche must keep green. Anything slow, flaky, or environmental lives in a slow suite
   outside it — never inside, never silently.
 
+## The input contract — what an upgrade hands over
+
+When the loop starts because an `upgrade` just shipped, the close note's **modernize
+handoff** section (upgrade close template §6) seeds the ledgers directly:
+
+| Upgrade close artifact | Lands as |
+|---|---|
+| the probe suite (golden-master rows + the one command that runs them) | **behavior pins** in the baseline report — L1 oracle pins already exist; the first tranche proves they run on this repo, not rewrites them |
+| minor deviations, observed defects, hazards recorded-not-fixed | the **findings ledger**, each with its census-row trace |
+| walkthrough rows closed as not-exercised | early tranche candidates, costed against the ladder |
+| build-script / launcher / environment scars | the **traps ledger**, written while the scar is fresh |
+| the close review's ordered modernization list | the tranche queue |
+
+A modernize that starts from an upgrade close does not begin from zero — it begins from a
+run that already pinned 42 behaviours and paid for its traps. Ignoring the handoff is how
+the same trap gets bought twice.
+
 ## The ladder — the menu of tranches
 
 The rungs are ordered not by dependency but by cost of regret: rung L0 is the cheapest thing
