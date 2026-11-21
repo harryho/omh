@@ -51,3 +51,25 @@ output.
 A contract row with no carrying mechanism blocks the plan (R pass 1, mapping audit). The
 mechanism comes from the project's stack policy (`stacks/<policy>.md`). The
 the shipped-output audit checks these rows against the output, not just the outputs themselves.
+### Format-load-bearing identifiers
+
+Identifiers the *file formats* encode, not just the code: serialized class names, package
+names, file extensions, resource keys. Renaming any of them silently orphans every file the
+original ever wrote. Each one is a row; each row's disposition is **verbatim** unless the
+human decides a migration.
+
+| id | Identifier | Where the format encodes it | Disposition |
+|---|---|---|---|
+| F-1 | <e.g. a package name stored in serialized documents> | <file format + read/write site> | verbatim |
+| F-2 | <e.g. a file extension the open/save dialogs filter on> | <where> | verbatim |
+
+### Vendored source trees
+
+Third-party source vendored into the tree is a redistribution, not a dependency: it carries a
+license obligation into this project's license. One row per vendored tree; the census is not
+approved while any row lacks its license answer.
+
+| id | Vendored tree | Upstream + version | License | License file + provenance in tree | Modified? |
+|---|---|---|---|---|---|
+| V-1 | <path> | <upstream, version, date> | <SPDX> | <yes — where / **no — blocks approval**> | <as-received / what changed> |
+

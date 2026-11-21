@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check.sh — upgrade harness gates (v0.1.0).
+# check.sh — upgrade harness gates (v0.1.2).
 # Run from repo root. Family-level structure is gated by tools/check-family.sh.
 set -u
 cd "$(dirname "$0")/../.." || exit 1   # repo root
@@ -32,7 +32,7 @@ for p in \
   "$R/examples/stockplot/close-upg-1.md"; do
   [ -f "$p" ] || bad "ac3: missing $p"
 done
-grep -q "v0.1.1" "$R/VERSION" || bad "ac3: upgrade VERSION is not v0.1.1"
+grep -q "v0.1.2" "$R/VERSION" || bad "ac3: upgrade VERSION is not v0.1.2"
 
 # --- AC-4: law markers ---
 grep -qF 'Roles are configured as `{ provider, model }` pairs. A bare model name is rejected at' "$R/MODELS.md" \
@@ -59,6 +59,23 @@ grep -q 'Input-contract check' "$R/templates/TEMPLATE-footprint-audit.md" || bad
 grep -q 'Stack policies' "$R/HARNESS.md" || bad "ac4: HARNESS.md missing the stack-policy seam"
 grep -q 'stack.policy' "$R/HARNESS.md" || bad "ac4: HARNESS.md missing the stack.policy selector"
 grep -q 'stack.policy' "$R/init/INIT.md" || bad "ac4: INIT.md missing the stack-policy question"
+
+# --- v0.1.2: run-hardened law (rml-studio run review, notes/rml-studio-run-review-2026-11-21.md) ---
+grep -q 'Diagnosis timebox' "$R/HARNESS.md" || bad "v012: HARNESS.md missing the diagnosis timebox"
+grep -q 'Worktree discipline' "$R/HARNESS.md" || bad "v012: HARNESS.md missing worktree discipline"
+grep -q 'platform matrix' "$R/HARNESS.md" || bad "v012: HARNESS.md missing the platform matrix"
+grep -q 'recorded, not absorbed' "$R/HARNESS.md" || bad "v012: HARNESS.md missing bounded-E2 mechanics"
+grep -q '## 9. Windows build-script and launcher hazards' "$R/stacks/java.md" || bad "v012: java.md missing the Windows hazards section"
+grep -q '## 10. Probes that need an external engine' "$R/stacks/java.md" || bad "v012: java.md missing the engine-probe section"
+grep -q 'Format-load-bearing identifiers' "$R/templates/TEMPLATE-parity-census.md" || bad "v012: census template missing format-load-bearing identifiers"
+grep -q 'Vendored source trees' "$R/templates/TEMPLATE-parity-census.md" || bad "v012: census template missing vendored-source rows"
+grep -q 'Modernize handoff' "$R/templates/TEMPLATE-close-note.md" || bad "v012: close template missing the modernize handoff"
+grep -q 'Platform matrix' "$R/templates/TEMPLATE-design.md" || bad "v012: design template missing the platform matrix"
+grep -q 'Diagnosis timebox' "$R/templates/TEMPLATE-project-rules.md" || bad "v012: project-rules missing the diagnosis timebox"
+grep -q 'Worktree discipline' "$R/templates/TEMPLATE-project-rules.md" || bad "v012: project-rules missing worktree discipline"
+grep -q 'platform matrix' "$R/init/INIT.md" || bad "v012: INIT.md missing the platform-matrix question"
+grep -q 'external engine' "$R/init/INIT.md" || bad "v012: INIT.md missing the engine question"
+grep -q 'vendor any third-party' "$R/init/INIT.md" || bad "v012: INIT.md missing the vendored-source question"
 
 # --- law: ROLES.md must include the Intake section, one drifted-checkable row per role ---
 grep -q '## Intake' "$R/ROLES.md" || bad "ac4: ROLES.md missing the Intake section"

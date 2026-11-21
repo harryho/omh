@@ -15,6 +15,12 @@ Ask: "What is this project called?" → `<name>`; used in `omh.config.yaml` and 
 
 Ask: "What is being upgraded, from what to what?" → the app/system name, current stack, target
 LTS/runtime; free text, e.g. "Electron 28 desktop app (Node 20)" → "Electron 33 (Node 22)".
+
+Then the **platform matrix** — asking now is cheaper than a scope exception in week two:
+"What OSes must the result run on, which one is the shipping platform, and which one carries
+the machine evidence (probes, gates)?" Record all three; the design restates them, and
+building on a non-backbone platform waits for its toolchain preflight (pinned versions, PATH
+traps, human-authorised installs).
 Goes to config `stack.from` / `stack.to`.
 
 Then: "Which stack policy applies?" → the technology family the project is built on. Shipped
@@ -24,6 +30,15 @@ policy document instead. Goes to config `stack.policy`.
 The policy is what tells the roles how this stack carries inputs, what its built units are, how
 it ships, and what breaks when it is upgraded — so it is settled up front, not improvised
 mid-run.
+
+Ask also: "Do the app's tests or probes need a live external engine (database, statistics
+runtime, broker, interpreter)?" If yes, note the engine and its library-path mechanism now —
+the plan's verification section will need the convention that keeps the plain build
+engine-free while CI still runs the full suite.
+
+And: "Does the tree vendor any third-party **source** (not jars)?" If yes, each tree needs a
+license answer before the census is approved — vendoring source is redistribution, and the
+license file must travel with it.
 
 ## 3. Source contract + inventory location
 

@@ -135,3 +135,40 @@ cover:
 
 Record each hazard you check in the census with its disposition — a hazard not checked is a
 parity assumption, and parity assumptions are what this harness exists to eliminate.
+
+## 9. Windows build-script and launcher hazards (observed)
+
+Paid for in a real desktop-upgrade run; each row is a trap that cost hours, not theory.
+A Windows build script is part of the declared footprint: its commands are declared, their
+exit codes checked, and the script itself committed with CRLF preserved by `.gitattributes`.
+
+| Hazard | What breaks | Check |
+|---|---|---|
+| Nested `.cmd` without `call` | a batch invoking another `.cmd` (e.g. `mvn.cmd`) transfers control and never returns — the outer batch silently ends mid-script | every nested batch invocation is `call <script>`; smoke-test the whole script, not one line |
+| Batch labels need CRLF | `cannot find the batch label` after editing a `.bat`/`.cmd` with LF endings | `.gitattributes` pins `*.bat`/`*.cmd` to CRLF; verify after any scripted edit of the script |
+| Silent death after a stage-dir `rmdir` | later steps copy from a directory an earlier step just deleted; `\|\| exit /b 1` exits without a message | every build command carries an explicit error branch; the script's last line prints a success marker the smoke record greps for |
+| `jpackage --input` staging | files under `--input` land in the image's `app/` subdirectory, not the image root — anything the launcher expects beside the executable needs a post-stage copy | after packaging, assert the image root contains every side-car the launcher resolves |
+| Process-CWD resolution | anything loaded via the process CWD (config files, themes, `new File("")` app roots) differs between `java -jar`, an IDE, and the jpackage launcher | resolve the application root from the jar's `CodeSource` (hopping up from `app/` build dirs), with an env-var override and CWD as the last fallback |
+| Stdout is invisible | a GUI app launched from an image has no console — `System.out` diagnostics vanish, and run failures become undebuggable | file-backed logging lands in milestone 1, not as a later fix; a run failure must always leave a log |
+| Host toolchain drift | the global `JAVA_HOME`/`java` on PATH is an older JDK than the target; builds quietly compile under the wrong version | every build script pins and echoes the toolchain version; the smoke record captures the version line |
+| Orphaned engine processes | a failed probe run leaves background service processes (database, Rserve, message broker) holding ports; the next run hangs on connect with no error | kill orphans before diagnosing a hang; the probe harness owns its service lifecycle end-to-end |
+
+## 10. Probes that need an external engine
+
+Census `probe` rows that require a live engine (R, a database, a message broker, a Python
+runtime) need a convention, or they silently stop running:
+
+- **Name them out of the unit-test set** (e.g. a `*ProbeIT` suffix Maven surefire never
+  matches) so the plain build stays engine-free — a build that needs a live engine to compile
+  tests will be skipped by everyone.
+- **Bind them to `verify`** with the failsafe (Gradle: integration-test) plugin so one
+  command runs the whole golden-master suite; skip locally with the standard flag
+  (`-DskipITs`), never by renaming.
+- **Pin the engine's library path in the pipeline** (e.g. `R_LIBS_USER`): the install step
+  and the probe run must share one explicit library path, or the probes pass on one machine
+  and fail on another with a silently wrong dependency set.
+- **Guards assert the invariant, not the environment**: a probe guard that asserts a
+  machine-specific path name (a directory called `baseline`) passes on the evidence machine
+  and lies everywhere else — assert the *package resolves*, not where it lives.
+- **Golden masters are recorded, then re-run**: the era-recorded values are the oracle; the
+  suite re-runs against them on every platform the platform matrix names.

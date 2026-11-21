@@ -52,6 +52,19 @@ Each AC is marked **machine-half** (command-provable, lands in the verification 
 <Feature work, modernization, resurrection of dead-in-source capabilities, CI, automated tests
 where none exist — each named as a possible follow-up, not silently dropped.>
 
+## 7b. Platform matrix
+
+Decided here, not discovered mid-run — adding a platform after the plan is a scope exception,
+not a drift:
+
+| Platform | Role | Toolchain (pinned versions) | Evidence kind |
+|---|---|---|---|
+| <os/version> | shipping / target / evidence backbone | <e.g. JDK 25.0.1, R 4.6.2, Maven 3.10.0> | machine probes / walkthrough |
+
+PATH and toolchain traps on the shipping platform (a global `JAVA_HOME` older than the
+target, shells that resolve a different interpreter) are recorded here with the preflight
+step that neutralises them.
+
 ## 8. Roles and routes
 
 | Role | Context | Provider · Model | Produces |

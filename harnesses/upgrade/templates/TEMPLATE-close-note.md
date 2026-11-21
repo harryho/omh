@@ -59,6 +59,21 @@ functionality — which, and why.>
 
 ≤10 lines: what shipped, what proved it, what is unverified, what is next.
 
+## 6. Modernize handoff
+
+The upgrade ships once; the engineering floor it left behind is the next loop's starting
+state. This section seeds a `modernize` run so nothing here has to be rediscovered:
+
+- **Behavior pins** — the probe suite, as standing pins: where it lives, the one command that
+  runs it, and which engine each row needs.
+- **Findings ledger seed** — every minor deviation, observed defect, and hazard from the run
+  that was recorded rather than fixed, each with its census-row trace.
+- **Walkthrough deferrals** — census rows closed as not-exercised, with what exercising them
+  would take.
+- **Traps** — build-script, launcher, and environment scars this stack bit with (the raw
+  material for the modernize traps ledger).
+- **Roadmap** — the ordered modernization list the close review produced, if any.
+
 ## 6. Human decisions (recorded)
 
 <Close approval, walkthrough session date, any safe-default/new-functionality call.>

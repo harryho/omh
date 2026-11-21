@@ -35,6 +35,11 @@ and where the work clone lives>
 6. Label non-obvious claims Verified or Inferred.
 7. <Only when `vendoring: ignore`: the playbook is not in git — vendor it at the pinned
    `harness_version` before the first phase of a milestone.>
+8. Diagnosis timebox: an intermittent or environmental failure gets 15 minutes / ≤3
+   experiments, then report-and-block. A diagnosis that outlives its timebox escalates —
+   it does not continue by momentum.
+9. Worktree discipline: never `git reset` in the worktree (recovery is reflog archaeology);
+   stage explicit paths only — `git add <paths>`, never `-A` or `.`.
 
 ## Current state
 
