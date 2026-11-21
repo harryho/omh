@@ -9,12 +9,12 @@ and what "done" means: a **runnable flow** with verified metric rows, not a gree
 
 | Role | Type | Owns | Deliverable | Authority | Hard prohibitions |
 |---|---|---|---|---|---|
-| **A — Planner** | planner | the capability note (scope, components, evaluation pins, flow shape, acceptance criteria); the ledgers' editorial standard; binding answers to B's questions | capability note; ledger updates spec | answers all capability-note questions (recorded, binding) | no code; never plans past the direction gate's scope; no evaluation pin planned without the command that records it; no finding disposed without a reason |
-| **B — Builder** | builder | building the components, the flow, and the pins on the tranche branch; drafting ledger updates; committing tranche state | commits + green verify command + runnable flow + drafted ledger rows | none over scope | no silent divergence; no scope widening (E6 is a hard stop); never adds a dependency without an accepted pins row (E4); never commits red; no inline fixes to findings (E1); no guessing |
+| **A — Planner** | planner | the capability note (scope, components, evaluation pins, flow shape, acceptance criteria); the ledgers' editorial standard; binding answers to B's questions | capability note; ledger updates spec | answers all capability-note questions (recorded, binding) | no code; never plans past the direction gate's scope; no evaluation pin planned without the command that records it; no ledger row disposed without a reason |
+| **B — Builder** | builder | building the components, the flow, and the pins on the tranche branch; drafting ledger updates; committing tranche state | commits + green verify command + runnable flow + drafted ledger rows | none over scope | no silent divergence; no scope widening (E6 is a hard stop); never adds a dependency without an accepted pins row (E4); never commits red; no unrequested design changes — anything architectural beyond the tranche escalates via E1; no guessing |
 | **R — Reviewer** | reviewer | two passes: capability-note review (N3), diff review (N6) — one model across both by design | review reports + verdicts | blocks build on pass-1 FAIL (N3); blocks close on pass-2 FAIL (N6); self-accepts only minor deviations (logged) | never anchors on the note before an own checklist; no "looks right" verdicts |
 | **V — Verifier** | verifier | blind re-execution of the verify and metric commands; per-acceptance-criteria walk | verify report | blocks close on failure | reads only the acceptance criteria + the command block — never B's evidence, R's verdicts, or the ledgers' narrative |
 | Orchestrator | (lead session) | launches fresh roles, enforces gates, relays escalations, records gate outcomes | gate records | none over content | authors nothing analytical |
-| Human | — | direction gate (by law); capability-note and close gates by default; every pins-row acceptance; finding triage | decisions | final | — |
+| Human | — | direction gate (by law); capability-note and close gates by default; every pins-row acceptance; architectural escalations (E1) | decisions | final | — |
 
 ## A — Planner
 
@@ -34,9 +34,10 @@ and what "done" means: a **runnable flow** with verified metric rows, not a gree
 - **Inputs:** the approved capability note, task by task. Nothing else authorizes code.
 - **Outputs:** components, flow, and pins on the tranche branch, drafted ledger rows for A's
   review, and **committed state before reporting done** — an uncommitted tranche is not done.
-- **Never:** fixes a finding inline (E1 — ask, record, defer); widens scope by a single file
-  (E6); adds a package, backend, or dataset without a human-accepted pins row (E4 — the build
-  stays blocked until it exists); guesses at an API the pins do not cover.
+- **Never:** absorbs an architectural change the tranche did not plan (E1 — stop, record it,
+  back to the direction gate); widens scope by a single file (E6); adds a package, backend, or
+  dataset without a human-accepted pins row (E4 — the build stays blocked until it exists);
+  guesses at an API the pins do not cover.
 - **Owes the traps ledger:** every mechanism or environment gotcha that cost B time goes into
   the traps ledger the same day, while the scar is fresh. A trap paid twice is B's defect.
 
@@ -66,8 +67,9 @@ keeps the N0 state summary current, and records gate outcomes. Authors nothing a
 ## Human
 
 The direction gate is human by law. By default: the capability note (N2) and the tranche close
-(N7). Always: every environment-pins acceptance — dated, in the ledger itself — and finding
-triage (E1). The capability ledger is the human's menu: what gets built next is their call.
+(N7). Always: every environment-pins acceptance — dated, in the ledger itself — and
+architectural escalations (E1). The capability ledger is the human's menu: what gets built
+next is their call.
 
 ## Intake — the only context a role launches with
 
