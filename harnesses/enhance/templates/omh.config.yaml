@@ -9,7 +9,7 @@ source_contract:
   ledgers: notes/enhance/      # capability + pins + catalogue + traps live here
 stack:
   runtime: <current runtime>   # free text — enhance runs on what is
-  policy: java                 # stack policy id — see stacks/README.md
+  policy: java                 # stack policy id — see stacks/README.md (java)
 baseline:
   verify_command: "<the one primary gate command>"
   verify_budget: "<recorded duration budget, or 'unrecorded — first verify run records it'>"
@@ -30,10 +30,10 @@ escalations:                   # hard stops in every mode; edit only with a date
   - tolerance-proposed         # E7 — seed/tolerance change is a spec amendment by A, never silent
 preset: balanced               # model preset: max-diversity | balanced | budget (harness MODELS.md)
 roles:                         # one line per role — validate-config.sh parses exactly this shape
-  A: { provider: zai-anthropic, model: glm-5.3-flash, type: planner }
+  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
   B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
-  R: { provider: mimo, model: mimo-v2.6-flash, type: reviewer }
-  V: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash, type: verifier }
+  R: { provider: mimo, model: mimo-v2.6-pro, type: reviewer }
+  V: { provider: kimi, model: kimi-k2.7-code, type: verifier }
 independence: R-B, V-B, V-R    # the three-vendor law — hard pairs, validator-enforced
 verification:                  # the verify command plus every metric command V re-runs blind
   - "<command>"

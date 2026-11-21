@@ -10,7 +10,7 @@ scope — a directory is not a scope. R pass 1 judges it at N3; nothing builds b
 |---|---|
 | **Role** | A · `<provider>` · `<model>` · <date> |
 | **Tranche** | ENH-<n> — <one line: the capability this tranche lands, and why now> |
-| **Rungs** | <ladder rungs in scope, e.g. C0 + C1 + C2 + C3 + C4 + C6> |
+| **Rungs** | <ladder rungs in scope, e.g. C0 + C1 + C2 + C3 + C4 + C6 — include C5 when environment changes are proposed> |
 | **Ledgers as they stand** | <links — A read them first; a capability that duplicates a built row is a defect> |
 
 ## Direction

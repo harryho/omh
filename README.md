@@ -11,15 +11,18 @@ differ between loops.
 
 ## Start here
 
-1. **Pick a harness** from the table below — `rewrite`, `upgrade` and `modernize` today.
+1. **Pick a harness** from the table below — `rewrite`, `upgrade`, `modernize` and
+   `enhance` today.
 2. **Open its README** — [`harnesses/rewrite/README.md`](harnesses/rewrite/README.md),
-   [`harnesses/upgrade/README.md`](harnesses/upgrade/README.md) or
-   [`harnesses/modernize/README.md`](harnesses/modernize/README.md) — for the
+   [`harnesses/upgrade/README.md`](harnesses/upgrade/README.md),
+   [`harnesses/modernize/README.md`](harnesses/modernize/README.md) or
+   [`harnesses/enhance/README.md`](harnesses/enhance/README.md) — for the
    loop and who does what.
 3. **Adopt it in a target repo:** an agent runs the harness's `init/INIT.md`
    ([rewrite](harnesses/rewrite/init/INIT.md) ·
    [upgrade](harnesses/upgrade/init/INIT.md) ·
-   [modernize](harnesses/modernize/init/INIT.md)), answers a short
+   [modernize](harnesses/modernize/init/INIT.md) ·
+   [enhance](harnesses/enhance/init/INIT.md)), answers a short
    questionnaire, and scaffolds `omh.config.yaml`, the notes tree, and a flat vendored copy at
    `omh/`. The copy is committed or gitignored (`vendoring: commit | ignore`, default
    **ignore**) — either way the version pin stays committed, so the record of which process
