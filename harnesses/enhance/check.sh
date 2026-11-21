@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# check.sh — enhance harness gates (v0.1.0).
+# Run from repo root. Family-level structure is gated by tools/check-family.sh.
+set -u
+cd "$(dirname "$0")/../.." || exit 1
+R=harnesses/enhance
+fail=0
+say() { printf '%s\n' "$*"; }
+bad() { say "FAIL $*"; fail=1; }
+
+# --- core deliverables exist ---
+for p in "$R/HARNESS.md" "$R/ROLES.md" "$R/README.md" "$R/MODELS.md" "$R/VERSION"; do
+  [ -f "$p" ] || bad "core: missing $p"
+done
+grep -q '^v0.1.0$' "$R/VERSION" || bad "core: VERSION is not v0.1.0"
+grep -q 'human by law' "$R/HARNESS.md" || bad "core: HARNESS.md missing 'human by law' (direction gate)"
+grep -qF 'Roles are configured as `{ provider, model }` pairs. A bare model name is rejected at' "$R/MODELS.md" \
+  || bad "core: D5 law line missing from enhance MODELS.md"
+grep -q 'not done' "$R/HARNESS.md" || bad "core: HARNESS.md missing the flow rule ('not done')"
+
+if [ $fail -eq 0 ]; then say "OK: enhance check green"; fi
+exit $fail
