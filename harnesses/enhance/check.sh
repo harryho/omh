@@ -36,5 +36,15 @@ grep -q 'R-B, V-B, V-R' "$R/templates/omh.config.yaml" || bad "ac3: config templ
 [ -f "$R/stacks/java.md" ] || bad "ac3: missing $R/stacks/java.md"
 grep -q 'pins_move' "$R/init/INIT.md" || bad "ac3: INIT.md missing the always-human pins gate"
 
+# --- worked example ---
+for p in omh.config.yaml capability-ledger.md environment-pins.md demo-catalogue.md \
+         traps-ledger.md capability-note-fcp-1.md capability-note-fcp-1-r2.md \
+         review-n1-plan-fcp-1.md review-n2-diff-fcp-1.md verify-report-fcp-1.md \
+         tranche-close-fcp-1.md; do
+  [ -f "$R/examples/stockplot/$p" ] || bad "ac3: missing $R/examples/stockplot/$p"
+done
+grep -q 'FAIL' "$R/examples/stockplot/review-n1-plan-fcp-1.md" || bad "ac3: example lost its honest FAIL"
+grep -q 'verified' "$R/examples/stockplot/capability-ledger.md" || bad "ac3: example ledger never reaches verified"
+
 if [ $fail -eq 0 ]; then say "OK: enhance check green"; fi
 exit $fail

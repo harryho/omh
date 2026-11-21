@@ -1,0 +1,41 @@
+# omh.config.yaml — StockPlot harness configuration (schema v3)
+omh: v3
+harness: enhance               # extend an existing app with new capabilities in place
+harness_version: v0.1.0        # the vendored playbook's version — the COMMITTED pin; must match omh/VERSION
+vendoring: ignore              # ignore | commit — whether the vendored omh/ copy is in git (default: ignore)
+project: stockplot
+source_contract:
+  kind: existing-tests         # existing-tests | legacy-app — what the capability tranches build on
+  ledgers: notes/enhance/      # capability + pins + catalogue + traps live here
+stack:
+  runtime: "Java 17 desktop app (Swing, Maven)"
+  policy: java                 # stack policy id — see stacks/README.md
+baseline:
+  verify_command: "mvn -q -B verify"
+  verify_budget: "22 s"
+  rungs: [C0, C1, C2, C3, C4, C5, C6]  # rungs in scope for the current tranche (ladder C0–C6 in HARNESS.md)
+  slow_suites: []              # deliberately outside the primary gate: [{ name, command, cadence }]
+gates:                         # direction is human by law; pins_move is human always — neither settable
+  capability_note: human
+  close: human
+escalations:                   # hard stops in every mode; edit only with a dated register entry
+  - blocking-decision
+  - fail-after-one-fix-round
+  - architecture-smuggled      # E1 — back to the direction gate; never smuggled into the build
+  - oracle-missing             # E2 — pin against recorded reference values, else ship visibly unverified
+  - metric-unrecordable        # E3 — explicit empty slot + compensating check
+  - pins-move-proposed         # E4 — dated human acceptance, or the build stays red
+  - verify-mismatch            # E5 — FAIL back to N4; the mismatch goes to the traps ledger
+  - scope-drift                # E6 — hard stop; unwind to the declared scope
+  - tolerance-proposed         # E7 — seed/tolerance change is a spec amendment by A, never silent
+preset: balanced               # model preset: max-diversity | balanced | budget (harness MODELS.md)
+roles:                         # one line per role — validate-config.sh parses exactly this shape
+  A: { provider: zai-anthropic, model: glm-5.3-flash, type: planner }
+  B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
+  R: { provider: mimo, model: mimo-v2.6-flash, type: reviewer }
+  V: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash, type: verifier }
+independence: R-B, V-B, V-R    # the three-vendor law — hard pairs, validator-enforced
+verification:                  # the verify command plus every metric command V re-runs blind
+  - "mvn -q -B verify"
+  - "mvn -q -B verify -Dit.test=MAForecastIT"
+ledger: true                   # stamp role + provider + model in every produced doc header

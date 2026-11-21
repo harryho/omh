@@ -53,6 +53,7 @@ the new surfaces are unbaselined — modernize's queue starts there.
 | Adoption questionnaire | `init/INIT.md` |
 | Launching roles on a specific runtime | `adapters/` |
 | Worked example (one fictional tranche end to end) | `examples/` |
+| Worked example (fictional Java Swing charting app, tranche FCP-1: C0–C6, with an honest review FAIL) | examples/stockplot/ |
 
 ## Stack policies — why the harness is not stack-specific
 
