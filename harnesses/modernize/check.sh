@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check.sh — modernize harness gates (v0.1.0).
+# check.sh — modernize harness gates (v0.1.1).
 # Run from repo root. Family-level structure is gated by tools/check-family.sh.
 set -u
 cd "$(dirname "$0")/../.." || exit 1   # repo root
@@ -32,7 +32,7 @@ for p in \
   "$R/examples/stockpad/tranche-close-mod-1.md"; do
   [ -f "$p" ] || bad "ac3: missing $p"
 done
-grep -q "v0.1.0" "$R/VERSION" || bad "ac3: modernize VERSION is not v0.1.0"
+grep -q "v0.1.1" "$R/VERSION" || bad "ac3: modernize VERSION is not v0.1.1"
 
 # --- AC-4: law markers ---
 grep -qF 'Roles are configured as `{ provider, model }` pairs. A bare model name is rejected at' "$R/MODELS.md" \
