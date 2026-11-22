@@ -62,6 +62,7 @@ the close record seeds the next member's capability ledger: create's contract en
 | Templates: intent brief, options dossier, jury scorecard, decision record, spec, plan, reviews, test report, close note, inventory, repo-birth checklist, handoff note, config | `templates/` |
 | Adoption questionnaire — stack-free by law | `init/INIT.md` |
 | Launching roles on a specific runtime | `adapters/` |
+| Skill wrapper + shared validator (family root; vendored flat) | `skill/`, `tools/` |
 | Worked example (fictional genesis end to end, with an honest review FAIL) | `examples/trailmark/` |
 
 ## Model presets
