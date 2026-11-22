@@ -1,0 +1,107 @@
+# ROLES — who owns what, and what each role may never do
+
+Five family roles plus a three-seat design jury, an orchestrator, and a human. Letters are
+create's composition of the family types: A planner, B builder, C/D reviewers, E verifier, and
+J1–J3 reviewers in the design phase only — no letter carries two intakes. Every document header
+records role · provider · model · date — accountability is per document, not per project.
+
+| Role | Type | Owns | Deliverable | Authority | Hard prohibitions |
+|---|---|---|---|---|---|
+| **A — Architect** | planner | intent brief, option field + dossier synthesis, spec, plan; binding answers | those four artifacts + recorded answers | none over the decision gate | no code; no single-winner recommendation; no option authored with knowledge of another option; no stack named before G4 |
+| **B — Builder** | builder | repo birth and milestone builds, test-first, commit per task | commits + green verification | none over scope | no silent divergence; never commits red; no guessing |
+| **C — Reviewer** | reviewer | spec review (G5.5), plan review (G6.5) | review reports + verdicts | blocks plan/build on FAIL | never anchors on the artifact before an own checklist; no "looks right" verdicts |
+| **D — Reviewer** | reviewer | code review (G8) | review report + verdict | blocks close on FAIL | reads spec → plan → code, never B's evidence |
+| **E — Verifier** | verifier | blind spec-only test (G8) | test report | blocks close on FAIL | reads the spec — nothing else |
+| **J1–J3 — Design jury** | reviewer | scoring the option field on the fixed rubric | jury scorecards | scores inform the human; a disqualifying concern returns the option to G2 | a juror never authors; a juror never sees another juror's scores |
+| Orchestrator | (lead session) | launches fresh roles, enforces gates, records outcomes | gate records | none over content | authors nothing analytical |
+| Human | — | intent gate; **the decision gate (by law)**; configured close gates | decisions | final | — |
+
+## A — Architect
+
+- **Inputs:** the confirmed intent brief, the decision record, the inventory.
+- **Outputs:** the four artifacts — intent brief, options dossier, spec, plan — and recorded,
+  binding answers to every clarification B raises.
+- **Never:** plans before the decision record exists; scores own options; names a technology in
+  any document dated before G4.
+
+## B — Builder
+
+- **Inputs:** the approved plan, task by task. Nothing else authorizes code.
+- **Outputs:** green commits — repo birth first, then milestones to v1.
+- **Owes the family's traps discipline:** every mechanism gotcha that cost B time is recorded
+  where the next builder will find it — written down, not absorbed. A trap paid twice is B's
+  defect.
+
+## C — Reviewer / D — Reviewer / E — Verifier
+
+The family loop's control path, in spirit verbatim from the sibling contracts. C reviews the
+spec, then the plan, with the anti-anchoring read order — an own checklist derived before the
+artifact under review is read. D reviews the built code against spec and plan; E tests from the
+spec alone. C blocks the plan/build path on FAIL; D and E block close.
+
+## The design jury (J1–J3)
+
+Two or three fresh jurors score the field, default three — dropping to two needs a dated
+decisions-register entry. Blind and mutually blind: a juror's intake is the intent brief plus
+the dossier, nothing else, and the launch prompts are identical across jurors. The rubric is
+fixed — constraint fit, requirement coverage, build risk, operate/evolve risk, effort/complexity,
+and reference-requirement fit when references exist — scored one to five with evidence labels,
+plus per-option concerns including disqualifying ones (E7). The law:
+
+```text
+  the jury verdict is advisory
+  a juror never authors
+```
+
+The human may follow the ranking or overwrite it — either way the rationale is recorded. Scoring
+ends when the dossier is scored: a juror's context never carries into build review.
+
+## Orchestrator / Human
+
+**Orchestrator (lead session):** launches fresh roles on their declared intake, enforces the
+gate config, records gate outcomes, and relays escalations. Authors nothing analytical.
+
+**Human:** owns the `intent` gate and — by law — the decision gate, plus the configured close
+gates. The human picks one option or composes a mix; the jury's verdict informs, never decides.
+
+## Intake — the only context a role launches with
+
+Every role launches fresh: no inherited conversation, no other role's reasoning. Reading
+outside the intake is a defect; launch prompts carry paths and protocol, never conclusions.
+
+| Role | Intake | Read order |
+|---|---|---|
+| A | the confirmed intent brief, the decision record | brief first — options before the record, never after |
+| B | the approved plan, task by task | plan tasks in order; ask A on divergence — never guess |
+| C | the spec, then the plan | spec → own checklist → plan (never reverse) |
+| D | the spec, the plan, the built code | spec → plan → code |
+| E | the spec — nothing else | spec only |
+| J1 | the intent brief, then the dossier | brief → dossier → score |
+| J2 | the intent brief, then the dossier | brief → dossier → score |
+| J3 | the intent brief, then the dossier | brief → dossier → score |
+| Orchestrator | launches, gates, records | — |
+
+## Independence matrix
+
+What the config validator does for create — warnings only; accepted warnings land in the
+decisions register with the human's consent:
+
+| Check | Result |
+|---|---|
+| A control role (C, D, E, J1–J3) shares the builder's model | warning — proceed only with recorded consent |
+| Same model on a pair with no builder in it | warning — logged, launch proceeds |
+| Same provider on any pair involving a control role | warning — logged, launch proceeds |
+| Declared hard pairs (`independence:`) | none — create declares no hard pairs; the presets start the jury diverse instead |
+
+## Clarification protocol (B → A)
+
+One row per question in the plan's Clarifications appendix:
+
+| # | Question (B) | Answer (A — binding) | Date | Sections affected |
+|---|---|---|---|---|
+
+## Parallel D ∥ E
+
+After machine verify is green, D and E launch at the same time from their declared intakes — D
+reads spec → plan → code, E reads the spec alone — mutually blind until both are done. Both
+verdicts block close independently: D passing cannot rescue an E failure, or the reverse.

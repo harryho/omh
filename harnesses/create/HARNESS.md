@@ -1,0 +1,99 @@
+# HARNESS — the genesis loop that ends at a born repo at v1
+
+Create is bounded like rewrite: genesis runs once per project, and after the decision gate the
+family loop repeats per milestone until v1, where the project graduates. Its centre of gravity
+sits before the first line of code — a divergent option field, a scored jury, a human decision —
+then the loop the family already knows, run to a first usable release.
+
+## The genesis contract
+
+The sibling members prove their work with an inventory, a parity census, or a recorded baseline;
+create proves it with a **recorded decision** — an option field, a scored jury verdict, and a
+human decision record that binds architecture and stack for everything downstream. The intent
+brief opens the run, and its references annex declares each reference: a reference may inform
+requirements only, read-only. The law:
+
+```text
+  references inform requirements, never constrain design
+  parity with a reference is never a goal
+```
+
+For the option field this means a reference may shape what the new build must do for its users,
+never how it is built — pattern, spine decision, and stack are earned at the decision gate, not
+borrowed. A violation looks like a design element claimed because the reference does it — "do it
+like they do" is a design argument that names no requirement. Such a claim returns work one
+phase (E5, the reference tripwire): the element is rewritten as a requirement or dropped.
+
+## Phases — entry and exit
+
+| Phase | Entry | What happens | Exit |
+|---|---|---|---|
+| **G0 — intake check** | an intent to start a new project | the target tree is checked: empty, or every existing item accounted for; unexplained content stops everything (E4) | tree state accounted |
+| **G1 — intent brief (A)** | tree accounted | A writes the intent brief — problem, users, must/should capabilities seeding the intended-capabilities inventory, constraints, and the references annex declaring each reference read-only; contradictory constraints stop for the human (E9) | brief confirmed at the `intent` gate (default human) |
+| **G2 — option field (A)** | intent confirmed | two to four options, each authored blind in its own fresh launch on intent-only intake; forced divergence on the architecture pattern plus a named spine decision — its process model, data flow, or deployment shape; a framework swap is not divergence; a synthesis pass assembles the dossier and the comparison matrix; no single-winner recommendation, best-fit-if guidance allowed | dossier assembled with two or more viable options (fewer stops: E8) |
+| **G3 — jury (J1–J3)** | dossier assembled | jurors score blind and mutually blind on the fixed rubric — one-to-five scores with evidence labels — plus per-option concerns including disqualifying ones; a disqualifying concern returns the option to G2 (E7) | scorecards recorded; verdict ready for the gate |
+| **G4 — the decision gate** | jury verdict recorded | the human picks one option or composes a mix; the decision gate is human by law and cannot be configured to auto; the jury verdict is advisory and may be overwritten, with the rationale recorded | decision recorded in the register — nothing downstream exists before it |
+| **G5 — spec (A)** | decision recorded | A writes the spec under family law, carrying a definition-of-v1 section and architecture decision records | spec Ready |
+| **G5.5 — C review** | spec Ready | C reviews with the anti-anchoring read order; verdict PASS · PASS-WITH-DEVIATIONS · FAIL | verdict recorded; FAIL returns to G5 |
+| **G6 — plan (A)** | spec reviewed | A writes the plan from the reviewed spec; verification commands are pinned here, at first planning — not at adoption | plan drafted |
+| **G6.5 — C review** | plan drafted | C checks the plan against the spec it already reviewed | verdict recorded; FAIL returns to G6 |
+| **G7 — build (B)** | plan approved | B builds test-first, commit per task; the first milestone is **repo birth** — version control, CI, a development environment, the walking skeleton, green tests | tasks committed green |
+| **G7.5 — machine verify** | build reported done | every verification command in the config runs to green; an unexplained silent skip is a defect | all gates green |
+| **G8 — D review ∥ E test** | verify green | D (code review) and E (blind spec-only test) run blind and parallel, mutually blind; both block close | both verdicts recorded |
+| **G9 — close and graduation** | both verdicts in | deviations accepted per the gate config, the close note written, the definition-of-v1 walked; at v1 the handoff to enhance is written | milestone Shipped; at v1 the project graduates |
+
+**Repo birth** delivers version control, CI, a development environment, the walking skeleton,
+and green tests — "it builds" is proven on day one, not asserted. The start is an empty tree:
+unexplained existing content stops everything before a line is written (E4).
+
+A FAIL at any gate returns work one phase — never skipped; the jury's disqualifying concerns
+return the option to G2, not to the human.
+
+## Gates
+
+| Gate | Pauses… | Default |
+|---|---|---|
+| `intent` | after G1, before exploration | human |
+| `spec` | after G5.5, before the plan | auto |
+| `plan` | after G6.5, before build | auto |
+| `deviations` | at G9, before deviations are accepted | auto |
+| `close` | at G9, before the milestone is marked Shipped | auto |
+
+G4 is not in this table — it is not a configurable gate; it is the law of this harness.
+
+## Escalations (E1–E9)
+
+| Id | Fires when | Effect |
+|---|---|---|
+| E1 | A blocking question no register row and no safe default can answer | stop; guessing with authority is never in scope |
+| E2 | A FAIL persists after one fix + re-review round | stop — systemic, not local |
+| E3 | Effort drifts past 1.5× the plan | stop — re-scope, don't grind |
+| E4 | The target tree is non-empty or unexplained at G0 | stop — nothing is created over a tree nobody can explain |
+| E5 | A design element is claimed because the reference does it | return one phase — the reference tripwire |
+| E6 | A major-or-blocker deviation at review/test | stop with the evidence |
+| E7 | A juror records a disqualifying concern on an option | the option returns to G2 for rework, then re-scoring |
+| E8 | Fewer than two viable divergent options survive | stop — one option is never a field; constraints may need renegotiating |
+| E9 | Constraints cannot coexist (contradictory intent) | stop at G1 — never silently resolved by the architect |
+
+## Evidence and verdicts
+
+Family wording on the build path: every verdict cites evidence — a test name, command output, or
+a `file:line` — and the vocabulary is **PASS · PASS-WITH-DEVIATIONS · FAIL**; a FAIL returns
+work one phase, and "looks right" is not a verdict. The design jury differs in method, not in
+honesty: it scores the fixed rubric one to five with evidence labels, and the scores are
+recorded — never averaged into a verdict.
+
+## Handoff to enhance
+
+At v1 the close record seeds the next member's capability ledger from the final inventory — one
+row per shipped capability, each with its demo path — and create's contract ends. The project
+graduates: post-v1 capability work belongs to enhance, continued under ledger discipline instead
+of starting over.
+
+## Provenance
+
+Designed 22 Nov 2026 in the founding conversation with the human (scope through v1; optional
+references; a flexible two-to-four field with a fresh two-or-three-member jury whose verdict is
+shown for possible overwrite; author-plus-juror role shape). Founding spec: SPEC-CRT-1.
+**No real run yet** — the blind-divergence claim is Inferred, not Verified; the first real run
+is the proof.
