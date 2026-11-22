@@ -1,0 +1,34 @@
+# omh.config.yaml — project harness configuration (schema v3)
+omh: v3
+harness: create                # create a new app from intent — option field, jury, decision gate, loop to v1
+harness_version: v0.1.0        # the vendored playbook's version — the COMMITTED pin; must match omh/VERSION
+vendoring: ignore              # ignore | commit — whether the vendored omh/ copy is in git (default: ignore)
+project: trailmark
+genesis:
+  references: []               # zero or more, READ-ONLY: [{ kind: repo|docs|url, path, may_inform: requirements }]
+  jury_size: 3                 # 2 | 3 — dropping to 2 needs a dated decisions-register entry
+gates:                         # the DECISION GATE IS NOT HERE — it is human by law and cannot be configured
+  intent: human
+  close: human
+escalations:                   # hard stops in every mode; edit only with a dated register entry
+  - blocking-decision          # E1
+  - fail-after-one-fix-round   # E2
+  - estimate-drift             # E3
+  - unexplained-tree           # E4 — non-empty or unexplained target tree stops genesis
+  - reference-as-design        # E5 — a design element claimed "because the reference does it"
+  - major-deviation            # E6
+  - disqualifying-concern      # E7 — the option returns to exploration for rework + re-scoring
+  - option-collapse            # E8 — fewer than two viable divergent options survive
+  - contradictory-intent       # E9 — constraints that cannot coexist stop at the intent gate
+preset: balanced               # model preset: max-diversity | balanced | budget (harness MODELS.md)
+roles:                         # one line per role — validate-config.sh parses exactly this shape
+  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
+  B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
+  C: { provider: kimi, model: kimi-k2.7-code, type: reviewer }
+  D: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash, type: reviewer }
+  E: { provider: mimo, model: mimo-v2.6-pro, type: verifier }
+  J1: { provider: deepseek-anthropic, model: deepseek-v4-pro, type: reviewer }
+  J2: { provider: opencode, model: kimi-k3, type: reviewer }
+  J3: { provider: opencode, model: deepseek-v4.1-flash, type: reviewer }
+verification: []               # pinned at first planning (G6) — the stack is earned at the decision gate, not at init
+ledger: true                   # stamp role + provider + model in every produced doc header
