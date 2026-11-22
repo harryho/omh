@@ -1,0 +1,110 @@
+# MODELS — model law for the create harness
+
+Create's genesis leans on the jury, so the presets keep every juror off the author's model and
+off the other jurors' where routes allow. The validator warns on anything less, and the human's
+recorded consent lets it ride.
+
+## Pair schema
+
+- Roles are configured as `{ provider, model }` pairs. A bare model name is rejected at
+  validation: the same model id can exist on multiple routes with different cost, context or
+  modality — the pair is the unambiguous identifier.
+- Config lines are exactly `A: { provider: <p>, model: <m>, type: <t> }` — one per role; that
+  shape is what the validator parses. `type:` is optional on family default letters (A planner,
+  B builder, C/D reviewer, E verifier) and required on any other letter; the vocabulary is
+  `planner | builder | reviewer | verifier`. Role letters are harness-composed; an optional
+  `independence: <X-Y>[, <X-Y>…]` line declares hard pairs — a harness or project that needs
+  stricter than the recommendation uses it.
+
+## Validator contract
+
+`tools/validate-config.sh <config>` — schema v3 (an `omh: v2` header reads as legacy
+letter-default roles) — dependency-free; run it after any role change:
+
+| Check | Result |
+|---|---|
+| `omh: v2`/`omh: v3` header or `harness: <id>` missing/malformed | **error**, exit 1 |
+| Missing/malformed role line, empty provider or model | **error**, exit 1 |
+| Type missing on a non-default letter, or an unknown type | **error**, exit 1 |
+| Zero builders, or more than one builder-typed role | **error**, exit 1 |
+| No control role (reviewer/verifier) declared | **error**, exit 1 |
+| Reviewer/verifier model == builder model | warning — best practice is a different model, ideally a different vendor; proceed on recorded consent |
+| `independence:` pair names unknown letters, or its pair's models equal | **error**, exit 1 |
+| Same model on a pair with no builder in it | warning — logged, proceeds |
+| Same provider on any pair involving a control role | warning — logged, proceeds |
+
+Warnings exist to be read: a project that accepts a warning records it in the decisions register.
+
+create declares no hard independence pairs — the best practice plus the validator's warnings
+police the control path; the presets start the jury diverse instead (each juror a different
+model from the author's and from the other jurors'); a project that accepts a warning records
+it in the decisions register.
+
+## Route churn
+
+Catalogs change; presets are config data, not code. The validator deliberately does **not** check
+route availability — that is the launch layer's job, at launch time. If a preset route is
+unavailable, the launch layer reports which pair failed, and init offers the alternate pool:
+`kimi` · kimi-k3 / kimi-k2.7-code, `zai-anthropic` · glm-5.3 / glm-5.3-flash,
+`minimax-anthropic` · MiniMax-M3[1m] / MiniMax-M3.1-Flash, `mimo` · mimo-v2.6-flash /
+mimo-v2.6-pro, `deepseek-anthropic` · deepseek-flash[1m] / deepseek-v4-pro, `opencode` routes
+(`deepseek-v4-pro`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash`, `kimi-k2.7-code`,
+`kimi-k3`, `minimax-m3`, …). Any substitution must still satisfy the validator's errors —
+declared `independence:` pairs always hold; a substitution landing a control role on the
+builder's model or vendor is a warning that needs recorded consent.
+
+## Presets
+
+Three presets ship with create, all eight roles assigned over the family route pool:
+
+### max-diversity — the widest provider spread the six-provider route pool allows across eight roles (two collisions are unavoidable: A/J3 share `zai-anthropic`, J1/J2 share `opencode`; each is a consented warning if a project picks this preset)
+
+| Letter | Role | Route |
+|---|---|---|
+| A | planner | `zai-anthropic` · glm-5.3 |
+| B | builder | `deepseek-anthropic` · deepseek-v4-pro |
+| C | reviewer | `kimi` · kimi-k2.7-code |
+| D | reviewer | `minimax-anthropic` · MiniMax-M3.1-Flash |
+| E | verifier | `mimo` · mimo-v2.6-pro |
+| J1 | reviewer | `opencode` · kimi-k3 |
+| J2 | reviewer | `opencode` · deepseek-v4.1-flash |
+| J3 | reviewer | `zai-anthropic` · glm-5.3-flash |
+
+### balanced — the config template's rows, byte-for-byte
+
+| Letter | Role | Route |
+|---|---|---|
+| A | planner | `zai-anthropic` · glm-5.3 |
+| B | builder | `zai-anthropic` · glm-5.3-flash |
+| C | reviewer | `kimi` · kimi-k2.7-code |
+| D | reviewer | `minimax-anthropic` · MiniMax-M3.1-Flash |
+| E | verifier | `mimo` · mimo-v2.6-pro |
+| J1 | reviewer | `deepseek-anthropic` · deepseek-v4-pro |
+| J2 | reviewer | `opencode` · kimi-k3 |
+| J3 | reviewer | `opencode` · deepseek-v4.1-flash |
+
+### budget — shared build path, converged jury
+
+| Letter | Role | Route |
+|---|---|---|
+| A | planner | `zai-anthropic` · glm-5.3-flash |
+| B | builder | `zai-anthropic` · glm-5.3-flash |
+| C | reviewer | `kimi` · kimi-k3 |
+| D | reviewer | `opencode` · deepseek-v4.1-flash |
+| E | verifier | `mimo` · mimo-v2.6-flash |
+| J1 | reviewer | `opencode` · glm-5.3 |
+| J2 | reviewer | `opencode` · kimi-k2.7-code |
+| J3 | reviewer | `deepseek-anthropic` · deepseek-flash[1m] |
+
+budget shares models on the build path (A=B) and converges jurors onto two vendors; each
+resulting warning needs recorded consent, and genesis is the wrong milestone to save on jury
+diversity if you can avoid it.
+
+## Choosing a preset
+
+- First create run of a project → **max-diversity** — genesis leans on the jury, so start it
+  maximally diverse.
+- Solo build or known constraints → **balanced** — the config template's rows as shipped.
+- Tight budget → **budget** — only with the recorded consents its note requires.
+
+Override any role after picking a preset; re-run the validator; record accepted warnings.
