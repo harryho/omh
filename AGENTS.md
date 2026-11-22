@@ -16,6 +16,7 @@ Keep this file short and binding. Depth lives in the documents below — read th
 | upgrade: in-place upgrade pipeline, parity census, init, example | [harnesses/upgrade/README.md](harnesses/upgrade/README.md) |
 | modernize: standing baseline between upgrades, ledgers, init, example | [harnesses/modernize/README.md](harnesses/modernize/README.md) |
 | enhance: capability-extension pipeline, ledgers, init, example | [harnesses/enhance/README.md](harnesses/enhance/README.md) |
+| create: greenfield genesis pipeline, jury, decision gate, init, example | [harnesses/create/README.md](harnesses/create/README.md) |
 | Config validator + family checks | [tools/validate-config.sh](tools/validate-config.sh) |
 | Skill router | [skill/SKILL.md](skill/SKILL.md) |
 | A worked spec → plan → review → test → close set | [harnesses/rewrite/examples/ledgerlite/](harnesses/rewrite/examples/ledgerlite/) |

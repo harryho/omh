@@ -11,8 +11,8 @@ differ between loops.
 
 ## Start here
 
-1. **Pick a harness** from the table below — `rewrite`, `upgrade`, `modernize` and
-   `enhance` today.
+1. **Pick a harness** from the table below — `rewrite`, `upgrade`, `modernize`,
+   `enhance` and `create` today.
 2. **Open its README** — [`harnesses/rewrite/README.md`](harnesses/rewrite/README.md),
    [`harnesses/upgrade/README.md`](harnesses/upgrade/README.md),
    [`harnesses/modernize/README.md`](harnesses/modernize/README.md) or
