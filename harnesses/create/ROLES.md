@@ -7,7 +7,7 @@ records role · provider · model · date — accountability is per document, no
 
 | Role | Type | Owns | Deliverable | Authority | Hard prohibitions |
 |---|---|---|---|---|---|
-| **A — Architect** | planner | intent brief, option field + dossier synthesis, spec, plan; binding answers | those four artifacts + recorded answers | none over the decision gate | no code; no single-winner recommendation; no option authored with knowledge of another option; no stack named before G4 |
+| **A — Architect** | planner | intent brief, option field + dossier synthesis, spec, plan; binding answers | those four artifacts + recorded answers | none over the decision gate | no code; no single-winner recommendation; no option authored with knowledge of another option; binds no technology before G4 — option candidates may name stacks, only the decision gate binds |
 | **B — Builder** | builder | repo birth and milestone builds, test-first, commit per task | commits + green verification | none over scope | no silent divergence; never commits red; no guessing |
 | **C — Reviewer** | reviewer | spec review (G5.5), plan review (G6.5) | review reports + verdicts | blocks plan/build on FAIL | never anchors on the artifact before an own checklist; no "looks right" verdicts |
 | **D — Reviewer** | reviewer | code review (G8) | review report + verdict | blocks close on FAIL | reads spec → plan → code, never B's evidence |
@@ -21,8 +21,9 @@ records role · provider · model · date — accountability is per document, no
 - **Inputs:** the confirmed intent brief, the decision record, the inventory.
 - **Outputs:** the four artifacts — intent brief, options dossier, spec, plan — and recorded,
   binding answers to every clarification B raises.
-- **Never:** plans before the decision record exists; scores own options; names a technology in
-  any document dated before G4.
+- **Never:** plans before the decision record exists; scores own options; binds a technology
+  before G4 — option candidates may name stacks in the option field; binding is the decision
+  gate's alone.
 
 ## B — Builder
 
