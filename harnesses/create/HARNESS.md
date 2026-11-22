@@ -37,7 +37,7 @@ phase (E5, the reference tripwire): the element is rewritten as a requirement or
 | **G5.5 — C review** | spec Ready | C reviews with the anti-anchoring read order; verdict PASS · PASS-WITH-DEVIATIONS · FAIL | verdict recorded; FAIL returns to G5 |
 | **G6 — plan (A)** | spec reviewed | A writes the plan from the reviewed spec; verification commands are pinned here, at first planning — not at adoption | plan drafted |
 | **G6.5 — C review** | plan drafted | C checks the plan against the spec it already reviewed | verdict recorded; FAIL returns to G6 |
-| **G7 — build (B)** | plan approved | B builds test-first, commit per task; the first milestone is **repo birth** — version control, CI, a development environment, the walking skeleton, green tests | tasks committed green |
+| **G7 — build (B)** | plan approved | B builds test-first, commit per task; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; the first milestone is **repo birth** — version control, CI, a development environment, the walking skeleton, green tests | tasks committed green |
 | **G7.5 — machine verify** | build reported done | every verification command in the config runs to green; an unexplained silent skip is a defect | all gates green |
 | **G8 — D review ∥ E test** | verify green | D (code review) and E (blind spec-only test) run blind and parallel, mutually blind; both block close | both verdicts recorded |
 | **G9 — close and graduation** | both verdicts in | deviations accepted per the gate config, the close note written, the definition-of-v1 walked; at v1 the handoff to enhance is written | milestone Shipped; at v1 the project graduates |

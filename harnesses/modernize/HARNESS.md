@@ -73,7 +73,7 @@ rung names *slots*, never mechanisms — the stack policy fills them.
 | M1 | Direction | Human (gate) | M0 summary on the table | a tranche is chosen: which rungs, which findings (if any) get triaged, what is explicitly out of scope |
 | M2 | Tranche note | A | direction given | the note names scope (files, ledgers touched), every pin planned, every metric to be recorded, and acceptance criteria a non-author can judge |
 | M3 | R pass 1 | R (gate) | tranche note exists | the plan is approved or FAILed back to M2 |
-| M4 | Build | B | approved note | pins, gates, benchmarks built in the tranche branch; ledger updates drafted; **state committed before reporting done** |
+| M4 | Build | B | approved note | pins, gates, benchmarks built in the tranche branch; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; ledger updates drafted; **state committed before reporting done** |
 | M5 | Record + audit | machine | B reports done | metrics recorded in the baseline report; a scope audit confirms B touched only the declared files |
 | M6 | R pass 2 ∥ V verify | R and V (parallel) | M5 clean | R judges the diff; V re-runs the verify command and the metric commands blind and compares every number |
 | M7 | Tranche close | Human (gate) | M6 green on both | branch merges, ledgers commit, ratchet file updated; the loop returns to M0 |

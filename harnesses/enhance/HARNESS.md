@@ -57,7 +57,7 @@ Infrastructure-only tranches (e.g. standing up a backend) may run `C0+C5+probes`
 | N1 | Direction | Human (by law) | N0 summary on the table | a capability is chosen; scope and explicit out-of-scope recorded |
 | N2 | Capability note | A | direction given | note names scope (files), components planned, evaluation pins planned, demo-flow shape, environment changes, acceptance criteria |
 | N3 | R pass 1 | R (gate) | note exists | note approved or FAILed back to N2 |
-| N4 | Build | B | approved note | code, flow, pins built on the tranche branch; ledgers drafted; **state committed before reporting done** |
+| N4 | Build | B | approved note | code, flow, pins built on the tranche branch; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; ledgers drafted; **state committed before reporting done** |
 | N5 | Record + audit | machine | B reports done | metric rows recorded; scope audit confirms B touched only declared files |
 | N6 | R pass 2 ∥ V verify | R and V (parallel) | N5 clean | R judges the diff; V re-runs verify + metric commands blind and compares every number |
 | N7 | Tranche close | Human (gate) | N6 green on both | branch merges, ledgers commit, catalogue updated; loop returns to N0 |
