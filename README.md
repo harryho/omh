@@ -38,6 +38,7 @@ differ between loops.
 | **upgrade** | upgrade an existing app or system in place to a newer LTS/runtime — behaviour-preserving, diff footprinted, parity censused | v0.1.2 — scaffold | [`harnesses/upgrade/README.md`](harnesses/upgrade/README.md) |
 | **modernize** | raise the engineering floor of an existing app between upgrades — behaviour pins, scoped coverage, recorded benchmarks, ratchet gates; continuous until the next upgrade consumes it | v0.1.1 — scaffold | [`harnesses/modernize/README.md`](harnesses/modernize/README.md) |
 | **enhance** | extend an existing app with new capabilities in place — capability tranches, environment pins, demo-flow catalogue; continuous | v0.1.0 — scaffold | [`harnesses/enhance/README.md`](harnesses/enhance/README.md) |
+| **create** | create a new app or solution from intent — blind option field, design jury, human decision gate, then the family loop to a first usable v1; graduates to enhance | v0.1.0 — scaffold | [`harnesses/create/README.md`](harnesses/create/README.md) |
 
 ## Core idea (30 seconds)
 
