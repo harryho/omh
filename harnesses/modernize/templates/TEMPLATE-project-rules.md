@@ -34,6 +34,8 @@ live>
    file">
 5. Commit per task, conventional messages scoped to the tranche; never commit red.
 6. Label non-obvious claims Verified or Inferred.
+7. Comments only where the code cannot explain itself; a comment is a concise note for
+   the next developer and never cites a spec, plan, or milestone identifier.
 
 ## Current state
 

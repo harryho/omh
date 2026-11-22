@@ -40,6 +40,8 @@ and where the work clone lives>
    it does not continue by momentum.
 9. Worktree discipline: never `git reset` in the worktree (recovery is reflog archaeology);
    stage explicit paths only — `git add <paths>`, never `-A` or `.`.
+10. Comments only where the code cannot explain itself; a comment is a concise note for
+   the next developer and never cites a spec, plan, or milestone identifier.
 
 ## Current state
 

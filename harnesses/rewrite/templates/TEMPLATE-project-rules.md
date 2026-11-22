@@ -32,6 +32,8 @@ config; drop it when `vendoring: commit`.
 6. Label non-obvious claims Verified or Inferred.
 7. <Only when `vendoring: ignore`: the playbook is not in git — vendor it at the pinned
    `harness_version` before the first phase of a milestone.>
+8. Comments only where the code cannot explain itself; a comment is a concise note for
+   the next developer and never cites a spec, plan, or milestone identifier.
 
 ## Current state
 
