@@ -20,9 +20,9 @@ specified.
 
 ## Annex A — my checklist, derived before reading the artifact
 
-Carried from round 1, unchanged — the anchor does not move between rounds; the spec is
-re-judged against the same derivation, plus the fix criterion it promised: the flaky-sync
-proof now has a row of its own.
+Carried from round 1; the anchor's sync row restates round 1's demand in the words of S1's
+fixed criterion — the standard the spec must now meet. The other four rows are unchanged;
+the derivation does not move between rounds.
 
 | AC | Evidence it requires (my derivation) |
 |---|---|
@@ -51,11 +51,13 @@ No plan exists at G5.5 — not reviewed in this round.
 ## Verdict reasoning
 
 **PASS.** The one fix round closed the blocker exactly as specified, and the re-review ran
-against the same Annex A derivation as round 1 — the standard did not move to meet the
-artifact. The spec reaches Ready: nothing downstream exists before the decision record, and
+against the round-1 derivation, whose sync row now speaks in S1's fixed-criterion words —
+the standard did not move to meet the artifact. The spec reaches Ready: nothing downstream
+exists before the decision record, and
 nothing builds before the plan passes its own review. Per the family law, the FAIL returned
 work one phase (spec → G5), the fix landed, and the loop is clean — no escalation owed: one
 round, resolved.
 
-> **Independence statement:** I derived Annex A before opening the spec (carried verbatim
-> from round 1). This checklist, not the spec's claims, is the standard I judged against.
+> **Independence statement:** I derived Annex A before opening the spec, at round 1; round 2
+> restates it only in S1's criterion words — the derivation does not move between rounds.
+> This checklist, not the spec's claims, is the standard I judged against.

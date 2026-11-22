@@ -21,11 +21,11 @@ acceptance criterion is missing; the spec returns to G5.
 
 ## Annex A — my checklist, derived before reading the artifact
 
-Derived from the spec alone, before it was opened: for each acceptance criterion, what
-observable evidence would prove it; for each story, which FR covers it. Because the intent
-brief's connectivity constraint row says "no signal" is the trail's normal state, I required
-the sync proof to survive an unfriendly connection, not a polite one. Kept verbatim as the
-review's anchor — this section existed before the spec was opened.
+Derived from the intent brief alone, before the spec was opened: for each must/should
+capability, what observable evidence would prove it. Because the intent brief's connectivity
+constraint row says "no signal" is the trail's normal state, I required the sync proof to
+survive an unfriendly connection, not a polite one. Kept verbatim as the review's anchor —
+this section existed before the spec was opened.
 
 | AC | Evidence it requires (my derivation) |
 |---|---|

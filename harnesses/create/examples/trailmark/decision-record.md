@@ -33,10 +33,9 @@ client and map/timeline service for the family, O1's on-device capture store for
 and O3′'s queued relay to join them without an always-on pipeline against the token monthly
 hosting cap.
 
-**Verdict:** `jury-overwritten` — keep exactly one, delete the other; an ambiguous verdict is
-no verdict.
+**Verdict:** `jury-overwritten`
 
-**Overwrite rationale (only when `jury-overwritten`):** the jury's O1-first ranking optimises
+**Overwrite rationale:** the jury's O1-first ranking optimises
 the hiker's constraint; the intent brief's user list puts the family of four first among the
 beneficiaries, and CAP-3/CAP-4 are must rows, not later wants. The human weighed J2's O2-first
 ranking and J1's warning that O1's single-user assumption hardens into the data model, and
