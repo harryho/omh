@@ -16,7 +16,8 @@ at adoption>
 >
 > **M1 is repo birth.** Milestone M1 of a create run is repo birth and must instantiate the
 > repo-birth checklist — version control, CI, a development environment, the walking
-> skeleton, green tests — before any other milestone's work builds on it.
+> skeleton, green tests, the agent-instructions file — before any other milestone's work
+> builds on it.
 
 ## Global constraints
 

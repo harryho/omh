@@ -19,6 +19,8 @@ and the table below names the definition-of-v1 criteria the skeleton already exe
 - [ ] **Version control initialised** — <the init command and the first commit; history starts at birth>
 - [ ] **Layout** — <the directory skeleton the chosen architecture's spine implies, from the plan>
 - [ ] **README + licence** — <what the README's first screen promises; licence named>
+- [ ] **Agent instructions file** — <path named per the target repo's convention, seeded
+  from the project-rules template; the comment law included>
 - [ ] **CI on the main branch** — <the pipeline file and its trigger; every push to main runs it>
 - [ ] **Development environment reproducible from one documented command** — <the command, verbatim; a second undocumented step is a defect>
 - [ ] **Green tests running in CI before M1 closes** — <the suite and its CI run link; green tests are the proof that "it builds", proven on day one, not asserted>

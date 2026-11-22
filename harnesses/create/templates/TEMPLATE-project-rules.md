@@ -1,0 +1,45 @@
+# <PROJECT> — agent instructions
+
+<!--
+The per-project binding rules file, written at repo birth (M1) from the plan's global
+constraints and the decision record, and named per the target repo's convention. Keep it
+short and binding. It must not name any harness or runtime — this file is read by whatever
+agent works the repo. Rule 7 applies only when `vendoring: ignore` in the harness config;
+drop it when `vendoring: commit`.
+-->
+
+## Project
+
+<one paragraph: what this project does for its users, carried from the spec's Goal — the
+confirmed intent, the bound architecture and stack from the decision record>
+
+## Document map
+
+| Need | File |
+|---|---|
+| Scope contract (definition of v1, acceptance criteria) | `notes/specs/SPEC-*.md` |
+| Milestone plans (how) | `notes/specs/plans/*.md` |
+| Decision record (DR-1..DR-n, bound at the decision gate) | `notes/specs/*-decision-record.md` |
+| Review + test reports | `notes/reviews/` |
+| Harness config (roles, gates, checks) | `omh.config.yaml` |
+
+## Hard rules (binding)
+
+1. <Architecture law: the bound spine from DR-1, one line — e.g. "on-device store is
+   primary; the service never writes it directly">
+2. <Stack law: the bound stack from DR-2 with its version policy, one line>
+3. Comments only where the code cannot explain itself; a comment is a concise note for
+   the next developer and never cites a spec, plan, or milestone identifier.
+4. Spec → plan → approval gate → build; one milestone per objective.
+5. Commit per task, conventional messages scoped to the milestone.
+6. Label non-obvious claims Verified or Inferred.
+7. <Only when `vendoring: ignore`: the playbook is not in git — vendor it at the pinned
+   `harness_version` before the first milestone after repo birth.>
+
+## Current state
+
+- <milestone status lines, updated at every close>
+
+## Next action
+
+- <the single next thing, updated at every close>
