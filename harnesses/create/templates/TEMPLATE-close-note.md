@@ -1,0 +1,58 @@
+# CLOSE-M<N> — <milestone name>
+
+<!--
+Written at G9. The AC walk is the evidence pack: every pass cites where the evidence lives.
+Manual ACs are listed with their verifier and date, or marked open — never assumed. The walk
+includes the definition-of-v1 criteria: at v1 every one is walked, and the handoff to enhance
+is written before the milestone is marked Shipped.
+-->
+
+| | |
+|---|---|
+| **Author** | A · <provider> · <model> · <date> |
+| **Milestone** | M<N> — <name> |
+| **Spec** | `notes/specs/<spec>.md` → status **Shipped** <date> |
+| **Plan** | `notes/specs/plans/<plan>.md` |
+| **Reviews** | C spec: <file> · C plan: <file> · D: <file> · E: <file> |
+| **Closed** | <date> |
+
+## AC walk
+
+Every AC and every definition-of-v1 criterion, one row each; no collapsing:
+
+| AC / v1 criterion | Criterion (short) | Evidence | Result |
+|---|---|---|---|
+| AC-1 | | <test name / command output / `file:line` / manual verifier + date> | pass / fail / **open — <who owes it>** |
+| V1-1 | | | pass / fail / **open — <who owes it>** |
+
+## Deviations — final state
+
+| ID | Deviation | Accepted by | Date |
+|---|---|---|---|
+
+## Inventory update
+
+Rows whose disposition changed during the milestone (recorded, never silent):
+
+| id | was | now | why |
+|---|---|---|---|
+
+## Digest (for the human)
+
+≤10 lines: what shipped, what proved it, what is unverified, what is next.
+
+## Handoff to enhance
+
+Written at v1 only — create's contract ends and the project graduates. Post-v1 capability
+work belongs to enhance, continued under ledger discipline instead of starting over.
+
+| Hands over | Where it lives |
+|---|---|
+| Capability ledger seed | <the handoff note — one row per shipped capability, each with its demo path> |
+| Final inventory | <path> |
+| Close note (this file) | <path> |
+| Decision record | <path — architecture and stack as bound at G4> |
+
+## Next milestone
+
+<name + the inventory rows it draws from — at v1 this section reads: the project graduates.>
