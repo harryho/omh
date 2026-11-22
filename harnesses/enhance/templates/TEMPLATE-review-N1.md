@@ -41,6 +41,7 @@ reproducing command, and duplicates no ledger row:
 | Every environment change carries a pins row pending acceptance (E4) | OK / DEFECT |
 | Every acceptance criterion judgeable by a non-author | OK / DEFECT |
 | Out-of-scope explicit | OK / DEFECT |
+| No unnecessary comments, none citing spec/plan identifiers | OK / DEFECT |
 
 ## Findings
 

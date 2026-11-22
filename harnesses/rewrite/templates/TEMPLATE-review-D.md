@@ -53,6 +53,8 @@ describes its story, or an orphaned story.
 
 Include: tests written to pass rather than to prove; implementation decisions the spec never
 authorized; never-invent violations (behaviour claimed as port, absent from the inventory).
+Unnecessary comments, or comments citing spec/plan identifiers (`FR-n`, `AC-n`, `DR-n`,
+task numbers), are findings with the ordinary deviation disposition.
 
 ## 5. Deviations
 

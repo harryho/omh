@@ -40,6 +40,7 @@ and duplicates no ledger row:
 | Declared scope is exact files — judgeable by the M5 audit | OK / DEFECT |
 | Every acceptance criterion judgeable by a non-author | OK / DEFECT |
 | Out-of-scope explicit | OK / DEFECT |
+| No unnecessary comments, none citing spec/plan identifiers | OK / DEFECT |
 
 ## Findings
 
