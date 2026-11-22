@@ -5,4 +5,4 @@
 *.swp
 # Internal working notes — not part of the shipped harness
 notes/
-docs/
+docs/.superpowers/
