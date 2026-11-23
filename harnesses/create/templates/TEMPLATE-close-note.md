@@ -25,6 +25,16 @@ Every AC and every definition-of-v1 criterion, one row each; no collapsing:
 | AC-1 | | <test name / command output / `file:line` / manual verifier + date> | pass / fail / **open — <who owes it>** |
 | V1-1 | | | pass / fail / **open — <who owes it>** |
 
+## Target-artifact acceptance
+
+Every target artifact declared in the intent inputs, one row each. A visual target is accepted
+by rendered evidence — a screenshot at a stated size, compared element-wise against the target
+— not by a test name. A target artifact without actual-vs-target evidence blocks the close.
+
+| Target artifact | Target element | Actual | Gap | Acceptance proof | Result |
+|---|---|---|---|---|---|
+| <sketch / mock / sample> | <element as it appears in the target> | <what shipped> | <what is missing> | <evidence location — screenshot + size, element-wise comparison> | met / **open — <who owes it>** |
+
 ## Deviations — final state
 
 | ID | Deviation | Accepted by | Date |

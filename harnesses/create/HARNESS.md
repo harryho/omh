@@ -49,6 +49,15 @@ unexplained existing content stops everything before a line is written (E4).
 A FAIL at any gate returns work one phase — never skipped; the jury's disqualifying concerns
 return the option to G2, not to the human.
 
+**Target artifacts.** When the intent inputs declare a target artifact — a sketch, a mock, a
+reference image, a wireframe, a sample output — that artifact is part of the contract, not
+illustration. Every target artifact produces an **actual-vs-target acceptance row** in the
+spec, checked by the reviewer at G5.5, and a **target-artifact acceptance section** in the
+close note. A visual target is accepted by rendered evidence (a screenshot at a stated size,
+compared element-wise against the target), not by a test name. A target artifact without
+actual-vs-target evidence **blocks the close gate**: the human signs off on what they can
+see, so a gate fed only test names is not a gate.
+
 ## Gates
 
 | Gate | Pauses… | Default |

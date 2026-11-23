@@ -40,6 +40,13 @@ spec, then the plan, with the anti-anchoring read order — an own checklist der
 artifact under review is read. D reviews the built code against spec and plan; E tests from the
 spec alone. C blocks the plan/build path on FAIL; D and E block close.
 
+**Target-artifact coverage is a review duty.** When the intent inputs declare a target artifact
+(sketch, mock, wireframe, sample output), C's own checklist must include one row per declared
+target artifact, and the spec's actual-vs-target acceptance rows must cover it. A spec that
+silently drops a declared target artifact fails this check — the artifact is part of the
+contract, not illustration. The same duty sits with A at G5: translating intent into
+behavioural criteria alone is not translation, it is narrowing.
+
 ## The design jury (J1–J3)
 
 Two or three fresh jurors score the field, default three — dropping to two needs a dated
