@@ -35,10 +35,10 @@ phase (E5, the reference tripwire): the element is rewritten as a requirement or
 | **G4 — the decision gate** | jury verdict recorded | the human picks one option or composes a mix; the decision gate is human by law and cannot be configured to auto; the jury verdict is advisory and may be overwritten, with the rationale recorded | decision recorded in the register — nothing downstream exists before it |
 | **G5 — spec (A)** | decision recorded | A writes the spec under family law, carrying a definition-of-v1 section and architecture decision records | spec Ready |
 | **G5.5 — C review** | spec Ready | C reviews with the anti-anchoring read order; verdict PASS · PASS-WITH-DEVIATIONS · FAIL | verdict recorded; FAIL returns to G5 |
-| **G6 — plan (A)** | spec reviewed | A writes the plan from the reviewed spec; verification commands are pinned here, at first planning — not at adoption | plan drafted |
+| **G6 — plan (A)** | spec reviewed | A writes the plan from the reviewed spec; verification commands are pinned here, at first planning — not at adoption; a spec-named live leg pins its command and environment (credential source, env plumbing, model, cost/round budget) here too | plan drafted |
 | **G6.5 — C review** | plan drafted | C checks the plan against the spec it already reviewed | verdict recorded; FAIL returns to G6 |
 | **G7 — build (B)** | plan approved | B builds test-first, commit per task; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; the first milestone is **repo birth** — version control, CI, a development environment, the walking skeleton, green tests | tasks committed green |
-| **G7.5 — machine verify** | build reported done | every verification command in the config runs to green; an unexplained silent skip is a defect | all gates green |
+| **G7.5 — machine verify** | build reported done | every verification command in the config runs to green; an unexplained silent skip is a defect; a live gate skipped for a missing credential is E1, not a skip — the credential is asked for, never deferred to the human's own walk | all gates green |
 | **G8 — D review ∥ E test** | verify green | D (code review) and E (blind spec-only test) run blind and parallel, mutually blind; both block close | both verdicts recorded |
 | **G9 — close and graduation** | both verdicts in | deviations accepted per the gate config, the close note written, the definition-of-v1 walked; at v1 the handoff to enhance is written | milestone Shipped; at v1 the project graduates |
 
@@ -57,6 +57,16 @@ close note. A visual target is accepted by rendered evidence (a screenshot at a 
 compared element-wise against the target), not by a test name. A target artifact without
 actual-vs-target evidence **blocks the close gate**: the human signs off on what they can
 see, so a gate fed only test names is not a gate.
+
+**Live-actor acceptance.** When a requirement's actor is external — a model over an API, a
+third-party service, a human-in-the-loop — the acceptance criterion that proves the work names
+a **live leg**: the exact command run against the real actor, with its environment declared
+(credential source, env plumbing, the model or account exercised, a cost/round budget).
+Fixture-backed gates prove logic; only the live leg proves behaviour — a gate fed only fixtures
+is not a gate. The leg is pinned as a verification command at G6, runs at G7.5 with its
+environment present, and its observed output is recorded in the close note; the builder runs it
+green in their own session before reporting done — handing a live-actor milestone to the human
+for verification without having run the leg is handoff before proof.
 
 ## Gates
 
@@ -105,4 +115,6 @@ Designed 22 Nov 2026 in the founding conversation with the human (scope through 
 references; a flexible two-to-four field with a fresh two-or-three-member jury whose verdict is
 shown for possible overwrite; author-plus-juror role shape). Founding spec: SPEC-CRT-1.
 **No real run yet** — the blind-divergence claim is Inferred, not Verified; the first real run
-is the proof.
+is the proof. First real run in flight since Nov 2026: agentic-research-studio
+(`~/ws/ghb/ml/agentic-research-studio`) — the genesis claims stay Inferred until that run's
+records are reviewed; its v0.5 lesson set is recorded in the run review of 6 Dec 2026.

@@ -36,7 +36,15 @@ verification commands are pinned here, at first planning):
 | **Unit** | <modules + first real test names; smoke-only allowed only if the milestone ships no logic — say so in one sentence> | |
 | **Functional** | <the automated gates, commands actually run> | |
 | **Coverage** | <tooling, baseline policy, threshold on/off> | |
+| **Live** | <the real external actor exercised — model over an API, third-party service; the env-gated command, credential source + env plumbing, default leg model, cost/round budget. Mandatory when a requirement's actor is external> | |
 | **Manual** | <every manual verification, listed as manual — never implied> | |
+
+When a requirement's actor is a model over an API, the plan tasks include the **model-output
+contract** like any other engineering: the grounding the actor receives (schema + one worked
+example), the output shape it must answer in, the validator that judges it — reusing the
+production checks, never a weaker parallel copy — named-error feedback with a bounded re-ask,
+and text salvage only as a backstop. Tuning against the live model is bounded: ≤3 experiments
+per defect, then report-and-block — the same law as the diagnosis timebox.
 
 ### Task 1: <name>
 

@@ -40,13 +40,20 @@ Tag each with the intent-brief capability row it implements (`← CAP-<n>`) or m
 
 ## Acceptance criteria
 
-Each ties to an FR and names its proof. Given/When/Then. Mark the one that proves the work.
+Each ties to an FR and names its proof. Given/When/Then. Proof kinds: `machine:` a gate the
+runner executes; `live:` the same command pinned against the real external actor, environment
+declared (credential source, model, cost/round budget); `manual:` a verifier who can be asked.
+When a requirement's actor is external, the criterion that proves the work is `live:` — a
+fixture-only proof is a review FAIL.
 
 **AC-1** *(FR-1, machine: `<gate name>`)*
 > **Given** <state> **When** <action> **Then** <observable outcome>
 
 **AC-2** *(FR-<k>, machine: `<gate>`)* — *the one that proves the work*
 > **Given** … **When** … **Then** …
+
+**AC-3** *(FR-n, live: `<env-gated command — credential, model, budget declared in the plan>`)*
+> **Given** … **When** … **Then** <observed output from the real actor, recorded in the close note>
 
 **AC-n** *(FR-n, manual: <who verifies>)* — <plain sentence>
 

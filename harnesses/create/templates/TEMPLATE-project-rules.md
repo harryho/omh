@@ -35,6 +35,14 @@ confirmed intent, the bound architecture and stack from the decision record>
 6. Label non-obvious claims Verified or Inferred.
 7. <Only when `vendoring: ignore`: the playbook is not in git — vendor it at the pinned
    `harness_version` before the first milestone after repo birth.>
+8. Diagnosis timebox: an intermittent or environmental failure gets 15 minutes / ≤3
+   experiments, then report-and-block. A diagnosis that outlives its timebox escalates —
+   it does not continue by momentum.
+9. Worktree discipline: never `git reset` in the worktree (recovery is reflog archaeology);
+   stage explicit paths only — `git add <paths>`, never `-A` or `.`.
+10. Live-actor tuning: prompt/format iteration against a live model or service gets ≤3
+    experiments per defect, then report-and-block. Request human verification only after
+    the proving acceptance criterion ran green in your own session — observed output recorded.
 
 ## Current state
 

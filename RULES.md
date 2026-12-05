@@ -31,6 +31,10 @@ that project — after being recorded in the decisions register, never silently.
 - A spike settles it; a guess does not. "Probably fine" is Inferred at best.
 - Reviewers and testers cite evidence for every verdict: a test name, a command output, or a
   `file:line`. "Looks right" is not a verdict.
+- Fixtures prove logic; a **live actor** — a model over an API, a third-party service, a
+  human-in-the-loop — proves behaviour. A milestone whose proving acceptance criterion is
+  exercised only against fixtures is not green: a gate fed only fixtures is not evidence that
+  the live actor works.
 
 ## Commits and history
 

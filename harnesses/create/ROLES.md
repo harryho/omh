@@ -8,7 +8,7 @@ records role · provider · model · date — accountability is per document, no
 | Role | Type | Owns | Deliverable | Authority | Hard prohibitions |
 |---|---|---|---|---|---|
 | **A — Architect** | planner | intent brief, option field + dossier synthesis, spec, plan; binding answers | those four artifacts + recorded answers | none over the decision gate | no code; no single-winner recommendation; no option authored with knowledge of another option; binds no technology before G4 — option candidates may name stacks, only the decision gate binds |
-| **B — Builder** | builder | repo birth and milestone builds, test-first, commit per task | commits + green verification | none over scope | no silent divergence; never commits red; no guessing |
+| **B — Builder** | builder | repo birth and milestone builds, test-first, commit per task | commits + green verification | none over scope | no silent divergence; never commits red; no guessing; no handoff before proof |
 | **C — Reviewer** | reviewer | spec review (G5.5), plan review (G6.5) | review reports + verdicts | blocks plan/build on FAIL | never anchors on the artifact before an own checklist; no "looks right" verdicts |
 | **D — Reviewer** | reviewer | code review (G8) | review report + verdict | blocks close on FAIL | reads spec → plan → code, never B's evidence |
 | **E — Verifier** | verifier | blind spec-only test (G8) | test report | blocks close on FAIL | reads the spec — nothing else |
@@ -29,9 +29,14 @@ records role · provider · model · date — accountability is per document, no
 
 - **Inputs:** the approved plan, task by task. Nothing else authorizes code.
 - **Outputs:** green commits — repo birth first, then milestones to v1.
-- **Owes the family's traps discipline:** every mechanism gotcha that cost B time is recorded
-  where the next builder will find it — written down, not absorbed. A trap paid twice is B's
-  defect.
+- **Owes the family's traps discipline:** every mechanism gotcha and model-behaviour trap that
+  cost B time — a dialect the model invented, a fixture that lies while live fails — is
+  recorded where the next builder will find it — written down, not absorbed. A trap paid twice
+  is B's defect.
+- **Owes the live leg:** when the milestone's proving criterion exercises a live actor, B runs
+  the leg itself — the credential is asked for, never waited out on the human's own walk — and
+  records its observed output before reporting done. B does not request human verification of
+  work B has not demonstrated against its named proof.
 
 ## C — Reviewer / D — Reviewer / E — Verifier
 
@@ -46,6 +51,13 @@ target artifact, and the spec's actual-vs-target acceptance rows must cover it. 
 silently drops a declared target artifact fails this check — the artifact is part of the
 contract, not illustration. The same duty sits with A at G5: translating intent into
 behavioural criteria alone is not translation, it is narrowing.
+
+**Live-proof coverage is a review duty.** When a requirement's actor is external (a model over
+an API, a third-party service, a human-in-the-loop), C's own checklist includes one row per
+such criterion, and the criterion that proves the work names a live leg — a fixture-only proof
+fails spec review. The same duty sits with A at G6: the plan pins the live command with its
+environment (credential source, env plumbing, model, cost/round budget); a plan whose live leg
+declares no environment fails plan review.
 
 ## The design jury (J1–J3)
 

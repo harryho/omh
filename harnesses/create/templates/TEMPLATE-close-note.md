@@ -35,6 +35,17 @@ by rendered evidence — a screenshot at a stated size, compared element-wise ag
 |---|---|---|---|---|---|
 | <sketch / mock / sample> | <element as it appears in the target> | <what shipped> | <what is missing> | <evidence location — screenshot + size, element-wise comparison> | met / **open — <who owes it>** |
 
+## Live-leg acceptance
+
+Every acceptance criterion whose actor is external — a model over an API, a third-party
+service, a human-in-the-loop — one row each. The proof is the observed output from the real
+actor; a fixture-backed gate name is not evidence here. A live leg the builder did not run
+green blocks the close.
+
+| AC | Real actor | Leg command + environment | Observed output | Result |
+|---|---|---|---|---|
+| AC-n | <model · route> | <command — credential source, env> | <where the output is recorded> | met / **open — <who owes it>** |
+
 ## Deviations — final state
 
 | ID | Deviation | Accepted by | Date |
