@@ -9,7 +9,7 @@ the verdict informs the human, never decides.
 
 | | |
 |---|---|
-| **Author** | J2 · `opencode` · kimi-k3 · 22 Nov 2026 (fictional) |
+| **Author** | J2 · `kimi` · kimi-k3 · 22 Nov 2026 (fictional) |
 | **Juror** | seat two of three |
 | **Intake** | the intent brief, then the dossier — nothing else |
 | **Verdict** | advisory — informs the human at G4 |

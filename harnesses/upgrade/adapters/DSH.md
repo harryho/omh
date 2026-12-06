@@ -50,7 +50,7 @@ Available providers/models on this runtime (verify at launch; catalogs change):
 | `minimax-anthropic` | MiniMax-M3[1m], MiniMax-M3.1-Flash |
 | `mimo` | mimo-v2.6-flash, mimo-v2.6-pro |
 | `deepseek-anthropic` | deepseek-flash[1m], deepseek-v4-pro |
-| `opencode` | deepseek-v4-pro, deepseek-v4.1-flash, glm-5.3, glm-5.3-flash, kimi-k2.7-code, kimi-k3, minimax-m3, … |
+| `openrouter-anthropic` | nvidia/nemotron-3-ultra-550b-a55b:free — an aggregator route, not a vendor route: usable when a vendor seat is needed, never the first choice for a control role |
 
 ## Ledger stamping
 

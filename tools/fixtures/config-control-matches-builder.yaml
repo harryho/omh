@@ -8,4 +8,4 @@ roles:
   A: { provider: zai-anthropic, model: glm-5.3, type: planner }
   B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
   R: { provider: kimi, model: kimi-k2.7-code, type: reviewer }
-  V: { provider: opencode, model: glm-5.3-flash, type: verifier }
+  V: { provider: zai-anthropic, model: glm-5.3-flash, type: verifier }

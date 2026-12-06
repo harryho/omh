@@ -9,7 +9,7 @@ the verdict informs the human, never decides.
 
 | | |
 |---|---|
-| **Author** | J3 · `opencode` · deepseek-v4.1-flash · 22 Nov 2026 (fictional) |
+| **Author** | J3 · `deepseek-anthropic` · deepseek-flash[1m] · 22 Nov 2026 (fictional) |
 | **Juror** | seat three of three |
 | **Intake** | the intent brief, then the dossier — nothing else |
 | **Verdict** | advisory — informs the human at G4 |

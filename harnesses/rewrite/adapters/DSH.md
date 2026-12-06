@@ -41,8 +41,9 @@ checked against the DSH routing catalog — the profile patch that defines the p
 their model lists (in the owner's dotfiles, `agents/config/dsh/cordis.patch.yml`; deployed per
 profile at `~/.dsh/profiles/<profile>/cordis.patch.yml`). Two facts the catalog settles:
 
-- A model id exists **per provider**. `deepseek-v4.1-flash` is on `opencode`, not on
-  `deepseek-anthropic` — the same model on a different route.
+- A model id exists **per provider**. `deepseek-v4.1-flash` is not on `deepseek-anthropic` —
+  that vendor's own route carries `deepseek-flash[1m]`. A model id that exists on one vendor's
+  route may not exist on another's.
 - Modality is declared per model entry. Some ids accept text + image, others are text-only.
 
 Before trusting a preset, confirm the route still exists and check the modality you need. A

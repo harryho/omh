@@ -28,7 +28,7 @@ roles:                         # one line per role — validate-config.sh parses
   D: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash, type: reviewer }
   E: { provider: mimo, model: mimo-v2.6-pro, type: verifier }
   J1: { provider: deepseek-anthropic, model: deepseek-v4-pro, type: reviewer }
-  J2: { provider: opencode, model: kimi-k3, type: reviewer }
-  J3: { provider: opencode, model: deepseek-v4.1-flash, type: reviewer }
+  J2: { provider: kimi, model: kimi-k3, type: reviewer }
+  J3: { provider: deepseek-anthropic, model: deepseek-flash[1m], type: reviewer }
 verification: []               # pinned at first planning (G6) — the stack is earned at the decision gate, not at init
 ledger: true                   # stamp role + provider + model in every produced doc header
