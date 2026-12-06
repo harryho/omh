@@ -23,7 +23,7 @@ letter-default roles) — dependency-free; run it after any role change:
 | Check | Result |
 |---|---|
 | `omh: v2`/`omh: v3` header or `harness: <id>` missing/malformed | **error**, exit 1 |
-| Missing/malformed role line, empty provider or model | **error**, exit 1 |
+| Missing/malformed role line, missing or empty provider or model | **error**, exit 1 |
 | Type missing on a non-default letter, or an unknown type | **error**, exit 1 |
 | Zero builders, or more than one builder-typed role | **error**, exit 1 |
 | No control role (reviewer/verifier) declared | **error**, exit 1 |

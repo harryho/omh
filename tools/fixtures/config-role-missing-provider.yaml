@@ -1,0 +1,10 @@
+# AC-2 negative fixture: a role line with no provider key. The pair is the identifier —
+# a bare model name is not a role, and the same model id can exist on several routes.
+omh: v3
+harness: create
+project: fixture-role-missing-provider
+roles:
+  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
+  B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
+  C: { provider: kimi, model: kimi-k2.7-code, type: reviewer }
+  J2: { model: kimi-k3, type: reviewer }

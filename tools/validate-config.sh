@@ -6,9 +6,10 @@
 #   - roles are harness-composed letters; optional type: planner|builder|reviewer|verifier
 #   - missing type falls back to family letter defaults (A planner, B builder,
 #     C/D reviewer, E verifier); any other letter without a type is an error
-# Errors (exit 1): schema/harness/role problems; unknown or missing type; zero or
-#   multiple builders; no control role; an `independence:` pair with equal models or
-#   unknown letters.
+# Errors (exit 1): schema/harness/role problems; unknown or missing type; a role line
+#   missing its provider or model (the pair is the identifier — a bare model name is
+#   not a role); zero or multiple builders; no control role; an `independence:` pair
+#   with equal models or unknown letters.
 # Warnings (stdout, exit 0): a reviewer/verifier sharing the builder's model — best
 #   practice is a different model, ideally a different vendor, and proceeding needs
 #   the human's recorded consent; same model on a pair with no builder in it; same
@@ -38,19 +39,21 @@ while IFS= read -r line; do
   letter=$(printf '%s' "$line" | sed -E 's/^[[:space:]]*([A-Za-z][A-Za-z0-9]*):[[:space:]]*\{.*/\1/')
   body=$(printf '%s' "$line" | sed -E 's/^[[:space:]]*[A-Za-z][A-Za-z0-9]*:[[:space:]]*\{(.*)\}.*/\1/')
   [ -z "$letter" ] && continue
-  p=$(printf '%s' "$body" | sed -E 's/.*provider:[[:space:]]*([^,}]+).*/\1/' | tr -d ' ')
-  m=$(printf '%s' "$body" | sed -E 's/.*model:[[:space:]]*([^,}]+).*/\1/' | tr -d ' ')
+  # Extract by key, not by trailing sed: an absent key must read as empty, not as
+  # the whole body (the pair schema is the identifier — a bare model name is not a role).
+  p=$(printf '%s' "$body" | grep -oE 'provider:[[:space:]]*[^,}]*' | head -1 | sed -E 's/^provider:[[:space:]]*//' | tr -d ' ')
+  m=$(printf '%s' "$body" | grep -oE 'model:[[:space:]]*[^,}]*' | head -1 | sed -E 's/^model:[[:space:]]*//' | tr -d ' ')
   t=""
   if printf '%s' "$body" | grep -Eq '(^|[,[:space:]])type:'; then
-    t=$(printf '%s' "$body" | sed -E 's/.*type:[[:space:]]*([^,}]+).*/\1/' | tr -d ' ')
+    t=$(printf '%s' "$body" | grep -oE 'type:[[:space:]]*[^,}]*' | head -1 | sed -E 's/^type:[[:space:]]*//' | tr -d ' ')
   fi
   if [ -z "$t" ]; then
     t=$(default_for "$letter")
     [ -z "$t" ] && { echo "ERROR: role $letter: missing type (add 'type: planner|builder|reviewer|verifier', or use a family default letter A-E)"; exit 1; }
   fi
   case "$t" in planner|builder|reviewer|verifier) ;; *) echo "ERROR: role $letter: unknown type '$t'"; exit 1 ;; esac
-  [ -z "$p" ] && { echo "ERROR: role $letter: provider empty"; exit 1; }
-  [ -z "$m" ] && { echo "ERROR: role $letter: model empty"; exit 1; }
+  [ -z "$p" ] && { echo "ERROR: role $letter: provider missing or empty (a role is a { provider, model } pair — the pair is the identifier)"; exit 1; }
+  [ -z "$m" ] && { echo "ERROR: role $letter: model missing or empty (a role is a { provider, model } pair — the pair is the identifier)"; exit 1; }
   P[$letter]=$p; M[$letter]=$m; T[$letter]=$t
   order+=("$letter")
 done < <(grep -E "^[[:space:]]*[A-Za-z][A-Za-z0-9]*:[[:space:]]*\{" "$f")

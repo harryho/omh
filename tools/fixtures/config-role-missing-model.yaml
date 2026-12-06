@@ -1,0 +1,8 @@
+# AC-2 negative fixture: a role line with no model key — the pair is the identifier.
+omh: v3
+harness: create
+project: fixture-role-missing-model
+roles:
+  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
+  B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
+  C: { provider: kimi, type: reviewer }
