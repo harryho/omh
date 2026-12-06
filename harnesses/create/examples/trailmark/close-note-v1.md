@@ -36,6 +36,17 @@ Every AC and every definition-of-v1 criterion, one row each; no collapsing:
 
 No open rows — the walk is complete, which is what makes this the v1 close.
 
+## Target-artifact acceptance
+
+None declared — the intent inputs named no sketch, mock, wireframe or sample output, so no
+actual-vs-target row is owed. The section stays so its absence is explained, not assumed.
+
+## Live-leg acceptance
+
+None in v1 — no requirement's actor is external, so no live leg is owed: every criterion above
+is proven by a machine gate or by a named human verifier. The section stays so its absence is
+explained, not assumed.
+
 ## Deviations — final state
 
 | ID | Deviation | Accepted by | Date |

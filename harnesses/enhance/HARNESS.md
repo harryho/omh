@@ -138,8 +138,8 @@ it and what outputs to expect, which is the raw material of a behaviour pin.
 
 ## Provenance
 
-Extracted from the rml-studio ML-flows design (2026-11-22,
-`docs/superpowers/specs/2026-11-22-enhance-harness-design.md`) and an 8-tutorial survey
+Extracted from the rml-studio ML-flows design (2026-11-22 — a working document outside this
+repository: the law it produced shipped, the document itself did not) and an 8-tutorial survey
 (mlr3, nnet, xgboost, ARIMA/NFLX, keras MLP, HAR LSTM, abalone, neuralnet — fetched and
 consolidated 2026-11-22). Claims in this document are labelled **Verified** (fetched sources)
 per family law.

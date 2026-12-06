@@ -15,7 +15,8 @@
 >
 > **M1 is repo birth.** Milestone M1 of a create run is repo birth and must instantiate the
 > repo-birth checklist — version control, CI, a development environment, the walking
-> skeleton, green tests — before any other milestone's work builds on it.
+> skeleton, green tests, the agent-instructions file — before any other milestone's work builds
+> on it.
 
 ## Global constraints
 
@@ -29,8 +30,8 @@
 
 ## Test story
 
-Mandatory. A plan with no test story is not a plan (the unit / functional / coverage / manual
-layers, what each proves, and which commands CI or the operator actually run — the
+Mandatory. A plan with no test story is not a plan (the unit / functional / coverage / live /
+manual layers, what each proves, and which commands CI or the operator actually run — the
 verification commands are pinned here, at first planning):
 
 | Layer | What it proves | Where |
@@ -38,6 +39,7 @@ verification commands are pinned here, at first planning):
 | **Unit** | the skeleton's store module — first test `skeleton_store_roundtrips_one_trip` proves an entry survives a store round-trip | runs under `scripts/verify.sh` |
 | **Functional** | the walking skeleton end to end — `walk_one_stored_trip_end_to_end` proves one page renders one stored trip | CI runs `scripts/verify.sh` on every push to main |
 | **Coverage** | threshold off at M1 — the skeleton proves the spine, not breadth; policy recorded here so silence is explained | n/a |
+| **Live** | none in M1 — no requirement's actor is external in v1, so no live leg is owed; the layer stays in the table so its absence is explained | n/a |
 | **Manual** | a family member opens the served page in a browser and sees the stored trip — listed as manual, verified at the milestone review | manual, G9 |
 
 ### Task 1: repo plumbing — version control, layout, README + licence
@@ -45,17 +47,19 @@ verification commands are pinned here, at first planning):
 **Files:**
 - Create: `README.md` — first screen: what trailmark is, the one-command dev environment
 - Create: `LICENSE` — permissive MIT licence
+- Create: `AGENTS.md` — the agent instructions file, seeded from the project-rules template (the comment law included)
 - Create: `app/`, `service/`, `store/`, `scripts/`, `ci/` — the directory skeleton the spine implies: `app/` the SPA client, `service/` the map/timeline service and relay endpoint, `store/` the on-device store module, `scripts/` the two commands below, `ci/` the pipeline definition
 
 **Interfaces:**
 - Consumes: nothing — the tree is empty
-- Produces: the layout every later task files into; `scripts/bootstrap.sh` as the one dev-env command
-- Test story for this task: ships no logic — plumbing only (layout, README, licence, bootstrap), so no failing-test step; one sentence per the plan law
+- Produces: the layout every later task files into; `scripts/bootstrap.sh` as the one dev-env command; `AGENTS.md` as the repo's binding agent instructions
+- Test story for this task: ships no logic — plumbing only (layout, README, licence, bootstrap, agent instructions), so no failing-test step; one sentence per the plan law
 
 - [ ] **Step 1:** Initialise version control — the VCS binary's standard init, first commit on the main branch (fictional run; the exact command is whatever the bound toolchain pins) — expected: an empty repository, history starting at birth.
 - [ ] **Step 2:** Create the layout above with one-line README stubs per directory — content complete (see Files).
 - [ ] **Step 3:** Write `scripts/bootstrap.sh` — content: fetches the pinned toolchain, installs the client and service dependencies from their lockfiles, prepares a throwaway local store, and prints the one line that starts the dev environment. One documented command, no second undocumented step.
-- [ ] **Step 4:** Commit — `docs(m1): repo birth — layout, readme, licence, bootstrap`
+- [ ] **Step 4:** Write `AGENTS.md` — content: the project rules template filled in — the bound spine and stack from the decision record, the comment law, the spec → plan → build order, commit per task, evidence labels, and the vendoring condition.
+- [ ] **Step 5:** Commit — `docs(m1): repo birth — layout, readme, licence, agent instructions, bootstrap`
 
 ### Task 2: CI and the verification entry point
 

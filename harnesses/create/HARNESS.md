@@ -121,7 +121,8 @@ of starting over.
 Designed 22 Nov 2026 in the founding conversation with the human (scope through v1; optional
 references; a flexible two-to-four field with a fresh two-or-three-member jury whose verdict is
 shown for possible overwrite; author-plus-juror role shape). Founding spec: SPEC-CRT-1.
-**No real run yet** — the blind-divergence claim is Inferred, not Verified; the first real run
-is the proof. First real run in flight since Nov 2026: agentic-research-studio
-(`~/ws/ghb/ml/agentic-research-studio`) — the genesis claims stay Inferred until that run's
-records are reviewed; its v0.5 lesson set is recorded in the run review of 6 Dec 2026.
+**No completed real run yet** — the blind-divergence claim is Inferred, not Verified; a run
+proves it only when its records are reviewed. **First run in flight since Nov 2026:**
+agentic-research-studio, a create project whose v0.5 milestone (live agent chat) is where the
+live-actor acceptance law came from — the genesis claims stay Inferred until that run's records
+are reviewed. **Verified 6 Dec 2026:** that run's live leg ran green against the real model.

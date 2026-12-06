@@ -41,7 +41,8 @@ the derivation does not move between rounds.
 
 Round-1 S2 (tiles decision held open) unchanged and still correctly non-blocking. All
 round-1 checks re-run: FRs each carry an AC; the decisive AC is marked and now decisive in
-fact; machine ACs name gates; no decision Blocking; stories tagged; every V1 criterion
+fact; machine ACs name gates; no external-actor criterion exists in v1, so no live leg is owed
+and no fixture-only proof hides one; no decision Blocking; stories tagged; every V1 criterion
 names a proving AC; out-of-scope carries reasons.
 
 ## Plan findings (if a plan exists)

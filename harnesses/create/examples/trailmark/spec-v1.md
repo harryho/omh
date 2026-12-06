@@ -65,7 +65,10 @@ loses nothing and duplicates nothing.
 
 ## Acceptance criteria
 
-Each ties to an FR and names its proof. Given/When/Then. Mark the one that proves the work.
+Each ties to an FR and names its proof. Given/When/Then. Proof kinds: `machine:` a gate the
+runner executes; `live:` a gate run against the real external actor — none in v1, every actor
+here is the app or a person; `manual:` a verifier who can be asked. Mark the one that proves the
+work.
 
 **AC-1** *(FR-1, machine: `offline-capture`)*
 > **Given** the device has no connectivity **When** the hiker captures an entry with a photo
