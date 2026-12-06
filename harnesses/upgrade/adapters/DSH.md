@@ -1,7 +1,8 @@
 # DSH adapter — launching upgrade roles on this runtime
 
-How the four upgrade roles map onto this runtime's mechanics. Everything else in `harnesses/upgrade/`
-is runtime-neutral; this file is the only place runtime vocabulary appears.
+How the four upgrade roles map onto this runtime's mechanics. Everything else in
+`harnesses/upgrade/` is runtime-neutral; this file is the only place runtime vocabulary
+appears.
 
 ## Roles → mechanics
 

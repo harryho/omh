@@ -51,5 +51,45 @@ for f in harnesses/*/MODELS.md; do
   fi
 done
 
+# --- markdown format: narrative docs are hard-wrapped at 100 ---
+# (AGENTS.md rule 9). Table rows, fenced code, headings and YAML front matter are never
+# wrapped; a record line in a template or an example stays one line and is not gated here.
+# A line a gate greps verbatim is never rewrapped — rewrap around it, not through it.
+md_files=""
+for f in AGENTS.md RULES.md MODELS.md README.md skill/SKILL.md; do
+  [ -f "$f" ] && md_files="$md_files $f"
+done
+for d in harnesses/*/; do
+  for f in HARNESS.md ROLES.md MODELS.md README.md; do
+    [ -f "$d$f" ] && md_files="$md_files $d$f"
+  done
+  for sub in init adapters stacks; do
+    for f in "$d$sub"/*.md; do
+      [ -f "$f" ] && md_files="$md_files $f"
+    done
+  done
+done
+md_hits=$(awk '
+  FNR == 1 { infence = 0; infront = 0 }
+  {
+    line = $0
+    if (FNR == 1 && line == "---") { infront = 1; next }
+    if (infront) { if (line == "---") infront = 0; next }
+    if (line ~ /^[[:space:]]*(```|~~~)/) { infence = !infence; next }
+    if (infence) next
+    if (line ~ /^[[:space:]]*\|/) next
+    if (line ~ /^#{1,6}[[:space:]]/) next
+    if (line ~ /^[[:space:]]*([-*_][[:space:]]*){3,}$/) next
+    if (length(line) > 100) printf "%s:%d: prose line is %d chars (max 100)\n", FILENAME, FNR, length(line)
+    if (line ~ /[[:space:]]$/ && !(line ~ /  $/ && line !~ /   $/))
+      printf "%s:%d: trailing whitespace\n", FILENAME, FNR
+  }
+' $md_files)
+if [ -n "$md_hits" ]; then
+  say "FAIL family: markdown format (AGENTS.md rule 9):"
+  say "$md_hits" | sed 's/^/    /'
+  fail=1
+fi
+
 if [ $fail -eq 0 ]; then say "OK: check-family green"; fi
 exit $fail

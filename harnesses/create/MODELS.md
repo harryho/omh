@@ -58,7 +58,10 @@ builder's model or vendor is a warning that needs recorded consent.
 
 Three presets ship with create, all eight roles assigned over the family route pool:
 
-### max-diversity — the widest provider spread the five-provider route pool allows across eight roles (three collisions are unavoidable: A/J3 share `zai-anthropic`, C/J1 share `kimi`, E/J2 share `mimo`; each is a consented warning if a project picks this preset)
+### max-diversity — the widest spread the five-provider pool allows across eight roles
+
+Three collisions are unavoidable: A/J3 share `zai-anthropic`, C/J1 share `kimi`, E/J2 share
+`mimo` — each a consented warning if a project picks this preset.
 
 | Letter | Role | Route |
 |---|---|---|

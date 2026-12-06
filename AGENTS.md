@@ -40,6 +40,11 @@ Keep this file short and binding. Depth lives in the documents below — read th
    accompany it.
 8. **Root purity:** root docs define no role contracts or loop phases; harness-specific content
    lives under `harnesses/<id>/` (enforced by `tools/check-family.sh`).
+9. **Markdown format.** Narrative docs are hard-wrapped at 100 columns; a table row, a fenced
+   code block and a heading are never wrapped; a record line (a template field, a task step, an
+   example row) is one line and stays one line. No trailing whitespace — except the two spaces
+   of an explicit hard break. A line a gate greps verbatim is never rewrapped: rewrap around it,
+   not through it.
 
 Internal working notes live in `notes/` and are git-ignored — they are not part of the shipped
 harness.

@@ -36,7 +36,7 @@ Walk this checklist, record each answer — the M0 state summary of tranche 1 is
    scope is unscoped, slot 3 of the stack policy becomes a tranche-1 task.
 4. "What could serve as an independent oracle for the core logic?" → reference
    implementations, proven libraries, hand-computed vectors; if none, E2 applies.
-5. "Is there a benchmark/measurement tool?" 
+5. "Is there a benchmark/measurement tool?"
 6. "Can the UI be launched in-process with bundled data?" → if only with OS-level input or
    accessibility hooks, note it — slot 7 needs a real answer before L5.
 7. "What is deliberately slow or flaky-prone today?" → slow-suite candidates.

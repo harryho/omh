@@ -108,7 +108,8 @@ Create in the target repo:
 ## 9. Init log
 
 Write `notes/omh-init-log.md`: every question, answer, role-model confirmation, validator
-result, and accepted warning, with dates. This log is the provenance of every later "who chose which model" question.
+result, and accepted warning, with dates. This log is the provenance of every later
+"who chose which model" question.
 
 ## 10. Hand off
 
