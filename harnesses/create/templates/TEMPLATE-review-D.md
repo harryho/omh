@@ -26,6 +26,17 @@ Every verification command, executed personally — not quoted from the plan:
 |---|---|
 | | |
 
+## Live-leg wiring
+
+Only when the spec names a `live:` criterion. I check the wiring, not the run: that the leg as
+built reaches the real actor and not a fixture, that the actor's output is judged by the
+production validator (never a weaker parallel copy), and that the recorded output came from
+that actor.
+
+| AC | Leg wired to | Validator reused | Output from the real actor? | Status |
+|---|---|---|---|---|
+| AC-n | <the real actor and route> | <the production check> | yes / **no — what was used instead** | WIRED / NOT WIRED |
+
 ## FR / AC coverage
 
 One row per FR and per AC; no collapsing.

@@ -38,13 +38,14 @@ by rendered evidence — a screenshot at a stated size, compared element-wise ag
 ## Live-leg acceptance
 
 Every acceptance criterion whose actor is external — a model over an API, a third-party
-service, a human-in-the-loop — one row each. The proof is the observed output from the real
-actor; a fixture-backed gate name is not evidence here. A live leg the builder did not run
-green blocks the close.
+service — one row each. The proof is the observed output from the real actor; a fixture-backed
+gate name is not evidence here. A live leg the builder did not run green blocks the close, and
+so does a leg E could not re-run. Manual ACs stay in the AC walk above — a human who verifies
+by hand is not a live leg.
 
-| AC | Real actor | Leg command + environment | Observed output | Result |
-|---|---|---|---|---|
-| AC-n | <model · route> | <command — credential source, env> | <where the output is recorded> | met / **open — <who owes it>** |
+| AC | Real actor | Leg command + environment | B's run (G7.5) | E's re-run (G8) | Result |
+|---|---|---|---|---|---|
+| AC-n | <model · route> | <command — credential source, env, where it runs> | <the raw output, where it lives> | <E's observed output, cited from E's test report> | met / **open — <who owes it>** |
 
 ## Deviations — final state
 

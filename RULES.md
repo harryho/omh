@@ -31,10 +31,13 @@ that project — after being recorded in the decisions register, never silently.
 - A spike settles it; a guess does not. "Probably fine" is Inferred at best.
 - Reviewers and testers cite evidence for every verdict: a test name, a command output, or a
   `file:line`. "Looks right" is not a verdict.
-- Fixtures prove logic; a **live actor** — a model over an API, a third-party service, a
-  human-in-the-loop — proves behaviour. A milestone whose proving acceptance criterion is
-  exercised only against fixtures is not green: a gate fed only fixtures is not evidence that
-  the live actor works.
+- Fixtures prove logic; a **live actor** — a model over an API, a third-party service — proves
+  behaviour. A milestone whose proving acceptance criterion is exercised only against fixtures
+  is not green: a gate fed only fixtures is not evidence that the live actor works. Where a
+  harness runs a **live leg**, that leg is a gate like any other: pinned with its environment at
+  planning, re-run by the control path, and its observed output recorded at close. A human who
+  verifies by hand is a **manual** proof, not a live leg — the two never borrow each other's
+  rows.
 
 ## Commits and history
 

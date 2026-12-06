@@ -35,12 +35,12 @@ phase (E5, the reference tripwire): the element is rewritten as a requirement or
 | **G4 — the decision gate** | jury verdict recorded | the human picks one option or composes a mix; the decision gate is human by law and cannot be configured to auto; the jury verdict is advisory and may be overwritten, with the rationale recorded | decision recorded in the register — nothing downstream exists before it |
 | **G5 — spec (A)** | decision recorded | A writes the spec under family law, carrying a definition-of-v1 section and architecture decision records | spec Ready |
 | **G5.5 — C review** | spec Ready | C reviews with the anti-anchoring read order; verdict PASS · PASS-WITH-DEVIATIONS · FAIL | verdict recorded; FAIL returns to G5 |
-| **G6 — plan (A)** | spec reviewed | A writes the plan from the reviewed spec; verification commands are pinned here, at first planning — not at adoption; a spec-named live leg pins its command and environment (credential source, env plumbing, model, cost/round budget) here too | plan drafted |
+| **G6 — plan (A)** | spec reviewed | A writes the plan from the reviewed spec; verification commands are pinned here, at first planning — not at adoption; a spec-named live leg pins its command and environment here too (credential source, env plumbing, model, cost/round budget, and where it runs — CI or the operator's session); the credential is asked for at planning, never mid-build | plan drafted |
 | **G6.5 — C review** | plan drafted | C checks the plan against the spec it already reviewed | verdict recorded; FAIL returns to G6 |
 | **G7 — build (B)** | plan approved | B builds test-first, commit per task; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; the first milestone is **repo birth** — version control, CI, a development environment, the walking skeleton, green tests | tasks committed green |
-| **G7.5 — machine verify** | build reported done | every verification command in the config runs to green; an unexplained silent skip is a defect; a live gate skipped for a missing credential is E1, not a skip — the credential is asked for, never deferred to the human's own walk | all gates green |
-| **G8 — D review ∥ E test** | verify green | D (code review) and E (blind spec-only test) run blind and parallel, mutually blind; both block close | both verdicts recorded |
-| **G9 — close and graduation** | both verdicts in | deviations accepted per the gate config, the close note written, the definition-of-v1 walked; at v1 the handoff to enhance is written | milestone Shipped; at v1 the project graduates |
+| **G7.5 — machine verify** | build reported done | every verification command in the config runs to green; an unexplained silent skip is a defect; a live gate whose environment is absent is E1, not a skip — the credential is asked for, never deferred to the human's own walk | all gates green |
+| **G8 — D review ∥ E test** | verify green | D (code review) and E (blind spec-only test) run blind and parallel, mutually blind; both block close; E re-runs the spec's live leg when the spec names one | both verdicts recorded |
+| **G9 — close and graduation** | both verdicts in | deviations accepted per the gate config, the close note written — the live-leg acceptance rows included; without them the close gate stays blocked — the definition-of-v1 walked; at v1 the handoff to enhance is written | milestone Shipped; at v1 the project graduates |
 
 **Repo birth** delivers version control, CI, a development environment, the walking skeleton,
 and green tests — "it builds" is proven on day one, not asserted. The start is an empty tree:
@@ -59,14 +59,21 @@ actual-vs-target evidence **blocks the close gate**: the human signs off on what
 see, so a gate fed only test names is not a gate.
 
 **Live-actor acceptance.** When a requirement's actor is external — a model over an API, a
-third-party service, a human-in-the-loop — the acceptance criterion that proves the work names
-a **live leg**: the exact command run against the real actor, with its environment declared
-(credential source, env plumbing, the model or account exercised, a cost/round budget).
-Fixture-backed gates prove logic; only the live leg proves behaviour — a gate fed only fixtures
-is not a gate. The leg is pinned as a verification command at G6, runs at G7.5 with its
-environment present, and its observed output is recorded in the close note; the builder runs it
-green in their own session before reporting done — handing a live-actor milestone to the human
-for verification without having run the leg is handoff before proof.
+third-party service — the acceptance criterion that proves the work names a **live leg**: the
+exact command run against the real actor, with its environment declared (credential source, env
+plumbing, the model or account exercised, a cost/round budget) and the place it runs (CI or the
+operator's session). Fixture-backed gates prove logic; only the live leg proves behaviour — a
+gate fed only fixtures is not a gate. A human who verifies by hand is a **manual** proof, not a
+live leg; the two never borrow each other's rows.
+
+The leg is pinned as a verification command at G6, runs at G7.5 with its environment present,
+and its observed output is recorded in the close note; the builder runs it green in their own
+session before reporting done — handing a live-actor milestone to the human for verification
+without having run the leg is handoff before proof. **E re-runs the leg itself** at G8, from the
+command and environment handed over as a block (never the plan), and records the output E
+observed; **D checks the wiring** — that the leg as built reaches the real actor and that its
+validator is the production one, not a weaker parallel copy. A leg whose environment is absent
+is E1 — reported and asked for, never skipped.
 
 ## Gates
 
@@ -84,7 +91,7 @@ G4 is not in this table — it is not a configurable gate; it is the law of this
 
 | Id | Fires when | Effect |
 |---|---|---|
-| E1 | A blocking question no register row and no safe default can answer | stop; guessing with authority is never in scope |
+| E1 | A blocking question no register row and no safe default can answer — including a credential or environment a required live leg needs and the register does not carry | stop and ask; guessing with authority is never in scope; the blocked work resumes when the answer arrives |
 | E2 | A FAIL persists after one fix + re-review round | stop — systemic, not local |
 | E3 | Effort drifts past 1.5× the plan | stop — re-scope, don't grind |
 | E4 | The target tree is non-empty or unexplained at G0 | stop — nothing is created over a tree nobody can explain |

@@ -3,8 +3,9 @@
 <!--
 Written by E after machine verify is green (G7.5), in parallel with D's code review — the two
 are mutually blind until both are done, and both verdicts block close independently. Sources
-read: the spec ONLY. Never the plan, never B's tests, never D's report — independence is the
-entire value of this role.
+read: the spec ONLY — plus the live leg's command and environment when the spec names a
+`live:` criterion, handed over as a block. Never the plan, never B's tests, never D's report —
+independence is the entire value of this role.
 -->
 
 | | |
@@ -17,7 +18,19 @@ entire value of this role.
 | **Verdict** | **PASS** / **FAIL** (test failures block close) |
 
 > **Blind-protocol statement:** I derived every test below from the spec's acceptance criteria
-> alone. I did not open the plan, the builder's tests, or any review document.
+> alone. The only thing beyond the spec I received was the live leg's command and environment,
+> handed over as a block. I did not open the plan, the builder's tests, or any review document.
+
+## Live leg
+
+Only when the spec names a `live:` criterion. I run the leg myself, from the command and
+environment handed over as a block — the command I received, not one I inferred. A leg whose
+environment is absent is E1, reported with the missing credential named; it is never skipped,
+and a skipped leg is a FAIL.
+
+| AC | Leg command | Environment (credential, model, budget) | My observed output | Pass/fail |
+|---|---|---|---|---|
+| AC-n | | | | |
 
 ## Derived tests
 

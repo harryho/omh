@@ -59,7 +59,7 @@ for row in \
   '| B | the approved plan, task by task |' \
   '| C | the spec, then the plan |' \
   '| D | the spec, the plan, the built code |' \
-  '| E | the spec — nothing else |' \
+  '| E | the spec — plus the live leg'"'"'s command and environment when the spec names a `live:` criterion |' \
   '| J1 | the intent brief, then the dossier |' \
   '| J2 | the intent brief, then the dossier |' \
   '| J3 | the intent brief, then the dossier |' \
@@ -68,6 +68,21 @@ for row in \
 done
 grep -q 'the jury verdict is advisory' "$R/ROLES.md" || bad "ac4: ROLES.md missing the advisory-jury rule"
 grep -q 'a juror never authors' "$R/ROLES.md" || bad "ac4: ROLES.md missing the author/grade separation"
+
+# --- law markers: live-actor acceptance (a green gate is not a gate) ---
+grep -q 'Live-actor acceptance' "$R/HARNESS.md" || bad "ac4: HARNESS.md missing the live-actor acceptance law"
+grep -q 'E re-runs the leg' "$R/ROLES.md" || bad "ac4: ROLES.md missing E's live-leg re-run duty"
+grep -q 'D checks the wiring' "$R/ROLES.md" || bad "ac4: ROLES.md missing D's live-leg wiring duty"
+grep -q 'the live leg'"'"'s command and environment' "$R/ROLES.md" || bad "ac4: ROLES.md missing the live-leg intake row"
+grep -q '`live:`' "$R/templates/TEMPLATE-spec.md" || bad "ac4: spec template missing the live: proof kind"
+grep -q '| \*\*Live\*\* |' "$R/templates/TEMPLATE-plan.md" || bad "ac4: plan template missing the Live test-story layer"
+grep -q 'model-output contract' "$R/templates/TEMPLATE-plan.md" || bad "ac4: plan template missing the model-output contract"
+grep -q '## Live-leg acceptance' "$R/templates/TEMPLATE-close-note.md" || bad "ac4: close note missing the live-leg acceptance section"
+grep -q '## Live leg' "$R/templates/TEMPLATE-test-report.md" || bad "ac4: test report missing the live-leg section"
+grep -q '## Live-leg wiring' "$R/templates/TEMPLATE-review-D.md" || bad "ac4: code-review template missing the live-leg wiring section"
+grep -q 'external-actor AC is `live:`' "$R/templates/TEMPLATE-review-C.md" || bad "ac4: spec-review template missing the live-proof check"
+grep -q 'Diagnosis timebox' "$R/templates/TEMPLATE-project-rules.md" || bad "ac4: project rules missing the diagnosis timebox"
+grep -q 'Live-actor tuning' "$R/templates/TEMPLATE-project-rules.md" || bad "ac4: project rules missing the live-actor tuning timebox"
 
 # --- template markers ---
 grep -q '## References annex' "$R/templates/TEMPLATE-intent-brief.md" || bad "ac3: intent template missing the references annex"

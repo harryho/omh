@@ -4,7 +4,8 @@
 Family spec law, two binding comments kept:
 1. This spec holds WHAT and WHY — no file paths, no code. A decision-encoding type or
    state-machine shape is the only exception, trimmed to the decision-rich part.
-2. Every AC names its proof: a machine gate it can name, or a manual verifier who can be asked.
+2. Every AC names its proof: a machine gate it can name, a live leg against the real actor, or
+   a manual verifier who can be asked.
 Create adds: the decisions register opens pre-seeded from the decision record (DR-1..DR-3),
 and this spec carries the two genesis forks — the definition of v1 and the architecture
 decision records. Written by A at G5, after the decision gate; a FAIL at G5.5 returns here.
@@ -41,10 +42,11 @@ Tag each with the intent-brief capability row it implements (`← CAP-<n>`) or m
 ## Acceptance criteria
 
 Each ties to an FR and names its proof. Given/When/Then. Proof kinds: `machine:` a gate the
-runner executes; `live:` the same command pinned against the real external actor, environment
-declared (credential source, model, cost/round budget); `manual:` a verifier who can be asked.
-When a requirement's actor is external, the criterion that proves the work is `live:` — a
-fixture-only proof is a review FAIL.
+runner executes; `live:` a gate run against the real external actor — the actor and its budget
+are named here, the command and its environment are pinned in the plan; `manual:` a verifier who
+can be asked. When a requirement's actor is external, the criterion that proves the work is
+`live:` — a fixture-only proof is a review FAIL. A human who verifies by hand stays `manual:`:
+a manual proof is not a live leg.
 
 **AC-1** *(FR-1, machine: `<gate name>`)*
 > **Given** <state> **When** <action> **Then** <observable outcome>
@@ -52,8 +54,8 @@ fixture-only proof is a review FAIL.
 **AC-2** *(FR-<k>, machine: `<gate>`)* — *the one that proves the work*
 > **Given** … **When** … **Then** …
 
-**AC-3** *(FR-n, live: `<env-gated command — credential, model, budget declared in the plan>`)*
-> **Given** … **When** … **Then** <observed output from the real actor, recorded in the close note>
+**AC-3** *(FR-n, live: `<the external actor — model · route, cost/round budget>`)*
+> **Given** … **When** … **Then** <observable output from the real actor, recorded in the close note>
 
 **AC-n** *(FR-n, manual: <who verifies>)* — <plain sentence>
 

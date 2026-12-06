@@ -23,7 +23,8 @@ plan/build path on FAIL.
 
 <Written from the spec alone: for each AC, what observable evidence would prove it; for each
 story, which FR covers it. Kept verbatim as the review's anchor — this section exists before
-the reviewed artifact is opened.>
+the reviewed artifact is opened. For a `live:` AC the evidence I require is the observed
+output of the real actor, not a gate name.>
 
 | AC | Evidence it requires (my derivation) |
 |---|---|
@@ -36,9 +37,10 @@ the reviewed artifact is opened.>
 |---|---|---|---|---|
 | S1 | blocker / major / minor / spec-defect | § | | |
 
-Checks: every FR has ≥1 AC; the decisive AC is marked; every machine AC names its gate; no
-decision left Blocking; every story tagged `← CAP-<n>` or `NEW`; every definition-of-v1
-criterion names an AC that proves it; out-of-scope items carry reasons.
+Checks: every FR has ≥1 AC; the decisive AC is marked; every machine AC names its gate; every
+external-actor AC is `live:` and names its actor; no decision left Blocking; every story
+tagged `← CAP-<n>` or `NEW`; every definition-of-v1 criterion names an AC that proves it;
+out-of-scope items carry reasons.
 
 ## Plan findings (if a plan exists)
 
@@ -47,8 +49,9 @@ criterion names an AC that proves it; out-of-scope items carry reasons.
 | P1 | | | | |
 
 Checks: every AC has a task that proves it; no step contradicts the spec; the test story is
-real (unit / functional / coverage / manual); M1 instantiates the repo-birth checklist; no
-scope the inventory never authorized.
+real (unit / functional / coverage / live / manual); a live leg pins its command, its
+environment and where it runs; M1 instantiates the repo-birth checklist; no scope the inventory
+never authorized.
 
 ## Verdict reasoning
 

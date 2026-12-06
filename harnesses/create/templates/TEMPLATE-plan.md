@@ -27,8 +27,8 @@ bind. Every task's requirements implicitly include this section.>
 
 ## Test story
 
-Mandatory. A plan with no test story is not a plan (the unit / functional / coverage / manual
-layers, what each proves, and which commands CI or the operator actually runs — the
+Mandatory. A plan with no test story is not a plan (the unit / functional / coverage / live /
+manual layers, what each proves, and which commands CI or the operator actually runs — the
 verification commands are pinned here, at first planning):
 
 | Layer | What it proves | Where |
@@ -36,15 +36,19 @@ verification commands are pinned here, at first planning):
 | **Unit** | <modules + first real test names; smoke-only allowed only if the milestone ships no logic — say so in one sentence> | |
 | **Functional** | <the automated gates, commands actually run> | |
 | **Coverage** | <tooling, baseline policy, threshold on/off> | |
-| **Live** | <the real external actor exercised — model over an API, third-party service; the env-gated command, credential source + env plumbing, default leg model, cost/round budget. Mandatory when a requirement's actor is external> | |
+| **Live** | <the real external actor exercised — model over an API, third-party service; the env-gated command, credential source + env plumbing, default leg model, cost/round budget, and where it runs: CI (then the pipeline carries the credential and the env) or the operator's session (then the close note cites the run). Mandatory when a requirement's actor is external> | |
 | **Manual** | <every manual verification, listed as manual — never implied> | |
 
-When a requirement's actor is a model over an API, the plan tasks include the **model-output
-contract** like any other engineering: the grounding the actor receives (schema + one worked
-example), the output shape it must answer in, the validator that judges it — reusing the
-production checks, never a weaker parallel copy — named-error feedback with a bounded re-ask,
-and text salvage only as a backstop. Tuning against the live model is bounded: ≤3 experiments
-per defect, then report-and-block — the same law as the diagnosis timebox.
+When a requirement's actor is a model over an API, the **model-output contract** is an ordinary
+task — it appears in this plan as a task, with its files, interfaces and steps like any other,
+never as a sentence inside the test story. Its steps are: ground the actor (the schema it must
+answer in, plus one worked example); pin the output shape (one fenced block, no prose outside
+it); write the validator, reusing the production checks and never a weaker parallel copy; name
+the error it gets back and bound the re-ask to one; add text salvage as a backstop only, and log
+every salvage; run the live leg — expected PASS — and commit.
+
+Tuning against the live model is bounded: ≤3 experiments per defect, then report-and-block —
+the same timebox the project rules carry.
 
 ### Task 1: <name>
 

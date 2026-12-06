@@ -11,7 +11,7 @@ records role · provider · model · date — accountability is per document, no
 | **B — Builder** | builder | repo birth and milestone builds, test-first, commit per task | commits + green verification | none over scope | no silent divergence; never commits red; no guessing; no handoff before proof |
 | **C — Reviewer** | reviewer | spec review (G5.5), plan review (G6.5) | review reports + verdicts | blocks plan/build on FAIL | never anchors on the artifact before an own checklist; no "looks right" verdicts |
 | **D — Reviewer** | reviewer | code review (G8) | review report + verdict | blocks close on FAIL | reads spec → plan → code, never B's evidence |
-| **E — Verifier** | verifier | blind spec-only test (G8) | test report | blocks close on FAIL | reads the spec — nothing else |
+| **E — Verifier** | verifier | blind spec-only test (G8), including the re-run of a live leg the spec names | test report | blocks close on FAIL | reads the spec, and the live leg's command and environment when the spec names one — never the plan, never B's evidence |
 | **J1–J3 — Design jury** | reviewer | scoring the option field on the fixed rubric | jury scorecards | scores inform the human; a disqualifying concern returns the option to G2 | a juror never authors; a juror never sees another juror's scores |
 | Orchestrator | (lead session) | launches fresh roles, enforces gates, records outcomes | gate records | none over content | authors nothing analytical |
 | Human | — | intent gate; **the decision gate (by law)**; configured close gates | decisions | final | — |
@@ -35,8 +35,9 @@ records role · provider · model · date — accountability is per document, no
   is B's defect.
 - **Owes the live leg:** when the milestone's proving criterion exercises a live actor, B runs
   the leg itself — the credential is asked for, never waited out on the human's own walk — and
-  records its observed output before reporting done. B does not request human verification of
-  work B has not demonstrated against its named proof.
+  records its observed output before reporting done, where the close note can cite it (the
+  output lives with B's run, not only in the close note). B does not request human verification
+  of work B has not demonstrated against its named proof.
 
 ## C — Reviewer / D — Reviewer / E — Verifier
 
@@ -53,11 +54,18 @@ contract, not illustration. The same duty sits with A at G5: translating intent 
 behavioural criteria alone is not translation, it is narrowing.
 
 **Live-proof coverage is a review duty.** When a requirement's actor is external (a model over
-an API, a third-party service, a human-in-the-loop), C's own checklist includes one row per
-such criterion, and the criterion that proves the work names a live leg — a fixture-only proof
-fails spec review. The same duty sits with A at G6: the plan pins the live command with its
-environment (credential source, env plumbing, model, cost/round budget); a plan whose live leg
+an API, a third-party service), C's own checklist includes one row per such criterion, and the
+criterion that proves the work names a live leg — a fixture-only proof fails spec review. The
+same duty sits with A at G6: the plan pins the live command with its environment (credential
+source, env plumbing, model, cost/round budget, and where it runs); a plan whose live leg
 declares no environment fails plan review.
+
+**E re-runs the leg; D checks the wiring.** When the spec names a `live:` criterion, E runs the
+leg itself at G8 — the command and its environment arrive as a block, never the plan — and
+records the output E observed in the test report; a leg E cannot run because its environment is
+absent is reported as E1, never skipped. D checks the wiring: the leg as built reaches the real
+actor and not a fixture, its validator is the production one, and the recorded output came from
+that actor. Neither duty reads the other's report.
 
 ## The design jury (J1–J3)
 
@@ -95,7 +103,7 @@ outside the intake is a defect; launch prompts carry paths and protocol, never c
 | B | the approved plan, task by task | plan tasks in order; ask A on divergence — never guess |
 | C | the spec, then the plan | spec → own checklist → plan (never reverse) |
 | D | the spec, the plan, the built code | spec → plan → code |
-| E | the spec — nothing else | spec only |
+| E | the spec — plus the live leg's command and environment when the spec names a `live:` criterion | spec; the leg block; then run it |
 | J1 | the intent brief, then the dossier | brief → dossier → score |
 | J2 | the intent brief, then the dossier | brief → dossier → score |
 | J3 | the intent brief, then the dossier | brief → dossier → score |
@@ -123,5 +131,6 @@ One row per question in the plan's Clarifications appendix:
 ## Parallel D ∥ E
 
 After machine verify is green, D and E launch at the same time from their declared intakes — D
-reads spec → plan → code, E reads the spec alone — mutually blind until both are done. Both
-verdicts block close independently: D passing cannot rescue an E failure, or the reverse.
+reads spec → plan → code, E reads the spec alone (plus the live leg's command and environment
+when the spec names one) — mutually blind until both are done. Both verdicts block close
+independently: D passing cannot rescue an E failure, or the reverse.
