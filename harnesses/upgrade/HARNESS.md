@@ -29,6 +29,15 @@ orchestrator launches roles and enforces gates; it authors nothing analytical.
 | **P7 — close** | both verdicts in | the **parity table**: every census row → verdict → evidence, no blank rows (machine verdicts come from P5b/P6; `walkthrough` rows are executed by the human in one structured session from the **walkthrough pack**); deviations resolved, none silent; close note assembled by the orchestrator from role-produced artifacts | close note committed; **Shipped** |
 | **P8 — post-ship** | shipped | gaps found after ship: the **safe-default rule** — a gap with a parity-preserving safe default is fixed autonomously as a small milestone through the same roles and gates (no option questionnaire); only *new-functionality* proposals escalate; each addendum names the census row it escaped from, or E7 fires and the census gains the missing row | addendum resolved or queued; census lesson recorded |
 
+**Live-actor acceptance.** Upgrade's live leg is the census **probe row**: a probe runs the
+original's behaviour against the real engine — a database, a statistics runtime, a broker, a
+model over an API — not against a fixture. The probe's command and its engine are pinned in the
+plan at P3, executed by B at P5b with its observed output recorded per row, re-run by V at P6
+from the AC list and the plan's commands, and carried into the parity table at P7. A probe
+whose engine is absent is listed as unverified and asked for — never skipped, because a probe
+skipped for a missing engine proves nothing about the behaviour it stands for. A human who
+verifies by hand is a `walkthrough` row, not a probe: the two never borrow each other's rows.
+
 ## Gates
 
 Per-run approval checkpoints, each `auto` (roles gate each other; the human sees the digest) or

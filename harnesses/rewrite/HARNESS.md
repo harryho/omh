@@ -19,13 +19,27 @@ check   (A)     review  (A)     review  (B)     gates   (parallel)         note 
 | **P0 — state check** | a request to work a milestone | tree clean or changes explained; unexplained changes stop everything (escalation E4) | tree state explained |
 | **P1 — spec (A)** | tree explained | A writes the spec from the inventory, using the spec template; status Draft until the definition of ready holds: every FR has ≥1 AC; the decisive AC is marked; every machine AC names its gate; no decision left Blocking | spec **Ready to build** |
 | **P1.5 — C spec review** | spec Ready | C reviews with the anti-anchoring read order (spec → own checklist → then the plan if one exists); verdict PASS / PASS-WITH-DEVIATIONS / FAIL; FAIL blocks P2; re-review in a new dated file, old reports never edited | verdict recorded, no blocking findings |
-| **P2 — plan (A)** | P1.5 exit | A writes the plan (plan template): exact files, complete content, test-first steps, commits, and the mandatory test story (unit / functional / coverage / manual) | plan drafted with test story |
+| **P2 — plan (A)** | P1.5 exit | A writes the plan (plan template): exact files, complete content, test-first steps, commits, and the mandatory test story (unit / functional / coverage / live / manual) | plan drafted with test story |
 | **P2.5 — C plan review** | plan drafted | C checks the plan against the spec it already reviewed: every AC has a proving task; no step contradicts the spec; the test story is real; the human gate for the plan (if set) is satisfied | plan approved per gates config |
 | **P3 — build (B)** | approved plan | B executes task by task: failing test → run it → minimal implementation → green → commit; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; divergence stops the line for a clarification; estimate drift >1.5× the plan is escalation E3 | every task committed; local checks green |
-| **P4 — machine verify** | build complete | every command in config `verification:` runs to green; anything unverifiable is listed explicitly — an unexplained silent skip is a defect | all gates green, or unverified list accepted |
-| **P4.5 — D review ∥ E test** | P4 exit | D (code review) and E (independent test) launch in parallel, fresh from their declared intake, mutually blind; both block close; E never reads the plan or B's tests | both verdicts recorded; deviations accepted per gates |
-| **P5 — close** | both verdicts in | AC walk with evidence pointers; deviations resolved (minor self-accepted by D and logged; major/blocker → E6); close note written from the template; digest for the human | close note committed; milestone Shipped |
+| **P4 — machine verify** | build complete | every command in config `verification:` runs to green; anything unverifiable is listed explicitly — an unexplained silent skip is a defect; a live leg whose environment is absent is listed as unverified and asked for, never skipped | all gates green, or unverified list accepted |
+| **P4.5 — D review ∥ E test** | P4 exit | D (code review) and E (independent test) launch in parallel, fresh from their declared intake, mutually blind; both block close; E never reads the plan or B's tests; E re-runs the spec's live leg when the spec names one | both verdicts recorded; deviations accepted per gates |
+| **P5 — close** | both verdicts in | AC walk with evidence pointers; deviations resolved (minor self-accepted by D and logged; major/blocker → E6); close note written from the template, live-leg acceptance rows included — without them the close stays blocked; digest for the human | close note committed; milestone Shipped |
 | **P6 — next** | P5 exit | name the next milestone from the inventory; re-check open decisions; re-enter at P0 | next milestone entered |
+
+**Live-actor acceptance.** When a requirement's actor is external — a model over an API, a
+third-party service — the criterion that proves the work names a **live leg**: the command run
+against the real actor, with its environment declared (credential source, env plumbing, the
+model or account exercised, a cost/round budget) and the place it runs (CI or the operator's
+session). Fixture-backed gates prove logic; only the live leg proves behaviour. A human who
+verifies by hand is a **manual** proof, not a live leg.
+
+The leg is pinned as a verification command at P2, runs at P4 with its environment present, and
+its observed output is recorded in the close note; B runs it green before reporting done.
+**E re-runs the leg itself** at P4.5 — the command and environment arrive as a block, never the
+plan — and records the output E observed; **D checks the wiring**: the leg as built reaches the
+real actor, and its validator is the production one. A leg whose environment is absent is
+listed as unverified and asked for, never skipped.
 
 ## Gates
 

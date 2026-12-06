@@ -33,8 +33,9 @@ anti-anchoring record and must exist before the plan is opened.>
 |---|---|---|---|---|
 | S1 | blocker / major / minor / spec-defect | § | | |
 
-Checks: every FR has ≥1 AC; the decisive AC is marked; every machine AC names its gate; no
-decision left Blocking; every story tagged `← id` or `NEW`; out-of-scope items carry reasons.
+Checks: every FR has ≥1 AC; the decisive AC is marked; every machine AC names its gate; every
+external-actor AC is `live:` and names its actor; no decision left Blocking; every story tagged
+`← id` or `NEW`; out-of-scope items carry reasons.
 
 ## 2. Plan findings (if a plan exists)
 
@@ -43,7 +44,8 @@ decision left Blocking; every story tagged `← id` or `NEW`; out-of-scope items
 | P1 | | | | |
 
 Checks: every AC has a task that proves it; no step contradicts the spec; the test story is real
-(unit / functional / coverage / manual); scope the inventory never authorized.
+(unit / functional / coverage / live / manual); a live leg pins its command, its environment and
+where it runs; scope the inventory never authorized.
 
 ## 3. Verdict reasoning
 

@@ -9,7 +9,7 @@ model · date) — accountability is per document, not per project.
 | **B — Builder** | task-by-task execution | commits + green machine gates | none over scope | no silent divergence; no guessing (clarify, per RULES) |
 | **C — Spec reviewer** | spec+plan soundness, pre-build | review report + verdict | blocks entry to build on FAIL | never anchors on the plan before own checklist |
 | **D — Code reviewer** | built code vs spec, post-build | review report + verdict | blocks close on FAIL; self-accepts only minor deviations (logged) | no "looks right" verdicts |
-| **E — Independent tester** | spec-derived tests | own suite + evidence report | blocks close on test failure | never reads the plan or B's tests |
+| **E — Independent tester** | spec-derived tests, the re-run of a live leg the spec names | own suite + evidence report | blocks close on test failure | never reads the plan or B's tests |
 | **Human** | escalations + per-gate overrides | decisions, digests | final | — |
 
 ## A — Architect
@@ -31,6 +31,10 @@ model · date) — accountability is per document, not per project.
   Clarifications appendix), then proceed. Asking is always in scope; guessing never is.
 - **Never:** widens scope ("while I'm here…"), absorbs a plan error into code, commits red, or
   edits the spec or inventory to match what was built.
+- **Owes the live leg:** when the milestone's proving criterion exercises a live actor, B runs
+  the leg itself — the credential is asked for, never waited out on the human's own walk — and
+  records the observed output before reporting done, where the close note can cite it. B never
+  hands over work it has not demonstrated against its named proof.
 
 ## C — Spec reviewer (pre-build)
 
@@ -53,6 +57,9 @@ model · date) — accountability is per document, not per project.
 - **Looks for:** the traceability chain story → FR → criterion → test/site → evidence, reporting
   every broken link; tests written to pass rather than to prove; implementation decisions the spec
   never authorized.
+- **Checks the live wiring:** when the spec names a `live:` criterion, D checks the leg as built
+  reaches the real actor and not a fixture, that the actor's output is judged by the production
+  validator, and that the recorded output came from that actor.
 - **Deviations:** minor ones may be self-accepted and logged; any major or blocker deviation is an
   escalation to the human.
 - **Verdict:** PASS · PASS-WITH-DEVIATIONS · FAIL. FAIL blocks close and returns the work to B.
@@ -61,9 +68,13 @@ model · date) — accountability is per document, not per project.
 
 ## E — Independent tester (post-build, parallel with D)
 
-- **Reads:** the spec. Only the spec — never the plan, never B's tests, never D's report.
+- **Reads:** the spec. Only the spec — never the plan, never B's tests, never D's report. When the
+  spec names a `live:` criterion, E also receives that leg's command and environment as a block,
+  and E re-runs the leg itself.
 - **Derives:** tests from the acceptance criteria alone, mapping each derived test to the criterion
   it proves, then runs them and records evidence.
+- **On a live leg:** E records the output E observed, not a quoted one; a leg whose environment is
+  absent is reported as unverified and asked for — never skipped, and a skipped leg is a FAIL.
 - **Outputs:** an own test suite + evidence report; tests worth keeping are folded into the main
   suite at close, not before (independence first, consolidation after).
 - **Verdict:** test failures block close.
@@ -90,7 +101,7 @@ and protocol, never conclusions.
 | B | the approved plan, task by task | plan tasks in listed order; ask A on divergence — never guess |
 | C | the spec, then the plan | spec first — derive your own checklist from it — then the plan |
 | D | the spec, the plan, the built code | spec, then plan, then the built code; never B's session |
-| E | the spec — nothing else | the spec, top to bottom |
+| E | the spec — plus the live leg's command and environment when the spec names a `live:` criterion | the spec, top to bottom; the leg block; then run it |
 
 ## Independence matrix
 
@@ -114,6 +125,6 @@ One row per question in the plan's Clarifications appendix:
 ## Parallel review (D ∥ E)
 
 After machine gates are green, D and E launch at the same time, from the same fresh state: D reads
-spec → plan → code; E reads spec only. They must not see each other's output before either
-finishes. Both verdicts block close independently — D passing cannot rescue an E failure, or the
-reverse.
+spec → plan → code; E reads spec only (plus the live leg's command and environment when the spec
+names one). They must not see each other's output before either finishes. Both verdicts block
+close independently — D passing cannot rescue an E failure, or the reverse.

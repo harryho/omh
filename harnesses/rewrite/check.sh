@@ -35,6 +35,17 @@ grep -q "no code" "$R/templates/TEMPLATE-spec.md" || bad "ac3: TEMPLATE-spec.md 
 grep -q "Test story" "$R/templates/TEMPLATE-plan.md" || bad "ac3: TEMPLATE-plan.md missing test story"
 grep -q "Clarifications" "$R/templates/TEMPLATE-plan.md" || bad "ac3: TEMPLATE-plan.md missing Clarifications"
 
+# --- law: live-actor acceptance (a green gate is not a gate) ---
+grep -q 'Live-actor acceptance' "$R/HARNESS.md" || bad "law: HARNESS.md missing the live-actor acceptance law"
+grep -q 'E re-runs the leg' "$R/ROLES.md" || bad "law: ROLES.md missing E's live-leg re-run duty"
+grep -q 'Checks the live wiring' "$R/ROLES.md" || bad "law: ROLES.md missing D's live-leg wiring duty"
+grep -q '`live:`' "$R/templates/TEMPLATE-spec.md" || bad "law: spec template missing the live: proof kind"
+grep -q '| \*\*Live\*\* |' "$R/templates/TEMPLATE-plan.md" || bad "law: plan template missing the Live test-story layer"
+grep -q '## 2. Live-leg acceptance' "$R/templates/TEMPLATE-close.md" || bad "law: close template missing the live-leg acceptance section"
+grep -q '## 1. Live leg' "$R/templates/TEMPLATE-test-report.md" || bad "law: test report missing the live-leg section"
+grep -q '## 2. Live-leg wiring' "$R/templates/TEMPLATE-review-D.md" || bad "law: code-review template missing the live-leg wiring section"
+grep -q 'external-actor AC is `live:`' "$R/templates/TEMPLATE-review-C.md" || bad "law: spec-review template missing the live-proof check"
+
 # --- law: ROLES.md must include the Intake section, one drifted-checkable row per role ---
 grep -q "## Intake" "$R/ROLES.md" || bad "law: ROLES.md missing the Intake section"
 for row in \
@@ -42,7 +53,7 @@ for row in \
   '| B | the approved plan, task by task |' \
   '| C | the spec, then the plan |' \
   '| D | the spec, the plan, the built code |' \
-  '| E | the spec — nothing else |'; do
+  '| E | the spec — plus the live leg'"'"'s command and environment when the spec names a `live:` criterion |'; do
   grep -qF "$row" "$R/ROLES.md" || bad "law: intake row drifted or missing: $row"
 done
 

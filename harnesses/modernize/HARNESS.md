@@ -31,6 +31,13 @@ Three disciplines hold the contract:
   tranche must keep green. Anything slow, flaky, or environmental lives in a slow suite
   outside it — never inside, never silently.
 
+**Live-actor acceptance.** Modernize's live leg is the verify command itself: when a pinned
+behaviour reaches a real actor — a model over an API, a third-party service, a database — the
+command that exercises it runs against that actor, not against a fixture, and it belongs in the
+command block V re-runs at M6. A leg whose environment is absent is reported with the
+environment named, never quietly dropped from the block; a fixture that passes while the live
+actor fails is the defect this exists to catch.
+
 ## The input contract — what an upgrade hands over
 
 When the loop starts because an `upgrade` just shipped, the close note's **modernize

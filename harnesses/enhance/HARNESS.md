@@ -65,6 +65,13 @@ Infrastructure-only tranches (e.g. standing up a backend) may run `C0+C5+probes`
 A FAIL returns one stage — N6→N4, N3→N2 — never to zero. Scope drift found at N5 is a hard
 stop, never absorbed.
 
+**Live-actor acceptance.** Enhance's live leg is the demo flow and the evaluation command
+block: when a capability reaches a real actor — a model over an API, a third-party service, a
+dataset — the command that exercises it runs against that actor and belongs in the block V
+re-runs at N6, plus the catalogue row the human opens. A leg whose environment is absent is
+reported with the environment named, never skipped; a fixture that passes while the live actor
+fails is the defect this exists to catch.
+
 ## Gates
 
 The **direction gate is human by law** — no config may set it to auto: which capability the app

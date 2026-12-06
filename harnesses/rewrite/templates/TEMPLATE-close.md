@@ -19,22 +19,33 @@ lives. Manual ACs are listed with their verifier and date, or marked open — ne
 |---|---|---|---|
 | AC-1 | | <test name / command output / `file:line` / manual verifier + date> | pass / fail / **open — <who owes it>** |
 
-## 2. Deviations — final state
+## 2. Live-leg acceptance
+
+Every acceptance criterion whose actor is external — a model over an API, a third-party
+service — one row each. The proof is the observed output from the real actor; a fixture-backed
+gate name is not evidence here. A live leg B did not run green blocks the close, and so does a
+leg E could not re-run. Manual ACs stay in the AC walk above.
+
+| AC | Real actor | Leg command + environment | B's run (P4) | E's re-run (P4.5) | Result |
+|---|---|---|---|---|---|
+| AC-n | <model · route> | <command — credential source, env, where it runs> | <the raw output, where it lives> | <E's observed output, cited from E's report> | met / **open — <who owes it>** |
+
+## 3. Deviations — final state
 
 | ID | Deviation | Accepted by | Date |
 |---|---|---|---|
 
-## 3. Inventory update
+## 4. Inventory update
 
 Rows whose disposition changed during the milestone (recorded, never silent):
 
 | id | was | now | why |
 |---|---|---|---|
 
-## 4. Digest (for the human)
+## 5. Digest (for the human)
 
 ≤10 lines: what shipped, what proved it, what is unverified, what is next.
 
-## 5. Next milestone
+## 6. Next milestone
 
 <name + the inventory rows it draws from>

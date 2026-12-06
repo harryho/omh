@@ -25,7 +25,18 @@ Every verification command, executed personally — not quoted from the plan:
 |---|---|
 | | |
 
-## 2. FR / AC coverage
+## 2. Live-leg wiring
+
+Only when the spec names a `live:` criterion. I check the wiring, not the run: that the leg as
+built reaches the real actor and not a fixture, that the actor's output is judged by the
+production validator (never a weaker parallel copy), and that the recorded output came from
+that actor.
+
+| AC | Leg wired to | Validator reused | Output from the real actor? | Status |
+|---|---|---|---|---|
+| AC-n | <the real actor and route> | <the production check> | yes / **no — what was used instead** | WIRED / NOT WIRED |
+
+## 3. FR / AC coverage
 
 One row per FR and per AC; no collapsing.
 
@@ -36,7 +47,7 @@ One row per FR and per AC; no collapsing.
 
 **Decisive AC:** <which> — <verdict>.
 
-## 3. Traceability chain
+## 4. Traceability chain
 
 | Story | → FR | → AC | → test/site | Intact? |
 |---|---|---|---|---|
@@ -45,7 +56,7 @@ One row per FR and per AC; no collapsing.
 The dangerous case is not a failing AC (that is loud); it is a passing AC that no longer
 describes its story, or an orphaned story.
 
-## 4. Findings
+## 5. Findings
 
 | # | Severity | Finding | Evidence | Suggested fix |
 |---|---|---|---|---|
@@ -56,13 +67,13 @@ authorized; never-invent violations (behaviour claimed as port, absent from the 
 Unnecessary comments, or comments citing spec/plan identifiers (`FR-n`, `AC-n`, `DR-n`,
 task numbers), are findings with the ordinary deviation disposition.
 
-## 5. Deviations
+## 6. Deviations
 
 | ID | Deviation | Severity | Disposition |
 |---|---|---|---|
 | D1 | | minor | self-accepted + logged / **escalated (major/blocker → human)** |
 
-## 6. Verdict reasoning
+## 7. Verdict reasoning
 
 <What convinced me; what would flip the verdict.>
 

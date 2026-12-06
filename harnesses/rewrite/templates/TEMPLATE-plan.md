@@ -15,14 +15,15 @@ from where they bind. Every task's requirements implicitly include this section.
 
 ## Test story
 
-Mandatory. A plan with no test story is not a plan (the unit / functional / coverage / manual
-layers, what each proves, and which commands CI or the operator actually runs):
+Mandatory. A plan with no test story is not a plan (the unit / functional / coverage / live /
+manual layers, what each proves, and which commands CI or the operator actually runs):
 
 | Layer | What it proves | Where |
 |---|---|---|
 | **Unit** | <modules + first real test names; smoke-only allowed only if the milestone ships no logic — say so in one sentence> | |
 | **Functional** | <the automated gates, commands actually run> | |
 | **Coverage** | <tooling, baseline policy, threshold on/off> | |
+| **Live** | <the real external actor exercised — model over an API, third-party service; the env-gated command, credential source + env plumbing, default leg model, cost/round budget, and where it runs: CI (then the pipeline carries the credential and the env) or the operator's session (then the close note cites the run). Mandatory when a requirement's actor is external> | |
 | **Manual** | <every manual verification, listed as manual — never implied> | |
 
 ### Task 1: <name>

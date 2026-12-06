@@ -4,7 +4,8 @@
 Two binding comments, keep both:
 1. This spec holds WHAT and WHY — no file paths, no code. A decision-encoding type or
    state-machine shape is the only exception, trimmed to the decision-rich part.
-2. Every AC names its proof: a machine gate it can name, or a manual verifier who can be asked.
+2. Every AC names its proof: a machine gate it can name, a live leg against the real actor, or
+   a manual verifier who can be asked.
 Title by outcome ("M1 loads a year of history in one second"), not by artifact ("data layer").
 Delete sections that do not apply, except §3–§5.
 -->
@@ -41,13 +42,20 @@ never-invent audit trail.
 
 ## 4. Acceptance criteria
 
-Each ties to an FR. Given/When/Then. Mark the one that proves the work.
+Each ties to an FR. Given/When/Then. Proof kinds: `machine:` a gate the runner executes; `live:`
+a gate run against the real external actor — the actor and its budget are named here, the
+command and its environment are pinned in the plan; `manual:` a verifier who can be asked. When
+a requirement's actor is external, the criterion that proves the work is `live:` — a fixture-only
+proof is a review FAIL. A human who verifies by hand stays `manual:`.
 
 **AC-1** *(FR-1, machine: `<gate name>`)*
 > **Given** <state> **When** <action> **Then** <observable outcome>
 
 **AC-2** *(FR-<k>, machine: `<gate>`)* — *the one that proves the work*
 > **Given** … **When** … **Then** …
+
+**AC-n** *(FR-n, live: `<the external actor — model · route, cost/round budget>`)*
+> **Given** … **When** … **Then** <observable output from the real actor, recorded in the close note>
 
 **AC-n** *(FR-n, manual: <who verifies>)* — <plain sentence>
 
