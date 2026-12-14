@@ -60,7 +60,7 @@ grep -q 'Stack policies' "$R/HARNESS.md" || bad "ac4: HARNESS.md missing the sta
 grep -q 'stack.policy' "$R/HARNESS.md" || bad "ac4: HARNESS.md missing the stack.policy selector"
 grep -q 'stack.policy' "$R/init/INIT.md" || bad "ac4: INIT.md missing the stack-policy question"
 
-# --- v0.1.2: run-hardened law (rml-studio run review, notes/rml-studio-run-review-2026-11-21.md) ---
+# --- v0.1.2: run-hardened law, from the run review of the rml-studio upgrade ---
 grep -q 'Diagnosis timebox' "$R/HARNESS.md" || bad "v012: HARNESS.md missing the diagnosis timebox"
 grep -q 'Worktree discipline' "$R/HARNESS.md" || bad "v012: HARNESS.md missing worktree discipline"
 grep -q 'platform matrix' "$R/HARNESS.md" || bad "v012: HARNESS.md missing the platform matrix"

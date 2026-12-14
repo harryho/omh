@@ -1,4 +1,6 @@
 # FCP-1 — capability note (rev 1)
+
+*Worked example — StockPlot is fictional; its dates, people, requests and metrics are invented.*
 <!--
 Authored by A at N2 from the direction gate's decision. The note is the whole of B's authority;
 R pass 1 judges it at N3 — nothing builds before a PASS.

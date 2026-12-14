@@ -1,4 +1,6 @@
 # FCP-1 — independent verification report
+
+*Worked example — StockPlot is fictional; its dates, people, requests and metrics are invented.*
 <!--
 Authored by V at N6, launched in parallel with R pass 2. Fresh context, blind: V reads the
 acceptance criteria and the command block — nothing else.

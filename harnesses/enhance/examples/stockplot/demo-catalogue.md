@@ -1,5 +1,7 @@
 # Demo-flow catalogue — StockPlot
 
+*Worked example — StockPlot is fictional; its dates, people, requests and metrics are invented.*
+
 | | | | |
 |---|---|---|---|
 | Ledger owner | A · deepseek · glm-5.3-flash | Date | 2026-11-22 |

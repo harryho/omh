@@ -1,4 +1,6 @@
 # FCP-1 — tranche close
+
+*Worked example — StockPlot is fictional; its dates, people, requests and metrics are invented.*
 <!--
 Assembled by the orchestrator at N7 from role-produced artifacts — assembly, not authorship.
 The human close gate approves this record; the loop then returns to N0.

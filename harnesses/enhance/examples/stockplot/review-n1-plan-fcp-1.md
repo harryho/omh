@@ -1,4 +1,6 @@
 # FCP-1 — capability-note review (R pass 1)
+
+*Worked example — StockPlot is fictional; its dates, people, requests and metrics are invented.*
 <!--
 Authored by R at N3, before any build. Anti-anchoring read order: HARNESS and the ledgers first,
 then the note. FAIL blocks build; a re-review is a new dated section — an old verdict is never

@@ -65,13 +65,16 @@ differ between loops.
 | Understand the rewrite loop | [`harnesses/rewrite/HARNESS.md`](harnesses/rewrite/HARNESS.md) |
 | Understand the upgrade loop | [`harnesses/upgrade/HARNESS.md`](harnesses/upgrade/HARNESS.md) |
 | Understand the modernize loop | [`harnesses/modernize/HARNESS.md`](harnesses/modernize/HARNESS.md) |
+| Understand the enhance loop | [`harnesses/enhance/HARNESS.md`](harnesses/enhance/HARNESS.md) |
+| Understand the create loop | [`harnesses/create/HARNESS.md`](harnesses/create/HARNESS.md) |
 | Pick the right stack mechanism for an upgrade | [`harnesses/upgrade/stacks/`](harnesses/upgrade/stacks/) |
 | Pick the right stack mechanism for modernizing | [`harnesses/modernize/stacks/`](harnesses/modernize/stacks/) |
-| Know what each role may and may not do | [`harnesses/rewrite/ROLES.md`](harnesses/rewrite/ROLES.md) · [`harnesses/upgrade/ROLES.md`](harnesses/upgrade/ROLES.md) · [`harnesses/modernize/ROLES.md`](harnesses/modernize/ROLES.md) |
-| Scaffold a new project | [`harnesses/rewrite/init/INIT.md`](harnesses/rewrite/init/INIT.md) · [`harnesses/upgrade/init/INIT.md`](harnesses/upgrade/init/INIT.md) · [`harnesses/modernize/init/INIT.md`](harnesses/modernize/init/INIT.md) |
+| Pick the right stack mechanism for enhancing | [`harnesses/enhance/stacks/`](harnesses/enhance/stacks/) |
+| Know what each role may and may not do | [`harnesses/rewrite/ROLES.md`](harnesses/rewrite/ROLES.md) · [`harnesses/upgrade/ROLES.md`](harnesses/upgrade/ROLES.md) · [`harnesses/modernize/ROLES.md`](harnesses/modernize/ROLES.md) · [`harnesses/enhance/ROLES.md`](harnesses/enhance/ROLES.md) · [`harnesses/create/ROLES.md`](harnesses/create/ROLES.md) |
+| Scaffold a new project | [`harnesses/rewrite/init/INIT.md`](harnesses/rewrite/init/INIT.md) · [`harnesses/upgrade/init/INIT.md`](harnesses/upgrade/init/INIT.md) · [`harnesses/modernize/init/INIT.md`](harnesses/modernize/init/INIT.md) · [`harnesses/enhance/init/INIT.md`](harnesses/enhance/init/INIT.md) · [`harnesses/create/init/INIT.md`](harnesses/create/init/INIT.md) |
 | Validate a config | [`tools/validate-config.sh`](tools/validate-config.sh) |
-| Run the roles on a specific agent runtime | [`harnesses/rewrite/adapters/`](harnesses/rewrite/adapters/) · [`harnesses/upgrade/adapters/`](harnesses/upgrade/adapters/) · [`harnesses/modernize/adapters/`](harnesses/modernize/adapters/) |
-| See a worked example end to end | [`harnesses/rewrite/examples/ledgerlite/`](harnesses/rewrite/examples/ledgerlite/) · [`harnesses/upgrade/examples/stockplot/`](harnesses/upgrade/examples/stockplot/) · [`harnesses/modernize/examples/stockpad/`](harnesses/modernize/examples/stockpad/) |
+| Run the roles on a specific agent runtime | [`harnesses/rewrite/adapters/`](harnesses/rewrite/adapters/) · [`harnesses/upgrade/adapters/`](harnesses/upgrade/adapters/) · [`harnesses/modernize/adapters/`](harnesses/modernize/adapters/) · [`harnesses/enhance/adapters/`](harnesses/enhance/adapters/) · [`harnesses/create/adapters/`](harnesses/create/adapters/) |
+| See a worked example end to end | [`harnesses/rewrite/examples/ledgerlite/`](harnesses/rewrite/examples/ledgerlite/) · [`harnesses/upgrade/examples/stockplot/`](harnesses/upgrade/examples/stockplot/) · [`harnesses/modernize/examples/stockpad/`](harnesses/modernize/examples/stockpad/) · [`harnesses/enhance/examples/stockplot/`](harnesses/enhance/examples/stockplot/) · [`harnesses/create/examples/trailmark/`](harnesses/create/examples/trailmark/) |
 
 ## Shared law (every harness repeats it verbatim in its own MODELS.md)
 

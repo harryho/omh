@@ -1,5 +1,7 @@
 # Traps ledger — StockPlot
 
+*Worked example — StockPlot is fictional; its dates, people, requests and metrics are invented.*
+
 <!--
 Family discipline, unchanged — mechanism and environment gotchas, written while the scar is
 fresh. Run two never rediscovers run one: a trap paid twice is B's defect.

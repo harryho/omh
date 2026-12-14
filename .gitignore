@@ -3,6 +3,6 @@
 .DS_Store
 *~
 *.swp
-# Internal working notes — not part of the shipped harness
+# Internal working notes and design docs — not part of the shipped harness
 notes/
-docs/.superpowers/
+docs/

@@ -1,4 +1,6 @@
 # FCP-1 — diff review (R pass 2)
+
+*Worked example — StockPlot is fictional; its dates, people, requests and metrics are invented.*
 <!--
 Authored by R at N6, in parallel with V. Reads the approved note, then the branch diff — never
 B's evidence or V's report. One model across both passes by design.

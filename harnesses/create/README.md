@@ -88,6 +88,6 @@ references; the flexible two-to-four field with a fresh two-or-three-member jury
 is shown for possible overwrite; the author-plus-juror role shape). Founding spec: SPEC-CRT-1.
 **No completed real run yet** — the blind-divergence claim is marked Inferred, not Verified, in
 `HARNESS.md`; a run proves it only when its records are reviewed. First run in flight since
-Nov 2026: agentic-research-studio — the genesis claims stay Inferred until that run's records
+Nov 2026: agentic-research-buddy — the genesis claims stay Inferred until that run's records
 are reviewed; its v0.5 lesson set (live-actor acceptance law) came from that run's own records,
 **Verified 6 Dec 2026**.
