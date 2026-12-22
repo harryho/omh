@@ -61,6 +61,13 @@ Rows whose disposition changed during the milestone (recorded, never silent):
 
 ## Digest (for the human)
 
+## Deployed state
+
+| | |
+|---|---|
+| **Deployed commit/tag** | <commit or tag that is live — only after the human verified the rendered result> |
+| **`main` vs deployed** | <identical / main ahead — what is undeployed and why> |
+
 ≤10 lines: what shipped, what proved it, what is unverified, what is next.
 
 ## Handoff to enhance

@@ -35,7 +35,8 @@ Keep this file short and binding. Depth lives in the documents below — read th
 5. **Fresh intake:** every role launches with a fresh context holding only what its harness
    declares as that role's intake — no role inherits another role's conversation.
 6. **Commit per task**, conventional commits scoped to the milestone. `main` is the only branch
-   until a remote exists.
+   until a remote exists; after that, work happens on a branch and `main` advances only through
+   the close gate plus the human's verification (see RULES.md — Commits and history).
 7. **Label non-obvious claims** verified or inferred; the critical fact is inlined, references
    accompany it.
 8. **Root purity:** root docs define no role contracts or loop phases; harness-specific content

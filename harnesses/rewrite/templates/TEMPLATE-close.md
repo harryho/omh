@@ -42,10 +42,17 @@ Rows whose disposition changed during the milestone (recorded, never silent):
 | id | was | now | why |
 |---|---|---|---|
 
-## 5. Digest (for the human)
+## 5. Deployed state
+
+| | |
+|---|---|
+| **Deployed commit/tag** | <commit or tag that is live — only after the human verified the rendered result> |
+| **`main` vs deployed** | <identical / main ahead — what is undeployed and why> |
+
+## 6. Digest (for the human)
 
 ≤10 lines: what shipped, what proved it, what is unverified, what is next.
 
-## 6. Next milestone
+## 7. Next milestone
 
 <name + the inventory rows it draws from>
