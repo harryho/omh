@@ -44,6 +44,14 @@ that project — after being recorded in the decisions register, never silently.
 - Commit per task. Conventional messages scoped to the milestone (`feat(m1): …`, `docs(m0): …`).
 - One branch until a remote exists. Commits are the record of what happened and when.
 - Never commit red: a task's checks pass before its commit lands.
+- **Once a remote exists, work happens on a branch.** `main` is the verified, deployable state —
+  it advances only through the close gate plus the human's verification of the rendered result.
+  An unverified migration or rewrite never lands on `main` directly, even when its tests are green.
+- **Whole-branch review gates every merge to `main`** (the CRT-1 practice, codified): the merged
+  diff is reviewed as a whole — layout, rendering, and behaviour included — before `main` moves.
+- **The deployed state is pinned by a `live` tag that only the human's approval moves.** A push to
+  `main` is not a deployment. Deployment is a human-gated act: it deploys the tagged state, and the
+  tag advances to the newly deployed commit only after the human accepts the result.
 
 ## Clarifications law
 
