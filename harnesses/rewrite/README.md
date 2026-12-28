@@ -58,9 +58,9 @@ consent lets a project proceed.
 
 ## Out of scope for v0.1
 
-Upgrades of already-scaffolded projects · a compiled CLI · adapters for other specific runtimes ·
-live orchestration of rewrites · portfolio dashboards. (Full list with reasons: the founding
-spec, §6.)
+Upgrades of already-scaffolded projects · a compiled CLI · adapters for runtimes beyond the ones
+in `adapters/` · live orchestration of rewrites · portfolio dashboards. (Full list with reasons:
+the founding spec, §6.)
 
 ## Provenance
 
