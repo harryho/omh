@@ -21,9 +21,10 @@ check   (A)     review  (A)     review  (B)     gates   (parallel)         note 
 | **P1.5 — C spec review** | spec Ready | C reviews with the anti-anchoring read order (spec → own checklist → then the plan if one exists); verdict PASS / PASS-WITH-DEVIATIONS / FAIL; FAIL blocks P2; re-review in a new dated file, old reports never edited | verdict recorded, no blocking findings |
 | **P2 — plan (A)** | P1.5 exit | A writes the plan (plan template): exact files, complete content, test-first steps, commits, and the mandatory test story (unit / functional / coverage / live / manual) | plan drafted with test story |
 | **P2.5 — C plan review** | plan drafted | C checks the plan against the spec it already reviewed: every AC has a proving task; no step contradicts the spec; the test story is real; the human gate for the plan (if set) is satisfied | plan approved per gates config |
-| **P3 — build (B)** | approved plan | B executes task by task: failing test → run it → minimal implementation → green → commit; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; divergence stops the line for a clarification; estimate drift >1.5× the plan is escalation E3 | every task committed; local checks green |
+| **P3 — build** | approved plan | **replay** when the plan carries finished patches: `tools/replay-plan.sh` checks each hash, applies, runs the gates at each task boundary and commits, and stops at the first mismatch or red gate — no role is launched to copy bytes. **Authored** when the plan describes the work: B executes task by task: failing test → run it → minimal implementation → green → commit. Either way the **comment law** holds: comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; divergence stops the line for a clarification; estimate drift >1.5× the plan is escalation E3 | every task committed; local checks green |
 | **P4 — machine verify** | build complete | every command in config `verification:` runs to green; anything unverifiable is listed explicitly — an unexplained silent skip is a defect; a live leg whose environment is absent is listed as unverified and asked for, never skipped | all gates green, or unverified list accepted |
 | **P4.5 — D review ∥ E test** | P4 exit | D (code review) and E (independent test) launch in parallel, fresh from their declared intake, mutually blind; both block close; E never reads the plan or B's tests; E re-runs the spec's live leg when the spec names one | both verdicts recorded; deviations accepted per gates |
+| **P4.6 — fix round** | a P4.5 finding to fix | the fix lands on the build branch through the same P3 mode; then a **delta review**: a fresh D reads only the fix's diff against the spec and the findings it answers, and E re-runs its own failing tests on the fixed tree. No commit reaches the human's verification copy without a reader other than its author | delta verdict recorded; E's failing tests re-run |
 | **P5 — close** | both verdicts in | AC walk with evidence pointers; deviations resolved (minor self-accepted by D and logged; major/blocker → E6); close note written from the template, live-leg acceptance rows included — without them the close stays blocked; digest for the human; deployed state recorded in the close note (commit/tag that is live, and that `main` matches it only after human verification) | close note committed; milestone Shipped |
 | **P6 — next** | P5 exit | name the next milestone from the inventory; re-check open decisions; re-enter at P0 | next milestone entered |
 
@@ -40,6 +41,63 @@ its observed output is recorded in the close note; B runs it green before report
 plan — and records the output E observed; **D checks the wiring**: the leg as built reaches the
 real actor, and its validator is the production one. A leg whose environment is absent is
 listed as unverified and asked for, never skipped.
+
+## Coverage probe
+
+A project that proves its gates by planting faults (a mutation probe) keeps the probe proportional
+to the change, so that it runs often instead of once and late:
+
+- **Each rule names its anchors** — the source files whose text it plants a fault in — and the
+  facts expected to catch it. Rules live in small files grouped by area, never in one script
+  patched by hand.
+- **Per commit, the touched rules run.** Every rule whose anchor file the commit changed is
+  planted again before the commit reaches the human's verification copy. A rule caught before a
+  later commit touched its anchor is **stale** until it is planted again; staleness is computed,
+  never inferred.
+- **Before close, the whole probe runs in parallel lanes**, each lane in its own disposable area.
+  A rule not caught is planted again alone before it counts as a miss; a miss after that is a
+  finding with a fact owed, not a note.
+- A rule whose text no longer describes the code it plants in is renamed at once; a rule whose
+  plant is now the intended behaviour is retired, with its number left empty.
+
+## Human findings become checks
+
+A problem the human finds at a verification sitting is fixed **and generalised**: the fix also
+adds a machine check that sweeps every reference frame or every case of its kind, so the same
+class of problem is not found again by hand. For an interactive surface the standing sweeps are:
+nothing drawn under a control; no list showing a cut row; text at a stated minimum contrast on
+every theme; no sideways scroll at the smallest supported size; no value in a label hidden. The
+close note lists the checks a milestone added this way.
+
+## Working areas
+
+Three areas, never one:
+
+| Area | Who writes | Rule |
+|---|---|---|
+| **Build area** | the roles | where plans are proven, built and fixed |
+| **Verification copy** | nobody | the human's checkout; it only fast-forwards, never edited in place, never mutated by a probe |
+| **Disposable areas** | one role or lane each | probe lanes, scratch clones, own test suites; build output removed at hand-off |
+
+A test never depends on wall-clock timing; input is delivered with explicit counts and states, so a
+loaded host cannot change a verdict.
+
+## Increments and caps
+
+- A milestone is sized so the human has something runnable to try within a few hours of its start;
+  a scope that cannot be is split, and the split is recorded in the spec.
+- Every role step has a time cap stated in its brief; a step that would pass it is split into
+  tasks.
+- The register records real departures from the source and nothing else. The human's verification
+  sitting is its own short file (the sitting template), not a section of the close note.
+
+## Decisions that belong to the human
+
+The project rules file names them. At minimum: verifying a milestone, moving `main`, tagging, and
+anything that touches the human's own data. Every other decision belongs to the roles and the
+orchestrator under the standing consent; it is taken by the role's best judgement of the end
+user's practice and recorded as a ruling, never handed to the human as a question. A message
+relayed through a role is never the human's approval.
 
 ## Gates
 

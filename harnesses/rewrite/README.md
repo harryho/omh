@@ -56,6 +56,28 @@ Three presets (max-diversity / balanced / budget), each overridable per role; se
 The recommendation in all of them: C, D and E off B's model — the validator warns, and recorded
 consent lets a project proceed.
 
+## What changed in v0.2.0
+
+From the fx-trading-avalonia run through two milestones (31 Dec 2026), stated so that it holds
+whatever engine fills a role:
+
+- **Replay, don't rebuild.** A plan that carries finished patches is built by
+  `tools/replay-plan.sh`; a builder role is launched only for an authored plan.
+- **Every change gets a second reader.** A fix round (P4.6) gets a delta review on its diff alone.
+- **Coverage follows the change.** Probe rules name their anchors; touched rules re-plant per
+  commit; the whole probe runs in lanes before close.
+- **Human findings become checks** that sweep every frame or case of their kind.
+- **Three working areas:** build, the human's verification copy, disposable.
+- **Process records are versioned** — unchanged in v0.2.0; it was already family law, restated
+  here because the fxpa run showed its cost when skipped.
+- **Role bindings are checked at launch**; a mismatch stops instead of substituting.
+- **Small increments:** something runnable within hours, a time cap per role step, the sitting in
+  its own short file.
+- **The human's decisions are named**; every other decision is the roles', recorded as a ruling.
+
+A project pinned at v0.1.2 keeps working unchanged; moving its pin to v0.2.0 is a recorded
+decision in its register.
+
 ## Out of scope for v0.1
 
 Upgrades of already-scaffolded projects · a compiled CLI · adapters for runtimes beyond the ones

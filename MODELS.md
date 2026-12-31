@@ -15,6 +15,14 @@ harness appends its own preset tables to its self-contained copy (see `harnesses
   `independence: <X-Y>[, <X-Y>…]` line declares hard pairs — a harness or project that needs
   stricter than the recommendation uses it.
 
+## Binding check
+
+The config is the binding; the launch proves it. A launcher resolves each role's pair from the
+config, starts the role on exactly that pair, and stamps the identity the role reports. A
+mismatch — a family name that resolves to another version, a route that answers with a different
+model — stops the launch and is reported; recording a substitution after the fact is not a
+substitute for the check.
+
 ## Validator contract
 
 `tools/validate-config.sh <config>` — schema v3 (an `omh: v2` header reads as legacy

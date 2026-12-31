@@ -10,7 +10,9 @@ lives. Manual ACs are listed with their verifier and date, or marked open — ne
 | **Milestone** | M<N> — <name> |
 | **Spec** | `notes/specs/SPEC-M<N>-*.md` → status **Shipped** <date> |
 | **Plan** | `notes/specs/plans/M<N>-plan.md` |
-| **Reviews** | C: <file> · D r1: <file> · D r2: <file, if re-review> · E: <file> |
+| **Reviews** | C: <file> · D r1: <file> · D delta: <file per fix round> · E: <file> |
+| **Sitting** | `notes/SITTING-M<N>.md` — the human's verification steps (sitting template) |
+| **Probe** | <rules caught / total, lanes, run commit; every miss re-planted alone and its fact named> |
 | **Closed** | <date> |
 
 ## 1. AC walk
@@ -34,6 +36,13 @@ leg E could not re-run. Manual ACs stay in the AC walk above.
 
 | ID | Deviation | Accepted by | Date |
 |---|---|---|---|
+
+## 3b. Checks added from the human's findings
+
+Each problem the human found at a sitting, and the general machine check it became:
+
+| Found by the human | Fixed in | General check added (what it sweeps) |
+|---|---|---|
 
 ## 4. Inventory update
 

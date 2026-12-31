@@ -4,6 +4,8 @@
 
 **Spec:** <spec link> · **Est. effort:** <estimate> · **Touched areas:** <list>
 **Verification this plan leaves green:** <commands>
+**Build mode:** <replay — the plan carries finished patches, P3 runs `tools/replay-plan.sh` on
+the manifest below | authored — the steps describe the work, B builds them>
 
 > **For the builder role:** execute task by task. Steps use checkbox (`- [ ]`) syntax. Never
 > guess where a question was owed — see the Clarifications appendix.
@@ -54,6 +56,26 @@ manual layers, what each proves, and which commands CI or the operator actually 
 
 <Repeat per task. Every step carries its complete content — "add appropriate handling" is a
 plan failure, not a step.>
+
+## Replay manifest
+
+Only for a replayed plan. A (the architect) proves the patches on A's own disposable area, then
+ships the manifest as **its own file** — `<M<N>-plan>.manifest.tsv`, extracted verbatim from the
+block below — and `tools/replay-plan.sh` replays that file and nothing else (the plan's markdown
+is never fed to the script; the block is documentation of the file). Tab-separated, three fields
+per line; patch paths are relative to the manifest file; a line whose message is `-` folds into
+the next line that carries a message, which closes its task (gates, then one commit).
+
+```
+<sha256>	M<N>/T1-tests.patch	-
+<sha256>	M<N>/T1-product.patch	<conventional message scoped to the milestone>
+```
+
+## Probe rules this plan adds or touches
+
+| Rule | Anchor files | Fact expected to catch it | Planted at |
+|---|---|---|---|
+| | | | <commit — re-planted whenever a later commit touches an anchor> |
 
 ## Appendix — Clarifications (B → A)
 

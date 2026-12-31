@@ -1,7 +1,7 @@
 # omh.config.yaml — project harness configuration (schema v2)
 omh: v2
 harness: rewrite               # which harness runs this project (family index in README)
-harness_version: v0.1.2        # the vendored playbook's version — the COMMITTED pin; must match omh/VERSION
+harness_version: v0.2.0        # the vendored playbook's version — the COMMITTED pin; must match omh/VERSION
 vendoring: ignore              # ignore | commit — whether the vendored omh/ copy is in git (default: ignore)
 project: <name>
 source_contract:
@@ -32,3 +32,19 @@ roles:                        # one line per role — validate-config.sh parses 
 verification:                 # machine gates P4 runs; project-declared
   - "<command>"
 ledger: true                  # stamp role + provider + model in every produced doc header
+binding_check: stop           # stop | warn — a role answering on a model other than its config line: stop halts the role before its work is used; warn lets it run but stamps the mismatch and records it as a deviation
+build_mode: replay            # replay | authored — default P3 mode; each plan states its own
+areas:                        # three working areas, never one (HARNESS.md, Working areas)
+  build: <path>               # where roles prove, build and fix
+  verification: <path>        # the human's checkout — fast-forward only, never mutated
+  disposable: <path>          # probe lanes, scratch clones, own suites; build output removed at hand-off
+probe:                        # optional: a project that plants faults to prove its gates
+  rules: <path>               # rule files, grouped by area, each rule naming its anchor files
+  per_commit: touched         # touched — re-plant every rule whose anchor a commit changed
+  close: lanes                # lanes — the whole set in parallel disposable areas before close
+human_decisions:              # reserved to the human; every other decision is the roles', recorded
+  - verify-milestone
+  - move-main
+  - tag
+  - own-data
+step_cap_hours: 2             # a role step that would pass this is split into tasks

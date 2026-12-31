@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check.sh — rewrite harness gates (v0.1.1).
+# check.sh — rewrite harness gates (v0.2.0).
 # Run from repo root. Family-level structure is gated by tools/check-family.sh.
 set -u
 cd "$(dirname "$0")/../.." || exit 1   # repo root
@@ -15,6 +15,7 @@ for p in \
   "$R/templates/TEMPLATE-review-C.md" "$R/templates/TEMPLATE-review-D.md" \
   "$R/templates/TEMPLATE-test-report.md" "$R/templates/TEMPLATE-close.md" \
   "$R/templates/TEMPLATE-source-inventory.md" "$R/templates/TEMPLATE-project-rules.md" \
+  "$R/templates/TEMPLATE-sitting.md" "tools/replay-plan.sh" \
   "$R/templates/omh.config.yaml" \
   "$R/init/INIT.md" "$R/adapters/DSH.md" \
   "$R/examples/ledgerlite/source-inventory.md" \
@@ -27,7 +28,7 @@ for p in \
   "$R/examples/ledgerlite/close-LL-1.md"; do
   [ -f "$p" ] || bad "ac1: missing $p"
 done
-grep -q "v0.1.2" "$R/VERSION" || bad "ac1: rewrite VERSION is not v0.1.2"
+grep -q "v0.2.0" "$R/VERSION" || bad "ac1: rewrite VERSION is not v0.2.0"
 
 # --- AC-3: two-layer law markers in templates ---
 grep -q "no file paths" "$R/templates/TEMPLATE-spec.md" || bad "ac3: TEMPLATE-spec.md missing 'no file paths'"
@@ -69,8 +70,25 @@ grep -qF '| **budget** | `zai-anthropic` · glm-5.3-flash | `zai-anthropic` · g
 grep -q "^omh: v2" "$R/templates/omh.config.yaml" || bad "ac4b: config template not omh: v2"
 grep -q "^harness: rewrite" "$R/templates/omh.config.yaml" || bad "ac4b: config template missing harness: rewrite"
 grep -q "^harness_version:" "$R/templates/omh.config.yaml" || bad "ac4b: config template missing the harness_version pin"
+pin=$(sed -n 's/^harness_version:[[:space:]]*//p' "$R/templates/omh.config.yaml" | head -1 | sed 's/[[:space:]]*#.*$//; s/[[:space:]]*$//')
+[ "$pin" = "$(sed -n '1p' "$R/VERSION" | sed 's/ — .*//')" ] || bad "ac4c: config harness_version '$pin' != VERSION '$(head -1 "$R/VERSION")'"
 grep -q "^vendoring:" "$R/templates/omh.config.yaml" || bad "ac4b: config template missing the vendoring mode"
 grep -q "Vendoring mode" "$R/init/INIT.md" || bad "ac4b: INIT.md missing the vendoring-mode question"
+
+# --- law (v0.2.0): replay, delta review, coverage, findings, areas, increments, human decisions ---
+grep -q 'tools/replay-plan.sh' "$R/HARNESS.md" || bad "law: HARNESS.md missing the replay build mode"
+grep -q 'P4.6 — fix round' "$R/HARNESS.md" || bad "law: HARNESS.md missing the fix round's delta review"
+grep -q '## Coverage probe' "$R/HARNESS.md" || bad "law: HARNESS.md missing the coverage probe law"
+grep -q '## Human findings become checks' "$R/HARNESS.md" || bad "law: HARNESS.md missing the findings-become-checks law"
+grep -q '## Working areas' "$R/HARNESS.md" || bad "law: HARNESS.md missing the working areas law"
+grep -q '## Increments and caps' "$R/HARNESS.md" || bad "law: HARNESS.md missing the increments law"
+grep -q '## Decisions that belong to the human' "$R/HARNESS.md" || bad "law: HARNESS.md missing the human-decisions law"
+grep -q 'Delta review' "$R/ROLES.md" || bad "law: ROLES.md missing D's delta review"
+grep -q '## Replay manifest' "$R/templates/TEMPLATE-plan.md" || bad "law: plan template missing the replay manifest"
+grep -q '## 3b. Checks added from the human' "$R/templates/TEMPLATE-close.md" || bad "law: close template missing the findings-to-checks table"
+grep -q '^binding_check:' "$R/templates/omh.config.yaml" || bad "law: config template missing binding_check"
+grep -q '^areas:' "$R/templates/omh.config.yaml" || bad "law: config template missing the working areas"
+bash -n tools/replay-plan.sh || bad "law: tools/replay-plan.sh does not parse"
 
 # --- AC-5: runtime-neutral vocabulary in rewrite docs (its own adapters/ excluded) ---
 hits=$(grep -rnE "DSH|teammate|create_goal|workflow" \

@@ -5,12 +5,12 @@ model · date) — accountability is per document, not per project.
 
 | Role | Owns | Deliverable | Authority | Hard prohibitions |
 |---|---|---|---|---|
-| **A — Architect** | spec + plan + decisions register; sole spec interpreter | `SPEC-M<N>`, `M<N>-plan` | answers all spec questions (recorded) | no code; no inventory invention |
-| **B — Builder** | task-by-task execution | commits + green machine gates | none over scope | no silent divergence; no guessing (clarify, per RULES) |
+| **A — Architect** | spec + plan + decisions register; sole spec interpreter. **In replay mode A authors the finished patches** (proved on A's own disposable area, sha-pinned into the plan's manifest) — so A is the author every reader of those patches reads against: in replay mode, C's plan review (P2.5), D's first review (P4.5) and the delta read must each differ from A's model, not only B's (the validator flags a control role sharing the planner's model) | `SPEC-M<N>`, `M<N>-plan`, the replay manifest + patches when the plan carries them | answers all spec questions (recorded) | no code in authored mode; no inventory invention; never A's own read of A's patches |
+| **B — Builder** | task-by-task execution of an authored plan (a plan that carries finished patches is replayed by script, not built) | commits + green machine gates | none over scope | no silent divergence; no guessing (clarify, per RULES) |
 | **C — Spec reviewer** | spec+plan soundness, pre-build | review report + verdict | blocks entry to build on FAIL | never anchors on the plan before own checklist |
-| **D — Code reviewer** | built code vs spec, post-build | review report + verdict | blocks close on FAIL; self-accepts only minor deviations (logged) | no "looks right" verdicts |
+| **D — Code reviewer** | built code vs spec, post-build; every later fix as a delta review | review report + verdict | blocks close on FAIL; self-accepts only minor deviations (logged) | no "looks right" verdicts |
 | **E — Independent tester** | spec-derived tests, the re-run of a live leg the spec names | own suite + evidence report | blocks close on test failure | never reads the plan or B's tests |
-| **Human** | escalations + per-gate overrides | decisions, digests | final | — |
+| **Human** | escalations, per-gate overrides, the decisions the project reserves to the human | verification, decisions, digests | final | — |
 
 ## A — Architect
 
@@ -25,6 +25,8 @@ model · date) — accountability is per document, not per project.
 
 ## B — Builder
 
+- **Launched only for an authored plan.** When the plan carries its code as finished patches, P3
+  is a replay by script (HARNESS.md) and no builder is launched: copying bytes decides nothing.
 - **Inputs:** the approved plan, task by task. Nothing else authorizes code.
 - **Outputs:** failing test → minimal implementation → green check → commit, once per task.
 - **On ambiguity or divergence:** stop, ask A (the question and answer land in the plan's
@@ -47,7 +49,9 @@ model · date) — accountability is per document, not per project.
 - **Verdict:** PASS · PASS-WITH-DEVIATIONS · FAIL. FAIL blocks entry to build. Re-reviews go in a
   new dated file; an old report is never edited.
 - **Model:** should differ from B's — ideally a different vendor (the validator warns; same
-  model or vendor only with the human's recorded consent).
+  model or vendor only with the human's recorded consent). **In replay mode also from A's** —
+  the planner authored the patches this role reads, so sharing A's model is reading one's
+  own work (the validator warns on that too).
 
 ## D — Code reviewer (post-build)
 
@@ -62,9 +66,14 @@ model · date) — accountability is per document, not per project.
   validator, and that the recorded output came from that actor.
 - **Deviations:** minor ones may be self-accepted and logged; any major or blocker deviation is an
   escalation to the human.
+- **Delta review:** every fix that lands after the first verdict (P4.6) is read by a fresh D on its
+  diff alone, against the spec and the findings it answers. A fix no second reader has seen never
+  reaches the human's verification copy.
 - **Verdict:** PASS · PASS-WITH-DEVIATIONS · FAIL. FAIL blocks close and returns the work to B.
 - **Model:** should differ from B's — ideally a different vendor (the validator warns; same
-  model or vendor only with the human's recorded consent).
+  model or vendor only with the human's recorded consent). **In replay mode also from A's** —
+  the planner authored the patches this role reads, so sharing A's model is reading one's
+  own work (the validator warns on that too).
 
 ## E — Independent tester (post-build, parallel with D)
 
@@ -79,11 +88,17 @@ model · date) — accountability is per document, not per project.
   suite at close, not before (independence first, consolidation after).
 - **Verdict:** test failures block close.
 - **Model:** should differ from B's — ideally a different vendor (the validator warns; same
-  model or vendor only with the human's recorded consent). Being also C's or D's model is a logged
+  model or vendor only with the human's recorded consent). **In replay mode also from A's** —
+  the planner authored the patches this role reads, so sharing A's model is reading one's
+  own work (the validator warns on that too). Being also C's or D's model is a logged
   warning, not an error.
 
 ## Human
 
+- Owns the decisions the project rules file reserves to them — at minimum verifying a milestone,
+  moving `main`, tagging, and anything touching their own data. Every other decision is the roles'
+  and the orchestrator's, recorded as a ruling; the human is not handed questions the roles can
+  settle by the end user's practice.
 - Sets gates (any single gate can be flipped to require explicit approval) and receives
   escalations. In the default autonomous mode the human sees digests and decides only what
   escalations put in front of them.

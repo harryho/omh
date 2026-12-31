@@ -57,8 +57,19 @@ Every document a role produces opens with a header row:
 | **Author** | C · `minimax-anthropic` · MiniMax-M3[1m] · 7 Nov 2026 |
 ```
 
-The provider/model in the stamp come from the launch override actually used — if a route was
-unavailable and a substitute fired, the stamp records the substitute, not the intention.
+The provider/model in the stamp are the launch override the config named, and the role's own
+first line states the model id it actually runs on. **Binding check:** when the two differ, the
+orchestrator stops the role before its work is used and reports the mismatch to the human — the
+config is corrected to what the runtime offers, or the role runs in a session that offers the
+configured model. A substitute never fires silently and is never stamped as if it were the
+configured route (`binding_check: stop` in the config).
+
+## The delta read (the second reader)
+
+A fix that lands after D's first verdict gets its own fresh `subagent` reader, launched on that
+fix's diff alone — the diff, the spec section it touches, and the finding it answers; never the
+author's narrative, never the earlier review's report. The verdict returns to the orchestrator
+and is recorded in the close note with the reader's model identity.
 
 ## Parallel D ∥ E
 
