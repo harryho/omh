@@ -14,6 +14,8 @@ is written before the milestone is marked Shipped.
 | **Spec** | `notes/specs/<spec>.md` → status **Shipped** <date> |
 | **Plan** | `notes/specs/plans/<plan>.md` |
 | **Reviews** | C spec: <file> · C plan: <file> · D: <file> · E: <file> |
+| **Sitting** | `notes/SITTING-M<N>.md` — the human's verification steps (sitting template) |
+| **Delta reads** | <one row per post-verdict fix: the fix, its fresh reader, the verdict> |
 | **Closed** | <date> |
 
 ## AC walk
@@ -85,3 +87,11 @@ work belongs to enhance, continued under ledger discipline instead of starting o
 ## Next milestone
 
 <name + the inventory rows it draws from — at v1 this section reads: the project graduates.>
+
+## Checks added from the human's findings
+
+Each problem the human found at a verification sitting, and the general machine check it became:
+
+| The problem as the human found it | The check that now sweeps its class | Where it runs |
+|---|---|---|
+| <what they saw, their words> | <the pin/test that fails if it returns> | <the G7.5 verify command or a named test> |

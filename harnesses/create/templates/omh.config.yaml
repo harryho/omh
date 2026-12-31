@@ -32,3 +32,17 @@ roles:                         # one line per role — validate-config.sh parses
   J3: { provider: deepseek-anthropic, model: deepseek-flash[1m], type: reviewer }
 verification: []               # pinned at first planning (G6) — the stack is earned at the decision gate, not at init
 ledger: true                   # stamp role + provider + model in every produced doc header
+binding_check: stop           # stop | warn — a role answering on a model other than its config line: stop halts the role before its work is used; warn lets it run but stamps the mismatch and records it as a deviation
+areas:                        # three working areas, never one (HARNESS.md, Working areas and time)
+  build: <path>               # where roles prove, build and fix
+  verification: <path>        # the human's checkout — fast-forward only, never mutated
+  disposable: <path>          # scratch clones, own test suites; build output removed at hand-off
+coverage:                     # coverage follows the change (HARNESS.md, Coverage follows the change)
+  anchors: declared           # declared — every test/pin names the source files it covers; a touched anchor re-runs before the verification copy sees the commit, the whole set before close
+human_decisions:              # reserved to the human; every other decision is the roles', recorded
+  - verify-milestone
+  - move-main
+  - tag
+  - own-data
+  - design-award              # the G4 design award is the human's by law
+step_cap_hours: 2             # a role step that would pass this is split into tasks

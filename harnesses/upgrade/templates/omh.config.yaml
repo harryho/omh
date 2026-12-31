@@ -35,3 +35,16 @@ independence: R-B, V-B, V-R   # the three-vendor law — hard pairs, validator-e
 verification:                 # machine gates P5a/P5b run; one probe per census row lands here
   - "<command>"
 ledger: true                  # stamp role + provider + model in every produced doc header
+binding_check: stop           # stop | warn — a role answering on a model other than its config line: stop halts the role before its work is used; warn lets it run but stamps the mismatch and records it as a deviation
+areas:                        # three working areas, never one (HARNESS.md, Working areas and time)
+  build: <path>               # the clone + branch where roles prove, build and fix
+  verification: <path>        # the human's checkout — fast-forward only, never mutated
+  disposable: <path>          # the P1 spike clone, probe lanes, own suites; build output removed at hand-off
+coverage:                     # coverage follows the change (HARNESS.md, Coverage follows the change)
+  anchors: declared           # declared — every probe names the source files it covers; a touched anchor re-runs before the verification copy sees the commit, the whole set before P7
+human_decisions:              # reserved to the human; every other decision is the roles', recorded
+  - direction                 # the P1 gate: upgrade in place / hand off to rewrite / stop
+  - verify-milestone
+  - tag
+  - own-data
+step_cap_hours: 2             # a role step that would pass this is split into tasks

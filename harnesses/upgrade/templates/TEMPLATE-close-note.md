@@ -14,6 +14,8 @@ a verdict.
 | **Plan** | <link> |
 | **Reviews** | R pass 1: <file> · R pass 2: <file> · V: <file> |
 | **Audit / smoke** | footprint audit: <file> · smoke + probes: <file> · walkthrough session: <date, by whom> |
+| **Sitting** | `notes/SITTING-RUN.md` — the human's verification steps (sitting template) |
+| **Delta reads** | <one row per post-verdict fix (P6.5): the fix, its fresh reader, the verdict> |
 | **Closed** | <date> |
 
 ## 1. Verdict summary
@@ -84,3 +86,11 @@ state. This section seeds a `modernize` run so nothing here has to be rediscover
 ## 6. Human decisions (recorded)
 
 <Close approval, walkthrough session date, any safe-default/new-functionality call.>
+
+## Checks added from the human's findings
+
+Each problem the human found at a verification sitting, and the general machine check it became:
+
+| The problem as the human found it | The check that now sweeps its class | Where it runs |
+|---|---|---|
+| <what they saw, their words> | <the pin/probe that fails if it returns> | <stage in P5b/P6> |
