@@ -72,6 +72,27 @@ re-runs at N6, plus the catalogue row the human opens. A leg whose environment i
 reported with the environment named, never skipped; a fixture that passes while the live actor
 fails is the defect this exists to catch.
 
+## Coverage follows the change
+
+- Every test, pin and probe names the source files it anchors to. Per commit, the checks whose
+  anchors the commit touched run before it reaches the human's verification copy; before close,
+  the whole set runs. A check whose anchor changed after it last ran is **stale** until it runs
+  again — staleness is computed, never inferred.
+- **A problem the human finds is fixed and generalised:** the fix also adds a machine check that
+  sweeps every case of its kind. The close note lists the checks a milestone added this way.
+- **Every fix that lands after a review's first verdict is read on its diff alone** by a fresh
+  reader — never the author's own read; a fix no second reader has seen never reaches the
+  verification copy.
+
+## Working areas and time
+
+- Three areas, never one: the **build area**, the **verification copy** (fast-forward only,
+  never edited in place, never mutated by a probe), and **disposable areas** (cleaned at
+  hand-off). One directory reached two ways is one area too many.
+- A test never depends on wall-clock timing; input arrives with explicit counts and states.
+- A milestone is sized so the human has something runnable within a few hours of its start;
+  every role step has a time cap stated in its brief.
+
 ## Gates
 
 The **direction gate is human by law** — no config may set it to auto: which capability the app

@@ -27,6 +27,14 @@ does not know the other options exist. A's synthesis pass afterwards assembles t
 and the comparison matrix from the drafts, inside A's own span — the synthesizer may read
 everything; the authors read only their brief.
 
+## The delta read (the second reader)
+
+A fix that lands after a review's first verdict gets its own fresh `subagent` reader, launched
+on that fix's diff alone — the diff, the spec section it touches, and the finding it answers;
+never the author's narrative, never the earlier review's report. Small fixes get a short read;
+the verdict returns to the orchestrator and is recorded in the close note with the reader's
+model identity.
+
 ## Route overrides
 
 Route overrides use the runtime's model selection (provider + model per agent), reading the

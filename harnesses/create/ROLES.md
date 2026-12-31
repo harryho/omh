@@ -38,6 +38,9 @@ records role · provider · model · date — accountability is per document, no
   records its observed output before reporting done, where the close note can cite it (the
   output lives with B's run, not only in the close note). B does not request human verification
   of work B has not demonstrated against its named proof.
+- **Owes every fix a second reader:** a fix that lands after a review's first verdict (a
+  walkthrough finding, a post-G8 repair) is handed to a fresh reader on its diff alone before
+  it reaches the human's verification copy. B never marks such a fix done on B's own read.
 
 ## C — Reviewer / D — Reviewer / E — Verifier
 
@@ -59,6 +62,12 @@ criterion that proves the work names a live leg — a fixture-only proof fails s
 same duty sits with A at G6: the plan pins the live command with its environment (credential
 source, env plumbing, model, cost/round budget, and where it runs); a plan whose live leg
 declares no environment fails plan review.
+
+**Delta review — the second reader.** Every fix that lands after D's first verdict (a
+walkthrough finding, a post-G8 repair, a close-gate fix) is read by a fresh D on its diff
+alone, against the spec and the finding it answers. The read is sized to the change: a small
+fix gets a short read of that fix's diff. A fix no second reader has seen never reaches the
+human's verification copy — the close note lists each such fix with its reader and verdict.
 
 **E re-runs the leg; D checks the wiring.** When the spec names a `live:` criterion, E runs the
 leg itself at G8 — the command and its environment arrive as a block, never the plan — and

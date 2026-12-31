@@ -40,6 +40,7 @@ phase (E5, the reference tripwire): the element is rewritten as a requirement or
 | **G7 — build (B)** | plan approved | B builds test-first, commit per task; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; the first milestone is **repo birth** — version control, CI, a development environment, the walking skeleton, green tests | tasks committed green |
 | **G7.5 — machine verify** | build reported done | every verification command in the config runs to green; an unexplained silent skip is a defect; a live gate whose environment is absent is E1, not a skip — the credential is asked for, never deferred to the human's own walk | all gates green |
 | **G8 — D review ∥ E test** | verify green | D (code review) and E (blind spec-only test) run blind and parallel, mutually blind; both block close; E re-runs the spec's live leg when the spec names one | both verdicts recorded |
+| **G8.5 — delta review** | fixes landed after G8's verdicts | every such fix is read by a fresh D on its diff alone, against the spec and the finding it answers; the close note lists each fix with its reader and verdict | every post-review fix has a reader's verdict |
 | **G9 — close and graduation** | both verdicts in | deviations accepted per the gate config, the close note written — the live-leg acceptance rows included; without them the close gate stays blocked — the definition-of-v1 walked; at v1 the handoff to enhance is written | milestone Shipped; at v1 the project graduates |
 
 **Repo birth** delivers version control, CI, a development environment, the walking skeleton,
@@ -75,6 +76,28 @@ observed; **D checks the wiring** — that the leg as built reaches the real act
 validator is the production one, not a weaker parallel copy. A leg whose environment is absent
 is E1 — reported and asked for, never skipped.
 
+## Coverage follows the change
+
+- Every test, pin and probe names the source files it anchors to. Per commit, the checks whose
+  anchors the commit touched run before it reaches the human's verification copy; before close,
+  the whole set runs. A check whose anchor changed after it last ran is **stale** until it runs
+  again — staleness is computed, never inferred.
+- **A problem the human finds is fixed and generalised:** the fix also adds a machine check that
+  sweeps every case of its kind, so the class is not found by hand a second time. The close note
+  lists the checks a milestone added this way.
+- A walkthrough guide is a spec: it is executed by a check, never trusted.
+
+## Working areas and time
+
+- Three areas, never one: the **build area** (the roles work here), the **verification copy**
+  (the human's checkout; it only fast-forwards, is never edited in place, never mutated by a
+  probe), and **disposable areas** (clones, lanes, test suites; build output removed at
+  hand-off). One directory reached two ways is one area too many.
+- A test never depends on wall-clock timing: input arrives with explicit counts and states.
+- A milestone is sized so the human has something runnable within a few hours of its start; a
+  scope that cannot be is split, and the split is recorded. Every role step has a time cap
+  stated in its brief; a step that would pass it is split into tasks.
+
 ## Gates
 
 | Gate | Pauses… | Default |
@@ -82,6 +105,7 @@ is E1 — reported and asked for, never skipped.
 | `intent` | after G1, before exploration | human |
 | `spec` | after G5.5, before the plan | auto |
 | `plan` | after G6.5, before build | auto |
+| `delta` | at G8.5, before a post-review fix reaches the verification copy | auto |
 | `deviations` | at G9, before deviations are accepted | auto |
 | `close` | at G9, before the milestone is marked Shipped | auto |
 

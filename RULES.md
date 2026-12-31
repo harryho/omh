@@ -53,6 +53,14 @@ that project — after being recorded in the decisions register, never silently.
   `main` is not a deployment. Deployment is a human-gated act: it deploys the tagged state, and the
   tag advances to the newly deployed commit only after the human accepts the result.
 
+## Process records
+
+- Specs, plans, reviews, notes, project tools and the harness config are versioned — in a private
+  repository of their own beside the product when the product's history must stay free of them.
+  A process record with no history and no rollback is a defect, the same as untracked code.
+- The product repository's history carries the product only; the process repository's history
+  carries the process only. Neither is rewritten to hide the other.
+
 ## Clarifications law
 
 - The executing role asks the authoring role when a plan step is ambiguous or reality diverges
@@ -62,6 +70,39 @@ that project — after being recorded in the decisions register, never silently.
 - Asking is always in scope. Guessing is never in scope. An executor who guesses where a
   question was owed has taken authority the role does not grant.
 - Reality diverging from the plan is normal; the divergence is recorded, not absorbed.
+
+## Second-reader law
+
+- **No commit reaches the human's verification copy without a reader other than its author.**
+  A review runs once per change, sized to the change: a small change gets a short read of that
+  change's diff alone; a milestone gets the full review its harness names.
+- **Every fix that lands after a review's first verdict is read on its diff alone** — by a fresh
+  reader, against the spec and the finding it answers. An unreviewed fix is an unshipped fix.
+- The reader is a control role under the independence law: a different model from the author's,
+  ideally a different vendor; a shared model is a warning needing the human's recorded consent.
+
+## Coverage follows the change
+
+- A project's checks name what they cover: a test, rule or probe names the source files it
+  anchors to. Per commit, the checks whose anchors the commit touched run before it reaches the
+  verification copy; before a close, the whole set runs. A check whose anchor changed after it
+  last ran is **stale** until it runs again — staleness is computed, never inferred.
+- Rules live in small files grouped by feature area, never in one script patched by hand.
+- **A problem the human finds is fixed and generalised:** the fix also adds a machine check that
+  sweeps every case of its kind, so the class is not found by hand a second time. The close
+  note lists the checks a milestone added this way.
+
+## Working areas and time
+
+- Three areas, never one: the **build area** (the roles work here), the **verification copy**
+  (the human's checkout; it only fast-forwards, is never edited in place, never mutated by a
+  probe), and **disposable areas** (clones, lanes, test suites; build output removed at
+  hand-off). One directory reached two ways is one area too many.
+- A test never depends on wall-clock timing: input is delivered with explicit counts and states,
+  so a loaded host cannot change a verdict.
+- A milestone is sized so the human has something runnable within a few hours of its start; a
+  scope that cannot be is split, and the split is recorded. Every role step has a time cap
+  stated in its brief; a step that would pass it is split into tasks.
 
 ## Independence law
 
@@ -76,6 +117,10 @@ that project — after being recorded in the decisions register, never silently.
   project proceeds on a warning only with the human's recorded consent — who accepted it, and
   when — in the decisions register.
 - Every produced document header records the role, provider and model that wrote it.
+- **The binding is checked at launch.** Whatever starts a role reads its `{ provider, model }`
+  from the config and records the identity that actually answered. When they differ, the launch
+  stops and reports; it never substitutes silently. The same holds when the engine is a tool or a
+  person: the config names it, and the record shows who did the work.
 
 ## Intake law
 
