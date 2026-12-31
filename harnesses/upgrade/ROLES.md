@@ -44,6 +44,10 @@ R reviewer, V verifier.
 - **Pass 2 (P6, post-build):** reviews the clone diff against design + plan + footprint, with
   `file:line` citations; re-runs the audit commands personally — green output is never taken on
   faith. **FAIL blocks close.**
+- **Delta review (the second reader):** a fix that lands after pass 2's verdict (P6.5) is read
+  by a fresh R on its diff alone, against the design and the finding it answers; the read is
+  sized to the fix. The one-model design holds for the first verdict; the post-verdict read is
+  a **fresh launch** so a fix is never accepted on its author's read.
 - One model across both passes is deliberate: checklist continuity. The validator treats R as
   one reviewer role, so no same-model warning is even possible against itself.
 - Verdicts: PASS · PASS-WITH-DEVIATIONS · FAIL. Re-reviews land in a new dated section or file;

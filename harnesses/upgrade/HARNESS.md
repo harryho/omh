@@ -7,8 +7,9 @@ orchestrator launches roles and enforces gates; it authors nothing analytical.
 ```
         ┌────────────── human gates: direction, spec, close ────────────────────────────┐
         │                                                                                │
- P0 ─► P1 ─► P2 ─► P3 ─► P3.5 ─► P4 ─► P5a ─► P5b ─► P6a R pass2 ─┬─► P7 ─► P8 ─┼─► (next)
- state  spike  design+  plan+   R pass1  build  footprint smoke  P6b V verify ┘  close  post- │
+ P0 ─► P1 ─► P2 ─► P3 ─► P3.5 ─► P4 ─► P5a ─► P5b ─► P6a R pass2 ─┬─► P6.5 ─► P7 ─► P8 ─┼─► (next)
+ state  spike  design+  plan+   R pass1  build  footprint smoke  P6b V verify ┘  fix    close  post- │
+                                                                     (delta review on each fix)
  check  +dir   census   footpt  review   (B)    audit   probes  (parallel)      (human) ship │
         ◄── FAIL returns one phase; footprint violation is a hard stop, never absorbed ───┘
 ```
@@ -26,6 +27,7 @@ orchestrator launches roles and enforces gates; it authors nothing analytical.
 | **P5a — footprint audit** | build complete | **machine audit**, not a model call: clone diff vs the declared footprint — exact changed-file set, per-file numstat expectations, census equality, built-unit list equality (the stack policy's built-unit set); shipped output checked against the input-contract rows (outputs **and** required inputs present); anything else is E5 | audit MATCH recorded |
 | **P5b — smoke + probes** | audit MATCH | B executes launch, log, and every census `probe` command; observed output recorded per row; FAIL returns to B | probe table green |
 | **P6 — R pass 2 ∥ V verify** | probes green | parallel, fresh, mutually blind: R reviews the clone diff against design + plan with `file:line` citations; V receives *only* the AC list and the plan's commands (which include the probe set) and re-runs everything itself | both verdicts recorded |
+| **P6.5 — fix round** | a P6 finding to fix | the fix lands in the clone on the branch through the P4 discipline; then a **delta review**: a fresh R reads only the fix's diff against the design and the finding it answers, and V re-runs its own failing probes on the fixed tree. No commit reaches the human's verification copy without a reader other than its author | delta verdict recorded; V's failing probes re-run |
 | **P7 — close** | both verdicts in | the **parity table**: every census row → verdict → evidence, no blank rows (machine verdicts come from P5b/P6; `walkthrough` rows are executed by the human in one structured session from the **walkthrough pack**); deviations resolved, none silent; close note assembled by the orchestrator from role-produced artifacts | close note committed; **Shipped** |
 | **P8 — post-ship** | shipped | gaps found after ship: the **safe-default rule** — a gap with a parity-preserving safe default is fixed autonomously as a small milestone through the same roles and gates (no option questionnaire); only *new-functionality* proposals escalate; each addendum names the census row it escaped from, or E7 fires and the census gains the missing row | addendum resolved or queued; census lesson recorded |
 

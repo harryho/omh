@@ -44,6 +44,12 @@ behaviour — but the control path is not lighter: R and V share no model with B
   criteria a non-author can judge. Verdict: PASS / FAIL back to M2.
 - **Pass 2 (M6)** judges the diff against the note: only declared scope, every planned pin
   present, every ledger row traceable to a pin, no inline fixes smuggled in.
+- **Delta review (the second reader):** a fix that lands after pass 2's verdict — a sitting
+  finding, a close-gate repair — is read by a fresh R on its diff alone, against the note and
+  the finding it answers; the read is sized to the fix. The two-passes-one-model design holds
+  for the first verdict; the post-verdict read is a **fresh launch** so a fix is never accepted
+  on its author's read. No such fix reaches the human's verification copy without a reader's
+  verdict.
 - One model across both passes by design — the same reviewer sees promise and delivery.
 
 ## V — Verifier (blind)
