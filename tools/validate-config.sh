@@ -75,6 +75,13 @@ for r in "${order[@]}"; do
     if [ "${M[$r]}" = "${M[$B]}" ]; then
       echo "WARNING: independence: $r (${T[$r]}) model == builder $B model (${M[$B]}) — best practice is a different model, ideally a different vendor; proceeding needs the human's recorded consent"
     fi
+    # in replay mode the planner authors the patches, so a control role sharing the
+    # planner's model reads its own author's work — flagged like a shared builder
+    A=""
+    for q in "${order[@]}"; do [ "${T[$q]}" = planner ] && A=$q; done
+    if [ -n "$A" ] && [ "${M[$r]}" = "${M[$A]}" ] && [ "$A" != "$B" ]; then
+      echo "WARNING: independence: $r (${T[$r]}) model == planner $A model (${M[$A]}) — in replay mode the planner is the patch author; a different model is best practice, ideally a different vendor"
+    fi
   ;; esac
 done
 
