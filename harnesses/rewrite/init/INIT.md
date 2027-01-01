@@ -86,7 +86,7 @@ Create in the target repo:
   populate it from the source now (role A's first job if deferred — but say which).
 - `omh.config.yaml` — from `templates/omh.config.yaml`, every answer filled in.
 - The project rules file — from `templates/TEMPLATE-project-rules.md`, named per the target
-  repo's convention (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, …).
+  repo's convention (`AGENTS.md`, `GEMINI.md`, …).
 - Vendored playbook at `omh/` — **flat, no family nesting**. Copy from this harness directory:
   `HARNESS.md`, `ROLES.md`, `MODELS.md`, `templates/`, `init/`, `adapters/`; plus from the
   family root: `RULES.md`, `tools/validate-config.sh`, `tools/replay-plan.sh`

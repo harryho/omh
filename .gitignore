@@ -6,3 +6,6 @@
 # Internal working notes and design docs — not part of the shipped harness
 notes/
 docs/
+
+# the Claude Code adapter stays local — the owner runs the family on DSH (ruling 2 Jan 2027)
+CLAUDE-CODE.md

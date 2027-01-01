@@ -7,7 +7,7 @@ names the review that guards it instead.
 | Class | The defect as found | Caught by | Reproduction |
 |---|---|---|---|
 | `false-ok-replay` | `tools/replay-plan.sh` printed OK with zero commits or a skipped patch (missing manifest; stdin-draining gate; subdirectory run) | role D, rounds 1–2 | throwaway repo: replay with no manifest / a `cat >/dev/null` gate / from `sub/` — all must STOP; see `replay-plan.sh`'s header |
-| `adapter-disagreement` | rewrite's DSH.md described silent model substitution while CLAUDE-CODE.md and the config said stop | role D round 1 (M3) | c2: every adapter of a harness carries the binding check + delta read |
+| `adapter-disagreement` | rewrite's DSH.md described silent model substitution while the config's binding check said stop | role D round 1 (M3) | c2: every adapter of a harness carries the binding check + delta read |
 | `role-bullet-drift` | the A-row required readers to differ from A's model while the per-role Model bullets still said only B | role D round 3 (m-a) | c3: the duty appears in the author row AND the reviewer bullets |
 | `undefined-enum` | `binding_check: stop \| warn` — `warn` had no defined behaviour anywhere | role D round 2 (N9) | c4: every multi-value enum value appears in the harness docs |
 | `dangling-gate-ref` | a template or adapter naming a gate the HARNESS never defines | checker design (c5) | c5: strip model names and milestone placeholders, then every id resolves |
