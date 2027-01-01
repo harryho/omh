@@ -87,6 +87,10 @@ for raw in open(sys.argv[1], encoding="utf-8"):
     if item[:1] in "\"'" and not re.match(r"^(\"|').*\1(?:\s+#.*)?$", item):
         print("__UNREADABLE__:" + line)
         continue
+    bare = re.sub(r"\s+#.*$", "", item)
+    if bare == "" or bare[0] in "<{}&*!|>%@`[":
+        print("__UNREADABLE__:" + line)
+        continue
     print(bare)
 PYGATES
 mapfile -t gates < "$gates_tmp"

@@ -62,7 +62,9 @@ first line states the model id it actually runs on. **Binding check:** when the 
 orchestrator stops the role before its work is used and reports the mismatch to the human — the
 config is corrected to what the runtime offers, or the role runs in a session that offers the
 configured model. A substitute never fires silently and is never stamped as if it were the
-configured route (`binding_check: stop` in the config).
+configured route (`binding_check: stop` in the config). With
+`binding_check: warn` the role runs and the mismatch is stamped and recorded as a deviation —
+the value `warn` is defined here, where the check is described.
 
 ## The delta read (the second reader)
 

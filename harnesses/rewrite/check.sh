@@ -89,6 +89,7 @@ grep -q '## 3b. Checks added from the human' "$R/templates/TEMPLATE-close.md" ||
 grep -q '^binding_check:' "$R/templates/omh.config.yaml" || bad "law: config template missing binding_check"
 grep -q '^areas:' "$R/templates/omh.config.yaml" || bad "law: config template missing the working areas"
 bash -n tools/replay-plan.sh || bad "law: tools/replay-plan.sh does not parse"
+bash tools/fixtures/consistency/parser-fixture.sh || bad "replay parser fixture red"
 
 # --- AC-5: runtime-neutral vocabulary in rewrite docs (its own adapters/ excluded) ---
 hits=$(grep -rnE "DSH|teammate|create_goal|workflow" \

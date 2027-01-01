@@ -91,5 +91,12 @@ if [ -n "$md_hits" ]; then
   fail=1
 fi
 
+# --- cross-harness consistency: the loophole class a review caught three times ---
+if [ -f tools/check-consistency.sh ]; then
+  bash tools/check-consistency.sh || fail=1
+else
+  bad "family: tools/check-consistency.sh missing"
+fi
+
 if [ $fail -eq 0 ]; then say "OK: check-family green"; fi
 exit $fail

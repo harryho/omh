@@ -8,12 +8,12 @@ appears.
 
 | Role | DSH mechanic | Fresh context? | Prompt carries |
 |---|---|---|---|
-| Orchestrator | the lead session itself (you) | — | the run: launch roles, enforce gates, assemble the close note; authors nothing analytical |
-| A · Planner | a fresh dedicated teammate for the P1–P3 span — fresh context, never forked from the orchestrator's conversation | yes | HARNESS phases P1–P3, templates, census contract; the original source repo path + base commit |
-| B · Builder | a fresh agent per task batch (never a durable context-inheriting builder) | per batch (state = plan + prior commits) | the approved plan tasks only; never the census or design narrative |
-| R · Reviewer | fresh subagent with model override, launched twice | both passes fresh | pass 1: design + census + plan; pass 2: design + census + plan + branch diff; never B's evidence or V's report |
-| V · Verifier | fresh subagent with model override, launched in parallel with R pass 2 | yes | **the AC list and the plan's command block — nothing else** |
-| Human gates | `ask_user_question` / pause + `present` | — | the gate's artifact (design, close note) and the specific decision |
+ | Orchestrator | the lead session itself (you) | — | the run: launch roles, enforce gates, assemble the close note; authors nothing analytical |
+ | A · Planner | a fresh dedicated teammate for the P1–P3 span — fresh context, never forked from the orchestrator's conversation | yes | HARNESS phases P1–P3, templates, census contract; the original source repo path + base commit |
+ | B · Builder | a fresh agent per task batch (never a durable context-inheriting builder) | per batch (state = plan + prior commits) | the approved plan tasks only; never the census or design narrative |
+ | R · Reviewer | fresh subagent with model override, launched twice | both passes fresh | pass 1: design + census + plan; pass 2: design + census + plan + branch diff; never B's evidence or V's report |
+ | V · Verifier | fresh subagent with model override, launched in parallel with R pass 2 | yes | **the AC list and the plan's command block — nothing else** |
+ | Human gates | `ask_user_question` / pause + `present` | — | the gate's artifact (design, close note) and the specific decision |
 
 Route overrides use the runtime's model selection (provider + model per agent), reading the
 pairs from `omh.config.yaml`.
@@ -51,7 +51,7 @@ Available providers/models on this runtime (verify at launch; catalogs change):
 | `minimax-anthropic` | MiniMax-M3[1m], MiniMax-M3.1-Flash |
 | `mimo` | mimo-v2.6-flash, mimo-v2.6-pro |
 | `deepseek-anthropic` | deepseek-flash[1m], deepseek-v4-pro |
-| `openrouter-anthropic` | nvidia/nemotron-3-ultra-550b-a55b:free — an aggregator route, not a vendor route: usable when a vendor seat is needed, never the first choice for a control role |
+ | `openrouter-anthropic` | nvidia/nemotron-3-ultra-550b-a55b:free — an aggregator route, not a vendor route: usable when a vendor seat is needed, never the first choice for a control role |
 
 ## Ledger stamping
 
@@ -61,14 +61,34 @@ Every produced document header records role + provider + model + date:
 | **Author** | R · `kimi` · kimi-k2.7-code · 2026-11-14 |
 ```
 
-The stamp names the model that actually produced the document — after any substitution, the
-substitute's name goes in the stamp.
+The stamp names the model the config route names. A role whose first line reports a different
+model id is stopped by the binding check before its work is used — there is no
+substitute-and-stamp path: the config is corrected to what the runtime offers, or the role runs
+in a session that offers the configured model.
 
 ## Route churn
 
-A route that fails to launch twice is dead for the run. Substitute from the catalog, satisfying
-the validator's independence errors (never B's model, never each other's where declared), re-run
-`validate-config.sh` on the updated config, and stamp the substitute everywhere it appears. The
-close note's verdict summary records the substitution. Precedent: in the FXPA run the V route
-failed twice and `deepseek-anthropic` · deepseek-v4-pro fired — stamped in that run's verify
-report.
+A route that fails to launch twice is dead for the run. Under `binding_check: stop` there is
+no silent substitute: the config is updated to a catalog pair the runtime actually offers
+(satisfying the validator's independence errors — never B's model, never each other's where
+declared), `validate-config.sh` re-runs, and the role relaunches on the corrected route. The
+FXPA precedent that informed this rule — a V route failing twice and a different model
+firing — is the behaviour the binding check exists to prevent.
+
+## Binding check
+
+Every role's brief asks it to state the model id it runs on in its first line. When that id
+differs from the config's, the orchestrator stops the role before its work is used and reports
+the mismatch to the human: either the config is corrected to what the runtime offers, or the
+role runs in a session that offers the configured model. A substitution is never carried
+silently through a milestone;
+        with `binding_check: warn` the role runs and the mismatch is stamped and recorded as a
+        deviation. (The value `warn` is defined here, where the check is described.)
+
+## The delta read (the second reader)
+
+A fix that lands after a review's first verdict (P6.5) gets its own fresh `subagent` reader,
+ launched on that fix's diff alone — the diff, the design and the finding it answers; never the
+ author's narrative, never
+the earlier review's report. The verdict returns to the orchestrator and is recorded in the
+close note with the reader's model identity.
