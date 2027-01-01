@@ -28,7 +28,8 @@ stale=""; fresh=0
 while IFS=$'\t' read -r rule command pattern; do
   case "$rule" in ''|'#'*) continue ;; esac
   # anchors changed since this rule's last green run? (computed, per rule)
-  since=$(awk -F'\t' -v r="$rule" '$1 == r { print $3 }' "$state")
+  # the LAST row for a rule wins — the state file appends, so a rule may have many rows
+  since=$(awk -F'\t' -v r="$rule" '$1 == r { x = $3 } END { print x }' "$state")
   if [ -n "$since" ] && git rev-parse -q --verify "$since^{commit}" >/dev/null; then
     changed=$(git diff --name-only "$since" -- $pattern 2>/dev/null | wc -l)
   else
