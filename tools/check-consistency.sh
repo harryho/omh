@@ -128,7 +128,9 @@ done
 man="tools/fixtures/consistency/MANIFEST.md"
 [ -f "$man" ] || { bad "c8: no bug-class manifest at $man"; }
 for cls in false-ok-replay adapter-disagreement role-bullet-drift undefined-enum dangling-gate-ref dangling-template-ref unknown-config-key version-pin-drift checker-that-doesnt-fail self-referential-definition parser-case-loss; do
-  grep -q "$cls" "$man" 2>/dev/null || bad "c8: the manifest has no entry for the '$cls' class"
+  # the row anchor, not a substring: renaming `parser-case-loss` to `parser-case-loss-X`
+  # must not keep the old name green
+  grep -qF "| \`$cls\` |" "$man" 2>/dev/null || bad "c8: the manifest has no entry for the '$cls' class"
 done
 
 if [ $fail -eq 0 ]; then say "OK: check-consistency green"; fi

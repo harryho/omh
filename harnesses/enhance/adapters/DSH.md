@@ -8,12 +8,12 @@ appears.
 
 | Role | DSH mechanic | Fresh context? | Prompt carries |
 |---|---|---|---|
- | Orchestrator | the lead session itself (you) | — | the loop: launch roles, enforce gates, keep the N0 state summary, record gate outcomes; authors nothing analytical |
- | A · Planner | a fresh dedicated teammate for the N1–N2 span — fresh context, never forked from the orchestrator's conversation | yes | HARNESS phases N1–N2, the capability-note template, the ledger templates; the repo path + the direction decision |
- | B · Builder | a fresh agent per tranche (never a durable context-inheriting builder) | per tranche (state = capability note + prior commits) | the approved note's tasks only; never the ledgers' narrative |
- | R · Reviewer | fresh subagent with model override, launched twice | both passes fresh | pass 1: HARNESS + ledgers + capability note; pass 2: capability note + branch diff; never B's evidence or V's report |
- | V · Verifier | fresh subagent with model override, launched in parallel with R pass 2 | yes | **the acceptance criteria and the command block — nothing else** |
- | Human gates | `ask_user_question` / pause | — | the gate's artifact (capability note, tranche close) and the specific decision |
+| Orchestrator | the lead session itself (you) | — | the loop: launch roles, enforce gates, keep the N0 state summary, record gate outcomes; authors nothing analytical |
+| A · Planner | a fresh dedicated teammate for the N1–N2 span — fresh context, never forked from the orchestrator's conversation | yes | HARNESS phases N1–N2, the capability-note template, the ledger templates; the repo path + the direction decision |
+| B · Builder | a fresh agent per tranche (never a durable context-inheriting builder) | per tranche (state = capability note + prior commits) | the approved note's tasks only; never the ledgers' narrative |
+| R · Reviewer | fresh subagent with model override, launched twice | both passes fresh | pass 1: HARNESS + ledgers + capability note; pass 2: capability note + branch diff; never B's evidence or V's report |
+| V · Verifier | fresh subagent with model override, launched in parallel with R pass 2 | yes | **the acceptance criteria and the command block — nothing else** |
+| Human gates | `ask_user_question` / pause | — | the gate's artifact (capability note, tranche close) and the specific decision |
 
 Route overrides use the runtime's model selection (provider + model per agent), reading the
 pairs from `omh.config.yaml`.
@@ -42,13 +42,13 @@ differs from the config's, the orchestrator stops the role before its work is us
 the mismatch to the human: either the config is corrected to what the runtime offers, or the
 role runs in a session that offers the configured model. A substitution is never carried
 silently through a milestone;
-        with `binding_check: warn` the role runs and the mismatch is stamped and recorded as a
-        deviation. (The value `warn` is defined here, where the check is described.)
+silently through a milestone; with `binding_check: warn` the role runs and the mismatch is stamped
+and recorded as a deviation. (The value `warn` is defined here, where the check is described.)
 
 ## The delta read (the second reader)
 
 A fix that lands after a review's first verdict (N6) gets its own fresh `subagent` reader,
- launched on that fix's diff alone — the diff, the capability note and the finding it answers;
- never the author's narrative, never
+launched on that fix's diff alone — the diff, the capability note and the finding it answers;
+never the author's narrative, never
 the earlier review's report. The verdict returns to the orchestrator and is recorded in the
 close note with the reader's model identity.

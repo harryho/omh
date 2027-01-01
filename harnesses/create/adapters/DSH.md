@@ -8,14 +8,14 @@ appears.
 
 | Role | DSH mechanic | Fresh context? | Prompt carries |
 |---|---|---|---|
- | Orchestrator | the lead session itself (you) | — | the loop: launch roles, enforce gates, keep the gate records, collate the jury, record outcomes; authors nothing analytical |
- | A · Architect | a fresh dedicated teammate for each authoring span — G1–G2 (intent brief, option field + synthesis), G5 (spec), G6 (plan); `spawn_teammate`, never forked from the orchestrator's conversation | yes | A's intake per ROLES.md — the confirmed intent brief, then the decision record for the post-G4 spans; the templates; the target tree path. The G2 option drafts are not launched inside this span — see the blind launches below |
- | J1–J3 · Design jury | fresh parallel subagents with model overrides from config, one `subagent` per juror, all in the same message; **identical launch text for every juror** | yes | the intent brief path, the dossier path, the scorecard template (it carries the fixed rubric) — nothing else; scorecards return to the orchestrator, never cross-visible |
- | B · Builder | a fresh agent per plan task (never a durable context-inheriting builder) | per task (state = the repo + prior commits) | that task's plan section only; never another task's brief or the orchestrator's narrative |
- | C · Reviewer | fresh subagent with model override, launched twice | both passes fresh | pass 1 (G5.5): the spec; pass 2 (G6.5): the spec + the plan; own checklist derived first, never A's rationale |
- | D · Reviewer | fresh subagent with model override, launched in parallel with E | yes | the spec, the plan, the built code — never B's evidence |
- | E · Verifier | fresh subagent with model override, launched in parallel with D | yes | **the spec — nothing else** |
- | Human gates | `ask_user_question` / pause | — | the gate's artifact (intent brief; dossier + collated jury verdicts at G4; close record) and the specific decision. G4 is human by law and is never flipped to auto by any config |
+| Orchestrator | the lead session itself (you) | — | the loop: launch roles, enforce gates, keep the gate records, collate the jury, record outcomes; authors nothing analytical |
+| A · Architect | a fresh dedicated teammate for each authoring span — G1–G2 (intent brief, option field + synthesis), G5 (spec), G6 (plan); `spawn_teammate`, never forked from the orchestrator's conversation | yes | A's intake per ROLES.md — the confirmed intent brief, then the decision record for the post-G4 spans; the templates; the target tree path. The G2 option drafts are not launched inside this span — see the blind launches below |
+| J1–J3 · Design jury | fresh parallel subagents with model overrides from config, one `subagent` per juror, all in the same message; **identical launch text for every juror** | yes | the intent brief path, the dossier path, the scorecard template (it carries the fixed rubric) — nothing else; scorecards return to the orchestrator, never cross-visible |
+| B · Builder | a fresh agent per plan task (never a durable context-inheriting builder) | per task (state = the repo + prior commits) | that task's plan section only; never another task's brief or the orchestrator's narrative |
+| C · Reviewer | fresh subagent with model override, launched twice | both passes fresh | pass 1 (G5.5): the spec; pass 2 (G6.5): the spec + the plan; own checklist derived first, never A's rationale |
+| D · Reviewer | fresh subagent with model override, launched in parallel with E | yes | the spec, the plan, the built code — never B's evidence |
+| E · Verifier | fresh subagent with model override, launched in parallel with D | yes | **the spec — nothing else** |
+| Human gates | `ask_user_question` / pause | — | the gate's artifact (intent brief; dossier + collated jury verdicts at G4; close record) and the specific decision. G4 is human by law and is never flipped to auto by any config |
 
 ## The G2 blind option launches
 
@@ -83,5 +83,5 @@ differs from the config's, the orchestrator stops the role before its work is us
 the mismatch to the human: either the config is corrected to what the runtime offers, or the
 role runs in a session that offers the configured model. A substitution is never carried
 silently through a milestone;
-        with `binding_check: warn` the role runs and the mismatch is stamped and recorded as a
-        deviation. (The value `warn` is defined here, where the check is described.)
+silently through a milestone; with `binding_check: warn` the role runs and the mismatch is stamped
+and recorded as a deviation. (The value `warn` is defined here, where the check is described.)
