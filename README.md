@@ -85,6 +85,16 @@ differ between loops.
 | Config validator (schema v3) + family checks | `tools/` |
 | Thin skill router for runtime catalogs | [`skill/SKILL.md`](skill/SKILL.md) |
 
+## Working mode of this repository (owner ruling, 1 Jan 2027)
+
+- This repo commits straight to `main` — a **temporary recorded exception** to the branch law
+  while the family is local-first; every commit carries its gates (all six validators green).
+- The second reader is owed on risky changes (gate scripts, law files, anything a project runs);
+  the owner decides which changes are small enough to waive it.
+- Coverage follows the change: `tools/check-coverage.sh --status` reports which rules are stale
+  (their anchor files changed since their last green run); `tools/check-coverage.sh` re-runs
+  exactly those rules. Staleness warns; it never hard-stops unrelated work.
+
 ## For maintainers
 
 **Adding a harness.** Add a directory — nothing else changes: `harnesses/<id>/` holding

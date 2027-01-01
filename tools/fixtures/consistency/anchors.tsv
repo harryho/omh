@@ -1,0 +1,7 @@
+# rule-id	command	anchor-globs (space-separated)
+# A rule is STALE when any anchor file changed after its last green run (computed from the
+# state file's commit, never inferred). Stale rules are re-run by tools/check-coverage.sh.
+replay-parser	bash tools/fixtures/consistency/parser-fixture.sh	tools/replay-plan.sh
+config-validator	bash tools/validate-config.sh harnesses/create/templates/omh.config.yaml	tools/validate-config.sh harnesses/*/templates/omh.config.yaml
+consistency-gate	bash tools/check-consistency.sh	tools/check-consistency.sh RULES.md harnesses/*/templates/omh.config.yaml harnesses/*/adapters/
+family-gate	bash tools/check-family.sh	RULES.md MODELS.md README.md tools/ harnesses/

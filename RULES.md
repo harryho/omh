@@ -80,6 +80,9 @@ that project — after being recorded in the decisions register, never silently.
   reader, against the spec and the finding it answers. An unreviewed fix is an unshipped fix.
 - The reader is a control role under the independence law: a different model from the author's,
   ideally a different vendor; a shared model is a warning needing the human's recorded consent.
+- **Small changes:** the human may waive the fresh read for a change they judge small (a fixture,
+  a wording fix, a comment); the waiver is recorded with the commit. Risky changes — scripts that
+  gate work, law files, anything that reaches a project — always carry a reader.
 
 ## Coverage follows the change
 
