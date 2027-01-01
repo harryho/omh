@@ -10,7 +10,7 @@ orchestrator launches roles and enforces gates; it authors nothing analytical.
  P0 ─► P1 ─► P2 ─► P3 ─► P3.5 ─► P4 ─► P5a ─► P5b ─► P6a R pass2 ─┬─► P6.5 ─► P7 ─► P8 ─┼─► (next)
  state  spike  design+  plan+   R pass1  build  footprint smoke  P6b V verify ┘  fix    close  post- │
                                                                      (delta review on each fix)
- check  +dir   census   footpt  review   (B)    audit   probes  (parallel)      (human) ship │
+ check  +dir   census   footpt  review   (B)    audit   probes  (parallel)         (human) ship │
         ◄── FAIL returns one phase; footprint violation is a hard stop, never absorbed ───┘
 ```
 

@@ -6,7 +6,7 @@ Roles: A architect, B builder, C spec reviewer, D code reviewer, E independent t
 ```
             ┌────────────────────────── human escalations ──────────────────────────┐
             │                                                                        │
- P0 ──► P1 ──► P1.5 ──► P2 ──► P2.5 ──► P3 ──► P4 ──► P4.5a D review ─┬─► P5 ──► P6 ─┼─► (next milestone)
+ P0 ──► P1 ──► P1.5 ──► P2 ──► P2.5 ──► P3 ──► P4 ──► P4.5a D review ─┬─► P4.6 fix ─► P5 ──► P6 ─┼─► (next milestone)
 state   spec    C       plan    C       build   verify  P4.5b E test ─┘   close  next │
 check   (A)     review  (A)     review  (B)     gates   (parallel)         note      │
             ◄──── FAIL at any gate returns work one phase, never skipped ────────────┘
@@ -103,7 +103,7 @@ relayed through a role is never the human's approval.
 
 Per-milestone approval checkpoints, each `auto` (agents gate each other; the human sees the
 digest) or `human` (the phase pauses for explicit approval before proceeding). Default: all
-`auto` (decision D5). The four gates:
+`auto` (decision D5). The configurable gates:
 
 | Gate | Pauses… | Default |
 |---|---|---|

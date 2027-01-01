@@ -91,7 +91,7 @@ Write, from the create templates and law docs:
   result, every recorded acceptance, and the confirmed roles table; beside it an empty
   `notes/decisions-register.md`, the register that gate records and accepted warnings append to.
 - the vendored flat playbook copy at `omh/` — the law docs, the templates, and
-  `tools/validate-config.sh` — with `harness_version` pinned to the value in
+  `tools/validate-config.sh` and `tools/fixtures/consistency/` (the parser fixture is a gate) — with `harness_version` pinned to the value in
   `harnesses/create/VERSION`. That pin is the committed version contract: with
   `vendoring: ignore` the harness runs from its checkout; with `commit` the `omh/` copy is
   in git.

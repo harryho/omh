@@ -80,7 +80,7 @@ differ between loops.
 
 | Law | File |
 |---|---|
-| Binding rules: two-layer spec/plan, never-invent, evidence labels, commits, clarifications, independence, intake | [`RULES.md`](RULES.md) |
+| Binding rules: two-layer spec/plan, never-invent, evidence labels, commits, clarifications, independence, intake, **second reader, coverage-follows-the-change, working areas and time** | [`RULES.md`](RULES.md) |
 | Model pair schema + validator contract + route-churn policy | [`MODELS.md`](MODELS.md) |
 | Config validator (schema v3) + family checks | `tools/` |
 | Thin skill router for runtime catalogs | [`skill/SKILL.md`](skill/SKILL.md) |

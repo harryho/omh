@@ -69,6 +69,29 @@ done
 [ $builders -gt 1 ] && { echo "ERROR: multiple builder-typed roles declared (${builders})"; exit 1; }
 [ $controls -eq 0 ] && { echo "ERROR: no control role (reviewer/verifier) declared"; exit 1; }
 
+# --- behaviour keys: declared enums must carry known values (a typo'd value is a silent
+#     change of behaviour — the class the binding check exists to stop) ---
+enum_fail=0
+check_enum() { # key value_or_empty "allowed"
+  local key="$1" val="$2" allowed="$3"
+  [ -n "$val" ] || return 0
+  case " $allowed " in *" $val "*) return 0 ;; esac
+  echo "ERROR: config key '$key' has value '$val' — allowed: $allowed"
+  enum_fail=1
+}
+# line-by-line: a for-loop over "$(...)" word-splits, and `step_cap_hours: 2` becomes
+# two tokens — the value reads as empty and the enum check errors on a clean config
+while IFS= read -r keyline; do
+  k=${keyline%%:*}
+  v=$(echo "$keyline" | cut -d: -f2- | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+  case "$k" in
+    binding_check)   check_enum "$k" "$v" "stop warn" ;;
+    build_mode)      check_enum "$k" "$v" "replay authored" ;;
+    step_cap_hours)  echo "$v" | grep -qE '^[0-9]+([.][0-9]+)?$' || { echo "ERROR: step_cap_hours '$v' is not a number"; enum_fail=1; } ;;
+  esac
+done < <(grep -oE '^(binding_check|build_mode|step_cap_hours):[^#]*' "$f")
+[ "$enum_fail" -eq 0 ] || exit 1
+
 rc=0
 for r in "${order[@]}"; do
   case "${T[$r]}" in reviewer|verifier)

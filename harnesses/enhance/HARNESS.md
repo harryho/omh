@@ -60,6 +60,7 @@ Infrastructure-only tranches (e.g. standing up a backend) may run `C0+C5+probes`
 | N4 | Build | B | approved note | code, flow, pins built on the tranche branch; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; ledgers drafted; **state committed before reporting done** |
 | N5 | Record + audit | machine | B reports done | metric rows recorded; scope audit confirms B touched only declared files |
 | N6 | R pass 2 ∥ V verify | R and V (parallel) | N5 clean | R judges the diff; V re-runs verify + metric commands blind and compares every number |
+| **N6.5 — fix round** | an N6 finding to fix | the fix lands through the same N4 discipline; then a **delta review**: a fresh R reads only the fix's diff against the capability note and the finding it answers, and V re-runs its own failing commands on the fixed tree. No commit reaches the verification copy without a reader other than its author | delta verdict recorded; V's failing commands re-run |
 | N7 | Tranche close | Human (gate) | N6 green on both | branch merges, ledgers commit, catalogue updated; loop returns to N0 |
 
 A FAIL returns one stage — N6→N4, N3→N2 — never to zero. Scope drift found at N5 is a hard

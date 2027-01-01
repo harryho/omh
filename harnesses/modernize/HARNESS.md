@@ -83,6 +83,7 @@ rung names *slots*, never mechanisms — the stack policy fills them.
 | M4 | Build | B | approved note | pins, gates, benchmarks built in the tranche branch; **comment law:** comments only where the code cannot explain itself, each a concise note for the next developer, never citing a spec, plan, or milestone identifier; ledger updates drafted; **state committed before reporting done** |
 | M5 | Record + audit | machine | B reports done | metrics recorded in the baseline report; a scope audit confirms B touched only the declared files |
 | M6 | R pass 2 ∥ V verify | R and V (parallel) | M5 clean | R judges the diff; V re-runs the verify command and the metric commands blind and compares every number |
+| **M6.5 — fix round** | an M6 finding to fix | the fix lands through the same M4 discipline; then a **delta review**: a fresh R reads only the fix's diff against the tranche note and the finding it answers, and V re-runs its own failing commands on the fixed tree. No commit reaches the verification copy without a reader other than its author | delta verdict recorded; V's failing commands re-run |
 | M7 | Tranche close | Human (gate) | M6 green on both | branch merges, ledgers commit, ratchet file updated; the loop returns to M0 |
 
 A FAIL at any stage returns one stage — M6 to M4, M3 to M2 — never to zero. Scope drift found

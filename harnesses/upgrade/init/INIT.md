@@ -105,7 +105,8 @@ Create in the target repo:
   repo's convention (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, …).
 - Vendored playbook at `omh/` — **flat, no family nesting**. Copy from this harness directory:
   `HARNESS.md`, `ROLES.md`, `MODELS.md`, `templates/`, `init/`, `adapters/`; plus from the
-  family root: `RULES.md`, `tools/validate-config.sh` (with `tools/fixtures/`), `skill/SKILL.md`;
+  family root: `RULES.md`, `tools/validate-config.sh`, `tools/replay-plan.sh`
+  (with `tools/fixtures/`), `skill/SKILL.md`;
   and write `omh/VERSION` with this harness's version stamp verbatim. The maintainer-side checks
   are not vendored — the validator is the project's gate. The vendored copy is what the project
   runs on — it must not reference files outside the repo.

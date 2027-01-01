@@ -59,7 +59,8 @@ consent lets a project proceed.
 ## What changed in v0.2.0
 
 From the fx-trading-avalonia run through two milestones (31 Dec 2026), stated so that it holds
-whatever engine fills a role:
+whatever engine fills a role. (Claims below are **Verified** against that run's records and the
+review at `notes/fxpa-avalonia-run-review-2026-12-31.md`; nothing here is Inferred.)
 
 - **Replay, don't rebuild.** A plan that carries finished patches is built by
   `tools/replay-plan.sh`; a builder role is launched only for an authored plan.
@@ -78,7 +79,7 @@ whatever engine fills a role:
 A project pinned at v0.1.2 keeps working unchanged; moving its pin to v0.2.0 is a recorded
 decision in its register.
 
-## Out of scope for v0.1
+## Out of scope in earlier cuts
 
 Upgrades of already-scaffolded projects · a compiled CLI · adapters for runtimes beyond the ones
 in `adapters/` · live orchestration of rewrites · portfolio dashboards. (Full list with reasons:

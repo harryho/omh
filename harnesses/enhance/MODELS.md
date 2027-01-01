@@ -36,8 +36,16 @@ recommended only with recorded consent.
   shape is what the validator parses. `type:` is optional on family default letters (A planner,
   B builder, C/D reviewer, E verifier) and required on any other letter; the vocabulary is
   `planner | builder | reviewer | verifier`. Role letters are harness-composed; an optional
-  `independence: <X-Y>[, <X-Y>…]` line declares hard pairs — enhance declares
-  `independence: R-B, V-B, V-R` in every preset.
+  `independence: <X-Y>[, <X-Y>…]` line declares hard pairs — a harness or project that needs
+  stricter than the recommendation uses it.
+
+## Binding check
+
+The config is the binding; the launch proves it. A launcher resolves each role's pair from the
+config, starts the role on exactly that pair, and stamps the identity the role reports. A
+mismatch — a family name that resolves to another version, a route that answers with a different
+model — stops the launch and is reported; recording a substitution after the fact is not a
+substitute for the check.
 
 ## Validator contract
 
@@ -55,11 +63,9 @@ letter-default roles) — dependency-free; run it after any role change:
 | `independence:` pair names unknown letters, or its pair's models equal | **error**, exit 1 |
 | Same model on a pair with no builder in it | warning — logged, proceeds |
 | Same provider on any pair involving a control role | warning — logged, proceeds |
+| Reviewer/verifier model == planner model (replay mode: the planner authors the patches the control role reads) | warning — logged, proceeds; a different model, ideally a different vendor, is the best practice |
 
-enhance configs declare `independence: R-B, V-B, V-R` — the three-vendor law as hard pairs,
-so the reviewer's and verifier's models must differ from the builder's and from each other;
-that case is an error, not a consent. Warnings exist to be read: a project that accepts a
-warning records it in the decisions register.
+Warnings exist to be read: a project that accepts a warning records it in the decisions register.
 
 ## Route churn
 
@@ -70,10 +76,12 @@ unavailable, the launch layer reports which pair failed, and init offers the alt
 `minimax-anthropic` · MiniMax-M3[1m] / MiniMax-M3.1-Flash, `mimo` · mimo-v2.6-flash /
 mimo-v2.6-pro, `deepseek-anthropic` · deepseek-flash[1m] / deepseek-v4-pro. Each model sits on
 its own vendor's endpoint — an aggregator route is not a vendor route, and a model id that
-exists on one route may not exist on another. Any substitution must still satisfy the
-validator's errors —
-declared `independence:` pairs always hold; a substitution landing a control role on the
-builder's model or vendor is a warning that needs recorded consent.
+exists on one route may not exist on another. A failing route is answered by correcting the
+config to a catalog pair the runtime actually offers and relaunching — never by substituting
+silently: the binding check above stops a role that answers on a model other than its config
+line. Whatever the launch layer stamped is the identity that did the work; the validator's
+errors (declared `independence:` pairs) and warnings (a control role landing on the builder's
+or planner's model) still apply to the corrected config.
 
 ## Choosing a preset
 

@@ -1,7 +1,7 @@
 # SITTING-ENH-<n> — what to try, and what you should see
 
 <!--
-The human's verification of milestone M<N>, kept apart from the tranche close note so it stays short.
+The human's verification of the enhance tranche ENH-<n>, kept apart from the tranche close note so it stays short.
 Written in the end user's words: one step per line, each with what the human should see. No
 requirement ids, no process detail. The human answers "verified" or names the step that failed.
 -->

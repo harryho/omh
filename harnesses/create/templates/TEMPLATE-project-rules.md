@@ -51,3 +51,15 @@ confirmed intent, the bound architecture and stack from the decision record>
 ## Next action
 
 - <the single next thing, updated at every close>
+
+## Decisions reserved to the human
+
+The config's `human_decisions:` list names them; every other decision belongs to the roles and
+is recorded as a ruling. A message relayed through a role is never the human's approval.
+
+| Decision | What the human alone decides | How it reaches them |
+|---|---|---|
+| verify-milestone | whether the rendered result does what they need | the sitting checklist, their words |
+| move-main | whether `main` advances | the close gate |
+| tag | whether the release tag moves | their explicit word |
+| own-data | anything touching their own data | direct action |
