@@ -22,3 +22,7 @@ replay-parser	2027-01-02	0943621
 config-validator	2027-01-02	0943621
 consistency-gate	2027-01-02	0943621
 family-gate	2027-01-02	0943621
+consistency-gate	2027-01-02	ccd3d8d
+family-gate	2027-01-02	ccd3d8d
+attribution-gate	2027-01-02	ccd3d8d
+attribution-fixture	2027-01-02	ccd3d8d
