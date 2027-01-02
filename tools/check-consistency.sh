@@ -123,11 +123,38 @@ for cfg in harnesses/*/templates/omh.config.yaml; do
   done
 done
 
+# --- c9: the attribution clause is the family's, not one harness's (found: a harness's ROLES.md
+#         could carry its own wording, or drop the section, while every gate stayed green) ---
+grep -q '^## Attribution law$' RULES.md || bad "c9: RULES.md has no Attribution law section"
+for clause in '**No agent ever claims authorship.**' '**The reason is reversibility.**' \
+               '**Naming an agent product is not attribution.**' 'tools/check-attribution.sh'; do
+  grep -qF "$clause" RULES.md || bad "c9: RULES.md lost the attribution law's '$clause'"
+done
+grep -qF '**No agent attribution.**' AGENTS.md \
+  || bad "c9: AGENTS.md lost its hard rule on agent attribution"
+grep -qE '^\| Binding rules:.*\battribution\b' README.md \
+  || bad "c9: the family index's shared-law row no longer lists attribution"
+attrib_ref=""
+attrib_file=""
+for d in harnesses/*/; do
+  id=$(basename "$d")
+  f="${d}ROLES.md"
+  clause=$(awk '/^## Attribution$/{f=1;next} /^## /{f=0} f' "$f")
+  [ -n "$clause" ] || { bad "c9 [$id]: ROLES.md has no Attribution section"; continue; }
+  grep -qF 'RULES.md — Attribution law' "$f" \
+    || bad "c9 [$id]: the Attribution clause does not point at the law it belongs to"
+  if [ -z "$attrib_ref" ]; then
+    attrib_ref="$clause"; attrib_file="$f"
+  elif [ "$clause" != "$attrib_ref" ]; then
+    bad "c9: the Attribution clause in $f differs from $attrib_file"
+  fi
+done
+
 # --- c8: the bug-class manifest exists and lists every class — a class with no entry and
 #         no recorded reason fails (the manifest carries the reproduction for each) ---
 man="tools/fixtures/consistency/MANIFEST.md"
 [ -f "$man" ] || { bad "c8: no bug-class manifest at $man"; }
-for cls in false-ok-replay adapter-disagreement role-bullet-drift undefined-enum dangling-gate-ref dangling-template-ref unknown-config-key version-pin-drift checker-that-doesnt-fail self-referential-definition parser-case-loss; do
+for cls in false-ok-replay adapter-disagreement role-bullet-drift undefined-enum dangling-gate-ref dangling-template-ref unknown-config-key version-pin-drift checker-that-doesnt-fail self-referential-definition parser-case-loss attribution-clause-drift attribution-gate-unbiteable; do
   # the row anchor, not a substring: renaming `parser-case-loss` to `parser-case-loss-X`
   # must not keep the old name green
   grep -qF "| \`$cls\` |" "$man" 2>/dev/null || bad "c8: the manifest has no entry for the '$cls' class"

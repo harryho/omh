@@ -53,6 +53,28 @@ that project — after being recorded in the decisions register, never silently.
   `main` is not a deployment. Deployment is a human-gated act: it deploys the tagged state, and the
   tag advances to the newly deployed commit only after the human accepts the result.
 
+## Attribution law
+
+- **No agent ever claims authorship.** A commit's author and committer are the human who owns the
+  work, committed under the human's own git identity. The agent that produced the change is never
+  added as a co-author, signer or trailer, and no agent's name, email or signature enters an
+  attribution field — the author, committer, tagger or signer identity, an attribution trailer, or
+  a signature footer.
+- **The reason is reversibility.** Attribution is cheap to add and expensive to remove: a
+  co-author line is a claim the human never made, and taking it back costs a history rewrite that
+  every clone has to reconcile. The human stays the only name in the history — and an attribution
+  that has landed is taken out by that rewrite, not explained away.
+- **Naming an agent product is not attribution.** A document may name a provider, a model or an
+  agent product — the family's own model tables and adapters do — and the process records that
+  stamp role · provider · model · date belong beside the product, not in its history. What this
+  law forbids is an agent *claiming* the work.
+- `tools/check-attribution.sh` enforces the law over the history, and stops rather than reports
+  green when it cannot read the history it was asked to read. Its agent list is a known list, not
+  a complete one — an agent product absent from it is not detected; a GPG-signed commit is only
+  detectable where the key is; commits unreachable from any ref are not walked. The family gate
+  runs it; a project running omh can run it on demand, with `--since` the commit at which it
+  adopted the law.
+
 ## Process records
 
 - Specs, plans, reviews, notes, project tools and the harness config are versioned — in a private

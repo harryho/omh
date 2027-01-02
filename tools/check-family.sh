@@ -93,10 +93,47 @@ fi
 
 # --- cross-harness consistency: the loophole class a review caught three times ---
 if [ -f tools/check-consistency.sh ]; then
+  # a deleted check is a silent green: every consistency check must still be present
+  for c in c1 c2 c3 c4 c5 c6 c7 c8 c9; do
+    grep -q -- "# --- $c:" tools/check-consistency.sh \
+      || bad "family: check-consistency.sh lost its $c check"
+    grep -q "bad \"$c" tools/check-consistency.sh \
+      || bad "family: check-consistency.sh's $c check no longer reports itself"
+  done
+  # c9 carries the attribution law's guards; a gutted c9 with one placeholder message
+  # would still pass the presence check above
+  for m in 'RULES.md has no Attribution law section' \
+           'RULES.md lost the attribution law' \
+           'AGENTS.md lost its hard rule' \
+           'shared-law row no longer lists attribution' \
+           'does not point at the law'; do
+    grep -qF "$m" tools/check-consistency.sh \
+      || bad "family: check-consistency.sh's c9 check lost '$m'"
+  done
   bash tools/check-consistency.sh || fail=1
 else
   bad "family: tools/check-consistency.sh missing"
 fi
+
+# --- attribution: no agent claims authorship in this repository's history ---
+if [ -f tools/check-attribution.sh ]; then
+  bash tools/check-attribution.sh || fail=1
+else
+  bad "family: tools/check-attribution.sh missing"
+fi
+
+# --- attribution: the gate's own bite test — a gate that stops biting must fail the family ---
+if [ -f tools/fixtures/consistency/attribution-fixture.sh ]; then
+  bash tools/fixtures/consistency/attribution-fixture.sh || fail=1
+else
+  bad "family: tools/fixtures/consistency/attribution-fixture.sh missing"
+fi
+
+# --- attribution: both must stay in the coverage set, or staleness stops being computed ---
+grep -q '^attribution-gate' tools/fixtures/consistency/anchors.tsv \
+  || bad "family: the attribution gate has no coverage anchor"
+grep -q '^attribution-fixture' tools/fixtures/consistency/anchors.tsv \
+  || bad "family: the attribution fixture has no coverage anchor"
 
 if [ $fail -eq 0 ]; then say "OK: check-family green"; fi
 exit $fail

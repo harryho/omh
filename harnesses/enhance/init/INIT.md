@@ -106,6 +106,9 @@ verify reports and closes land under `notes/tranches/` from tranche 1 onward. Ve
 playbook per the `vendoring:` setting (default: ignore — the harness runs from its checkout,
 and the committed `harness_version` pin in the config is the record; `commit` copies `omh/`
 into the repo, pinned to the version in `harnesses/enhance/VERSION`).
+- The project's own gates run `bash omh/tools/check-attribution.sh` — it is what stops the day an
+  agent claims a commit. On a history that already carries one, scope it to the adoption point:
+  `bash omh/tools/check-attribution.sh --since <adoption-sha>`.
 
 ## 10. Init log
 

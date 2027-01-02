@@ -89,11 +89,15 @@ Create in the target repo:
   repo's convention (`AGENTS.md`, `GEMINI.md`, …).
 - Vendored playbook at `omh/` — **flat, no family nesting**. Copy from this harness directory:
   `HARNESS.md`, `ROLES.md`, `MODELS.md`, `templates/`, `init/`, `adapters/`; plus from the
-  family root: `RULES.md`, `tools/validate-config.sh`, `tools/replay-plan.sh`
-  (with `tools/fixtures/` — the parser fixture is a gate), `skill/SKILL.md`;
+  family root: `RULES.md`, `tools/validate-config.sh`, `tools/replay-plan.sh`,
+  `tools/check-attribution.sh` (with `tools/fixtures/` — the parser and attribution fixtures are
+  gates), `skill/SKILL.md`;
   and write `omh/VERSION` with this harness's version stamp verbatim. The maintainer-side checks
   are not vendored — the validator is the project's gate. The vendored copy is what the project
   runs on — it must not reference files outside the repo.
+- The project's own gates run `bash omh/tools/check-attribution.sh` — it is what stops the day an
+  agent claims a commit. On a history that already carries one, scope it to the adoption point:
+  `bash omh/tools/check-attribution.sh --since <adoption-sha>`.
 - **Vendoring mode** — ask: "Should the vendored playbook be committed or ignored?"
   → `vendoring: ignore` (default) or `vendoring: commit` in `omh.config.yaml`. Record the
   harness version in `harness_version:` in the same file — it is the **committed** pin, and it

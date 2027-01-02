@@ -12,6 +12,21 @@ model · date) — accountability is per document, not per project.
 | **E — Independent tester** | spec-derived tests, the re-run of a live leg the spec names | own suite + evidence report | blocks close on test failure | never reads the plan or B's tests |
 | **Human** | escalations, per-gate overrides, the decisions the project reserves to the human | verification, decisions, digests | final | — |
 
+## Attribution
+
+- **The human is the sole author.** No role adds itself, or any other agent, as a commit's author,
+  committer, co-author, signer or trailer, and no agent's name, email or signature enters an
+  attribution field of the project's history.
+- **Commit under the human's identity.** Both sides of a commit — author and committer — carry
+  the human's own git identity: `git -c user.name=… -c user.email=… commit` sets both,
+  `--author` overrides the author alone, and `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME` in the
+  environment override `-c` — so clear them. A tag carries the human's identity in its tagger. A
+  commit made under an agent's identity is the agent claiming the work.
+- **Why:** attribution is cheap to add and expensive to remove — a co-author line is a claim the
+  human never made, and taking it back costs a history rewrite every clone must reconcile.
+- **Naming an agent product is not attribution:** a document may name a provider, a model or an
+  agent product. What this forbids is an agent *claiming* the work (RULES.md — Attribution law).
+
 ## A — Architect
 
 - **Inputs:** the source inventory, the previous milestone's close note, open decisions.

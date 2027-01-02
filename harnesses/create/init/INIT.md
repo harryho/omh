@@ -91,11 +91,15 @@ Write, from the create templates and law docs:
   result, every recorded acceptance, and the confirmed roles table; beside it an empty
   `notes/decisions-register.md`, the register that gate records and accepted warnings append to.
 - the vendored flat playbook copy at `omh/` — the law docs, the templates, and
-  `tools/validate-config.sh` and `tools/fixtures/consistency/` (the parser fixture is a gate)
+  `tools/validate-config.sh`, `tools/check-attribution.sh` and `tools/fixtures/consistency/`
+  (the parser and attribution fixtures are gates)
   — with `harness_version` pinned to the value in
   `harnesses/create/VERSION`. That pin is the committed version contract: with
   `vendoring: ignore` the harness runs from its checkout; with `commit` the `omh/` copy is
   in git.
+- The project's own gates run `bash omh/tools/check-attribution.sh` — it is what stops the day an
+  agent claims a commit. On a history that already carries one, scope it to the adoption point:
+  `bash omh/tools/check-attribution.sh --since <adoption-sha>`.
 
 Print the next step and stop: genesis begins — G0 is the tree state recorded in step 2, and
 G1 is role A drafting the intent brief from the step-3 seeds. The next action after init is

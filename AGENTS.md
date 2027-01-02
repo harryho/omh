@@ -46,6 +46,9 @@ Keep this file short and binding. Depth lives in the documents below — read th
    example row) is one line and stays one line. No trailing whitespace — except the two spaces
    of an explicit hard break. A line a gate greps verbatim is never rewrapped: rewrap around it,
    not through it.
+10. **No agent attribution.** An agent never appears as a commit's author, committer, co-author,
+    signer or trailer, and its name, email or signature never enters an attribution field; every
+    commit is made under the human's own git identity (see RULES.md — Attribution law).
 
 Internal working notes live in `notes/` and are git-ignored — they are not part of the shipped
 harness.

@@ -99,6 +99,9 @@ header blocks filled and the step-3 answers as first rows where they fit; the pr
 stub if the repo has none. Vendor the playbook per the `vendoring:` setting (default: ignore —
 the harness runs from its checkout; `commit` copies `omh/` into the repo, pinned to the
 version in `harnesses/modernize/VERSION`).
+- The project's own gates run `bash omh/tools/check-attribution.sh` — it is what stops the day an
+  agent claims a commit. On a history that already carries one, scope it to the adoption point:
+  `bash omh/tools/check-attribution.sh --since <adoption-sha>`.
 
 ## 10. Init log
 
