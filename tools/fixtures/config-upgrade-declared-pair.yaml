@@ -3,8 +3,8 @@ omh: v3
 harness: upgrade
 project: fixture-upgrade-declared-pair
 roles:
-  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
+  A: { provider: zai-anthropic, model: glm-5.4, type: planner }
   B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
-  R: { provider: kimi, model: kimi-k2.7-code, type: reviewer }
-  V: { provider: kimi, model: kimi-k2.7-code, type: verifier }
+  R: { provider: kimi, model: kimi-k3.2-flash, type: reviewer }
+  V: { provider: kimi, model: kimi-k3.2-flash, type: verifier }
 independence: R-B, V-B, V-R

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Role** | R · `kimi` · kimi-k2.7-code · 2026-11-20 — pass 2 (same model as pass 1 by design) |
+| **Role** | R · `kimi` · kimi-k3.2-flash · 2026-11-20 — pass 2 (same model as pass 1 by design) |
 | **Governing design** | `notes/design-upg-1.md` |
 | **Census** | `notes/parity-census-upg-1.md` |
 | **Plan** | `notes/plan-upg-1-excerpt.md` |

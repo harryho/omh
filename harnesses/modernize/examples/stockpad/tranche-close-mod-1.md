@@ -7,7 +7,7 @@ The human close gate approves this record; the loop then returns to M0.
 
 | | |
 |---|---|
-| **Role** | Orchestrator · `zai-anthropic` · glm-5.3 · 2026-11-18 (assembly) |
+| **Role** | Orchestrator · `zai-anthropic` · glm-5.4 · 2026-11-18 (assembly) |
 | **Tranche** | MOD-1 — pricing floor (L0 + L1 + L2 + L7) |
 | **Note** | rev 2 · R pass 1: FAIL, then PASS on amendment · R pass 2: PASS · V: PASS |
 | **Branch** | `tranche/mod-1` merged to `main` at 4f1c7a2 |

@@ -5,7 +5,7 @@
 | **Milestone** | LL-1 — ledger core + manual entry + categories |
 | **Spec** | `SPEC-LL-1-ledger-and-entries.md` (status at review: Draft) |
 | **Plan** | `plans/LL-1-plan-excerpt.md` (P2.5 pass, 26 Oct) |
-| **Reviewer** | C · `minimax-anthropic` · MiniMax-M3[1m] |
+| **Reviewer** | C · `minimax-anthropic` · MiniMax-M4 |
 | **Implementer** | B — `zai-anthropic` · glm-5.3-flash (scheduled) |
 | **Date** | 26 Oct 2026 (fictional) |
 | **Verdict** | **PASS** (after S1 fixed in place) |

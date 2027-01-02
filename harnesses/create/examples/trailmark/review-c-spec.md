@@ -10,7 +10,7 @@ acceptance criterion is missing; the spec returns to G5.
 
 | | |
 |---|---|
-| **Author** | C · `kimi` · kimi-k2.7-code · 22 Nov 2026 (fictional) |
+| **Author** | C · `kimi` · kimi-k3.2-flash · 22 Nov 2026 (fictional) |
 | **Milestone** | v1 — trailmark genesis (spec round 1) |
 | **Round** | spec review (G5.5) — round 1 |
 | **Spec** | `spec-v1.md` (status at review: Draft) |

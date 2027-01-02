@@ -8,13 +8,13 @@ different models from B's, so no builder ever grades its own homework.
 ## Presets
 
 Three presets ship with omh (owner-confirmed 7 Nov 2026; rows amended 13 Nov 2026). Every
-provider/model pair below was checked against the runtime's routing catalog on 13 Nov 2026.
+provider/model pair below was checked against the runtime's routing catalog on 2 Jan 2027.
 Override any single role after choosing a preset.
 
 | Preset | A architect | B builder | C spec-review | D code-review | E tester |
 |---|---|---|---|---|---|
-| **max-diversity** | `zai-anthropic` · glm-5.3 | `zai-anthropic` · glm-5.3-flash | `minimax-anthropic` · MiniMax-M3[1m] | `kimi` · kimi-k2.7-code | `minimax-anthropic` · MiniMax-M3.1-Flash |
-| **balanced** | `zai-anthropic` · glm-5.3 | `zai-anthropic` · glm-5.3-flash | `mimo` · mimo-v2.6-pro | `minimax-anthropic` · MiniMax-M3[1m] | `minimax-anthropic` · MiniMax-M3.1-Flash |
+| **max-diversity** | `zai-anthropic` · glm-5.4 | `zai-anthropic` · glm-5.3-flash | `minimax-anthropic` · MiniMax-M4 | `kimi` · kimi-k3.2-flash | `minimax-anthropic` · MiniMax-M3.1-Flash |
+| **balanced** | `zai-anthropic` · glm-5.4 | `zai-anthropic` · glm-5.3-flash | `mimo` · mimo-v2.6-pro | `minimax-anthropic` · MiniMax-M4 | `minimax-anthropic` · MiniMax-M3.1-Flash |
 | **budget** | `zai-anthropic` · glm-5.3-flash | `zai-anthropic` · glm-5.3-flash | `minimax-anthropic` · MiniMax-M3.1-Flash | `mimo` · mimo-v2.6-flash | `minimax-anthropic` · MiniMax-M3.1-Flash |
 
 Preset logic: **max-diversity** — five distinct models, maximum independence, for parity-critical
@@ -69,9 +69,9 @@ Warnings exist to be read: a project that accepts a warning records it in the de
 Catalogs change; presets are config data, not code. The validator deliberately does **not** check
 route availability — that is the launch layer's job, at launch time. If a preset route is
 unavailable, the launch layer reports which pair failed, and init offers the alternate pool:
-`kimi` · kimi-k3 / kimi-k2.7-code, `zai-anthropic` · glm-5.3 / glm-5.3-flash,
-`minimax-anthropic` · MiniMax-M3[1m] / MiniMax-M3.1-Flash, `mimo` · mimo-v2.6-flash /
-mimo-v2.6-pro, `deepseek-anthropic` · deepseek-flash[1m] / deepseek-v4-pro. Each model sits on
+`kimi` · kimi-k3.1-pro / kimi-k3.2-flash, `zai-anthropic` · glm-5.4 / glm-5.3-flash,
+`minimax-anthropic` · MiniMax-M4 / MiniMax-M3.1-Flash, `mimo` · mimo-v2.6-flash /
+mimo-v2.6-pro, `deepseek-anthropic` · deepseek-flash / deepseek-v4-pro. Each model sits on
 its own vendor's endpoint — an aggregator route is not a vendor route, and a model id that
 exists on one route may not exist on another. A failing route is answered by correcting the
 config to a catalog pair the runtime actually offers and relaunching — never by substituting

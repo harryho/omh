@@ -46,11 +46,11 @@ Available providers/models on this runtime (verify at launch; catalogs change):
 
 | Provider | Models |
 |---|---|
-| `zai-anthropic` | glm-5.3, glm-5.3-flash |
-| `kimi` | kimi-k3, kimi-k2.7-code |
-| `minimax-anthropic` | MiniMax-M3[1m], MiniMax-M3.1-Flash |
+| `zai-anthropic` | glm-5.4, glm-5.4, glm-5.3-flash |
+| `kimi` | kimi-k3.1-pro, kimi-k3.2-flash |
+| `minimax-anthropic` | MiniMax-M4, MiniMax-M4, MiniMax-M3.1-Flash |
 | `mimo` | mimo-v2.6-flash, mimo-v2.6-pro |
-| `deepseek-anthropic` | deepseek-flash[1m], deepseek-v4-pro |
+| `deepseek-anthropic` | deepseek-flash, deepseek-v4-pro |
 | `openrouter-anthropic` | nvidia/nemotron-3-ultra-550b-a55b:free — an aggregator route, not a vendor route: usable when a vendor seat is needed, never the first choice for a control role |
 
 ## Ledger stamping
@@ -58,7 +58,7 @@ Available providers/models on this runtime (verify at launch; catalogs change):
 Every produced document header records role + provider + model + date:
 
 ```markdown
-| **Author** | R · `kimi` · kimi-k2.7-code · 2026-11-14 |
+| **Author** | R · `kimi` · kimi-k3.2-flash · 2026-11-14 |
 ```
 
 The stamp names the model the config route names. A role whose first line reports a different

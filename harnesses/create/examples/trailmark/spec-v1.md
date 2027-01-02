@@ -14,7 +14,7 @@ that round 1 lacked.
 
 | | |
 |---|---|
-| **Author** | A · `zai-anthropic` · glm-5.3 · 22 Nov 2026 (fictional) |
+| **Author** | A · `zai-anthropic` · glm-5.4 · 22 Nov 2026 (fictional) |
 | **Decision record** | `decision-record.md` — DR-1..DR-3 bound before this spec exists |
 | **Plan reference** | `plan-m1-repo-birth.md` (written after this spec reaches Ready) |
 | **Status** | **Ready** — C round-2 PASS, 22 Nov 2026 (fictional) |

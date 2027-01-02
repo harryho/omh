@@ -8,7 +8,7 @@ dropped and the scope was itemized to exact files (see review-r1-plan-mod-1.md).
 
 | | |
 |---|---|
-| **Role** | A · `zai-anthropic` · glm-5.3 · 2026-11-17 (rev 2) |
+| **Role** | A · `zai-anthropic` · glm-5.4 · 2026-11-17 (rev 2) |
 | **Tranche** | MOD-1 — first rung of the ladder: make the tree verifiable |
 | **Rungs** | L0 (verify command) + L1 (NAV oracle pins) + L2 (CSV round-trip) + L7 (count gates) |
 | **Direction decision** | 2026-11-17, Harry H. — pin the pricing floor first; the UI and the benchmarks are explicitly out of scope; no finding gets fixed this tranche |

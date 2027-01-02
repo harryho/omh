@@ -14,12 +14,12 @@
 
 | Stage | Role · model | Verdict | Evidence |
 |---|---|---|---|
-| Plan | A · glm-5.3 | written, rev 2 after R pass 1 FAIL | `plan-upg-1-excerpt.md` |
-| Plan review (P3.5) | R · kimi-k2.7-code | round 1 **FAIL** → round 2 **PASS** (same file, dated sections) | `review-r1-plan-upg-1.md` |
+| Plan | A · glm-5.4 | written, rev 2 after R pass 1 FAIL | `plan-upg-1-excerpt.md` |
+| Plan review (P3.5) | R · kimi-k3.2-flash | round 1 **FAIL** → round 2 **PASS** (same file, dated sections) | `review-r1-plan-upg-1.md` |
 | Build | B · glm-5.3-flash | complete, 3 commits | `f8a2c01` |
 | Footprint audit (P5a) | machine | MATCH | `footprint-audit-upg-1.md` |
 | Smoke + probes (P5b) | B · glm-5.3-flash | all PASS | `smoke-evidence-upg-1.md` |
-| Diff review (P6) | R · kimi-k2.7-code | PASS-WITH-DEVIATIONS (1 minor, logged) | `review-r2-diff-upg-1.md` |
+| Diff review (P6) | R · kimi-k3.2-flash | PASS-WITH-DEVIATIONS (1 minor, logged) | `review-r2-diff-upg-1.md` |
 | Independent verify (P6) | V · MiniMax-M3.1-Flash | PASS (blind) | `verify-report-upg-1.md` |
 
 Route record: V launched on `mimo` · mimo-v2.6-flash; failed twice; substitute

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Role** | A · `zai-anthropic` · glm-5.3 · 2026-11-20 |
+| **Role** | A · `zai-anthropic` · glm-5.4 · 2026-11-20 |
 | **Original** | StockPlot @ `2c41f77` (WinForms, .NET Framework 4.8) |
 | **Target** | .NET Framework 4.8 → .NET 10 (`net10.0-windows`) |
 | **Status** | Approved at the `spec` gate 2026-11-20 |

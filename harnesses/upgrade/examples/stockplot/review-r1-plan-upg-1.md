@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Role** | R · `kimi` · kimi-k2.7-code · 2026-11-20 |
+| **Role** | R · `kimi` · kimi-k3.2-flash · 2026-11-20 |
 | **Governing design** | `notes/design-upg-1.md` |
 | **Governing census** | `notes/parity-census-upg-1.md` |
 | **Plan reviewed** | `notes/plan-upg-1-excerpt.md` (draft of 2026-11-20) |
@@ -62,7 +62,7 @@ None.
 
 | | |
 |---|---|
-| **Role** | R · `kimi` · kimi-k2.7-code · 2026-11-20 |
+| **Role** | R · `kimi` · kimi-k3.2-flash · 2026-11-20 |
 
 A revised the plan: csproj now declares the K-1 `Content` include and the K-2 `Reference`
 (input-carrying entries present in the footprint), and the mapping table gained K-1/K-2

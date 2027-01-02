@@ -8,7 +8,7 @@
 > **Excerpt — Tasks 3–6 omitted from this example file.** The real plan had six tasks; two are
 > shown to demonstrate shape: complete content per step, test-first, commit per task.
 
-**Author** — A · `zai-anthropic` · glm-5.3 · 26 Oct 2026
+**Author** — A · `zai-anthropic` · glm-5.4 · 26 Oct 2026
 
 ## Global constraints
 

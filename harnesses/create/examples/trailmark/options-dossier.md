@@ -11,7 +11,7 @@ stack binds here: candidates name stacks, only the decision gate binds.
 
 | | |
 |---|---|
-| **Author** | A (synthesis) · `zai-anthropic` · glm-5.3 · 22 Nov 2026 (fictional) |
+| **Author** | A (synthesis) · `zai-anthropic` · glm-5.4 · 22 Nov 2026 (fictional) |
 | **Options** | 3 — O1, O2, O3; +O3′ after the E7 rework |
 | **Divergence axis** | architecture pattern + spine: on-device single process vs request-response vs event-driven |
 | **Intent brief** | `intent-brief.md` — the only intake the options were authored on |

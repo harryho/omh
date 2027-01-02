@@ -4,8 +4,8 @@ omh: v2
 harness: rewrite
 project: fixture-legacy-valid
 roles:
-  A: { provider: zai-anthropic, model: glm-5.3 }
+  A: { provider: zai-anthropic, model: glm-5.4 }
   B: { provider: zai-anthropic, model: glm-5.3-flash }
-  C: { provider: minimax-anthropic, model: MiniMax-M3[1m] }
-  D: { provider: kimi, model: kimi-k2.7-code }
+  C: { provider: minimax-anthropic, model: MiniMax-M4 }
+  D: { provider: kimi, model: kimi-k3.2-flash }
   E: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash }

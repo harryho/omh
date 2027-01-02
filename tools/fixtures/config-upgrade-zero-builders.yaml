@@ -3,6 +3,6 @@ omh: v3
 harness: upgrade
 project: fixture-upgrade-zero-builders
 roles:
-  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
-  R: { provider: kimi, model: kimi-k2.7-code, type: reviewer }
+  A: { provider: zai-anthropic, model: glm-5.4, type: planner }
+  R: { provider: kimi, model: kimi-k3.2-flash, type: reviewer }
   V: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash, type: verifier }

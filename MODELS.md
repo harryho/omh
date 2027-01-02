@@ -48,9 +48,9 @@ Warnings exist to be read: a project that accepts a warning records it in the de
 Catalogs change; presets are config data, not code. The validator deliberately does **not** check
 route availability — that is the launch layer's job, at launch time. If a preset route is
 unavailable, the launch layer reports which pair failed, and init offers the alternate pool:
-`kimi` · kimi-k3 / kimi-k2.7-code, `zai-anthropic` · glm-5.3 / glm-5.3-flash,
-`minimax-anthropic` · MiniMax-M3[1m] / MiniMax-M3.1-Flash, `mimo` · mimo-v2.6-flash /
-mimo-v2.6-pro, `deepseek-anthropic` · deepseek-flash[1m] / deepseek-v4-pro. Each model sits on
+`kimi` · kimi-k3.1-pro / kimi-k3.2-flash, `zai-anthropic` · glm-5.4 / glm-5.3-flash,
+`minimax-anthropic` · MiniMax-M4 / MiniMax-M3.1-Flash, `mimo` · mimo-v2.6-flash /
+mimo-v2.6-pro, `deepseek-anthropic` · deepseek-flash / deepseek-v4-pro. Each model sits on
 its own vendor's endpoint — an aggregator route is not a vendor route, and a model id that
 exists on one route may not exist on another. A failing route is answered by correcting the
 config to a catalog pair the runtime actually offers and relaunching — never by substituting

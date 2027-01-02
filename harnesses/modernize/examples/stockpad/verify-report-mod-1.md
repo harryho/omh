@@ -7,7 +7,7 @@ acceptance criteria and the command block — nothing else.
 
 | | |
 |---|---|
-| **Role** | V · `kimi` · kimi-k2.7-code · 2026-11-18 |
+| **Role** | V · `kimi` · kimi-k3.2-flash · 2026-11-18 |
 | **Machine** | repo clone at `tranche/mod-1`; JDK 17; warm build |
 
 ## Blind-protocol statement

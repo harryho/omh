@@ -42,7 +42,7 @@ their model lists (in the owner's dotfiles, `agents/config/dsh/cordis.patch.yml`
 profile at `~/.dsh/profiles/<profile>/cordis.patch.yml`). Two facts the catalog settles:
 
 - A model id exists **per provider**. `deepseek-v4.1-flash` is not on `deepseek-anthropic` —
-  that vendor's own route carries `deepseek-flash[1m]`. A model id that exists on one vendor's
+  that vendor's own route carries `deepseek-flash`. A model id that exists on one vendor's
   route may not exist on another's.
 - Modality is declared per model entry. Some ids accept text + image, others are text-only.
 
@@ -54,7 +54,7 @@ preset row is config data, so a vanished route is a config edit, not a code chan
 Every document a role produces opens with a header row:
 
 ```markdown
-| **Author** | C · `minimax-anthropic` · MiniMax-M3[1m] · 7 Nov 2026 |
+| **Author** | C · `minimax-anthropic` · MiniMax-M4 · 7 Nov 2026 |
 ```
 
 The provider/model in the stamp are the launch override the config named, and the role's own

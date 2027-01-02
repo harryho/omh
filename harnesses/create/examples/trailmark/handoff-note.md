@@ -8,7 +8,7 @@ belongs to enhance, continued under ledger discipline instead of starting over.
 
 | | |
 |---|---|
-| **Author** | A · `zai-anthropic` · glm-5.3 · 22 Nov 2026 (fictional) |
+| **Author** | A · `zai-anthropic` · glm-5.4 · 22 Nov 2026 (fictional) |
 | **Project** | trailmark — graduated at v1, 22 Nov 2026 (fictional) |
 | **Sources** | final inventory (close-note-v1.md, inventory update) · close note · decision record |
 

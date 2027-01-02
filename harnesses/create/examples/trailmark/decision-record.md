@@ -8,7 +8,7 @@ ranking was O1 first (two of three jurors); the human overwrote it with a compos
 
 | | |
 |---|---|
-| **Author** | Orchestrator (records) · `zai-anthropic` · glm-5.3 · 22 Nov 2026 (fictional) |
+| **Author** | Orchestrator (records) · `zai-anthropic` · glm-5.4 · 22 Nov 2026 (fictional) |
 | **Decided by** | the human — by law |
 | **Jury verdict (advisory)** | O1 first (J1, J3); J2 ranked O2 first; O3′ landed mid-field after the E7 rework |
 | **Date** | 22 Nov 2026 (fictional) |

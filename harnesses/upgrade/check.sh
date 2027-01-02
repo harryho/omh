@@ -106,9 +106,9 @@ vout=$(bash tools/validate-config.sh "$R/templates/omh.config.yaml" 2>&1)
 printf '%s' "$vout" | grep -q '^WARNING:' && { say "FAIL ac4c: config template validates with warnings:"; say "$vout"; fail=1; }
 
 # --- AC-4d: preset rows byte-equal to upgrade MODELS.md ---
-grep -qF '| **max-diversity** | `zai-anthropic` · glm-5.3 | `zai-anthropic` · glm-5.3-flash | `kimi` · kimi-k2.7-code | `minimax-anthropic` · MiniMax-M3.1-Flash |' "$R/MODELS.md" \
+grep -qF '| **max-diversity** | `zai-anthropic` · glm-5.4 | `zai-anthropic` · glm-5.3-flash | `kimi` · kimi-k3.2-flash | `minimax-anthropic` · MiniMax-M3.1-Flash |' "$R/MODELS.md" \
   || bad "ac4d: max-diversity row drifts"
-grep -qF '| **balanced** | `zai-anthropic` · glm-5.3 | `zai-anthropic` · glm-5.3-flash | `mimo` · mimo-v2.6-pro | `kimi` · kimi-k2.7-code |' "$R/MODELS.md" \
+grep -qF '| **balanced** | `zai-anthropic` · glm-5.4 | `zai-anthropic` · glm-5.3-flash | `mimo` · mimo-v2.6-pro | `kimi` · kimi-k3.2-flash |' "$R/MODELS.md" \
   || bad "ac4d: balanced row drifts"
 grep -qF '| **budget** | `zai-anthropic` · glm-5.3-flash | `zai-anthropic` · glm-5.3-flash | `mimo` · mimo-v2.6-flash | `minimax-anthropic` · MiniMax-M3.1-Flash |' "$R/MODELS.md" \
   || bad "ac4d: budget row drifts"

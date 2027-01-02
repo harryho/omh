@@ -8,7 +8,7 @@ provenance — a number without them is a rumour with a decimal point.
 
 | | |
 |---|---|
-| **Role** | A · `zai-anthropic` · glm-5.3 · 2026-11-18 |
+| **Role** | A · `zai-anthropic` · glm-5.4 · 2026-11-18 |
 | **Ledger location** | notes/baseline/ |
 | **Verify command** | `./mvnw -q test` — budget 10 s |
 

@@ -11,7 +11,7 @@ no-references path.
 
 | | |
 |---|---|
-| **Author** | A · `zai-anthropic` · glm-5.3 · 22 Nov 2026 (fictional) |
+| **Author** | A · `zai-anthropic` · glm-5.4 · 22 Nov 2026 (fictional) |
 | **Project** | trailmark |
 | **Status** | **Confirmed at the `intent` gate** 22 Nov 2026 (fictional) |
 | **Gate** | `intent` — default human |

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Role** | A · `zai-anthropic` · glm-5.3 · 2026-11-20 |
+| **Role** | A · `zai-anthropic` · glm-5.4 · 2026-11-20 |
 | **Governing design** | `notes/design-upg-1.md` (binding) |
 | **Governing census** | `notes/parity-census-upg-1.md` — rows cited below |
 | **Inputs read** | design, census, spike clone, original repo @ `2c41f77` |

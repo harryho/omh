@@ -4,7 +4,7 @@
 |---|---|
 | **Milestone** | LL-1 — ledger core + manual entry + categories |
 | **Plan reference** | `plans/LL-1-plan-excerpt.md` (excerpt) |
-| **Author** | A · `zai-anthropic` · glm-5.3 · 25 Oct 2026 |
+| **Author** | A · `zai-anthropic` · glm-5.4 · 25 Oct 2026 |
 | **Status** | **Shipped** 2 Nov 2026 (fictional dates) |
 | **Depends on** | nothing (first milestone) |
 

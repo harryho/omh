@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Author** | A · `zai-anthropic` · glm-5.3 · 22 Nov 2026 (fictional) |
+| **Author** | A · `zai-anthropic` · glm-5.4 · 22 Nov 2026 (fictional) |
 | **Milestone** | M1 — repo birth |
 
 > **Approval:** 22 Nov 2026 (fictional) — approved by the human; no build before this line is filled

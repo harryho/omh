@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-11-20 |
-| **Author** | A · `zai-anthropic` · glm-5.3 · 2026-11-20 |
+| **Author** | A · `zai-anthropic` · glm-5.4 · 2026-11-20 |
 | **Status** | Approved at the `spec` gate 2026-11-20 (human) |
 | **Original** | StockPlot — WinForms charting desktop app, .NET Framework 4.8; 88 tracked `.cs`, compile list 61 |
 | **Work location** | clone at `upgrade/`, branch `dotnet10`; original repo untouched |
@@ -73,9 +73,9 @@ dead and recorded); CI; automated tests where none exist. Each is a possible fol
 | Role | Context | Provider · Model | Produces |
 |---|---|---|---|
 | Orchestrator | lead | lead session | gate records, escalations, close-note assembly; authors nothing analytical |
-| A · Planner | fresh agent | `zai-anthropic` · glm-5.3 | design, census, plan |
+| A · Planner | fresh agent | `zai-anthropic` · glm-5.4 | design, census, plan |
 | B · Builder | fresh agent | `zai-anthropic` · glm-5.3-flash | commits in `upgrade/`, smoke + probe evidence |
-| R · Reviewer | fresh agent, two passes | `kimi` · kimi-k2.7-code | plan-review verdict, diff-review verdict |
+| R · Reviewer | fresh agent, two passes | `kimi` · kimi-k3.2-flash | plan-review verdict, diff-review verdict |
 | V · Verifier | fresh agent | `minimax-anthropic` · MiniMax-M3.1-Flash | blind verify report (AC list + commands only) |
 
 Independence: R and V each differ from B (validator error); V differs from R (declared pair).

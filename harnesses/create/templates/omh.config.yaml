@@ -22,14 +22,14 @@ escalations:                   # hard stops in every mode; edit only with a date
   - contradictory-intent       # E9 — constraints that cannot coexist stop at the intent gate
 preset: balanced               # model preset: max-diversity | balanced | budget (harness MODELS.md)
 roles:                         # one line per role — validate-config.sh parses exactly this shape
-  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
+  A: { provider: zai-anthropic, model: glm-5.4, type: planner }
   B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
-  C: { provider: kimi, model: kimi-k2.7-code, type: reviewer }
+  C: { provider: kimi, model: kimi-k3.2-flash, type: reviewer }
   D: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash, type: reviewer }
   E: { provider: mimo, model: mimo-v2.6-pro, type: verifier }
   J1: { provider: deepseek-anthropic, model: deepseek-v4-pro, type: reviewer }
-  J2: { provider: kimi, model: kimi-k3, type: reviewer }
-  J3: { provider: deepseek-anthropic, model: deepseek-flash[1m], type: reviewer }
+  J2: { provider: kimi, model: kimi-k3.1-pro, type: reviewer }
+  J3: { provider: deepseek-anthropic, model: deepseek-flash, type: reviewer }
 verification: []               # pinned at first planning (G6) — the stack is earned at the decision gate, not at init
 ledger: true                   # stamp role + provider + model in every produced doc header
 binding_check: stop           # stop | warn — a role answering on a model other than its config line: stop halts the role before its work is used; warn lets it run but stamps the mismatch and records it as a deviation

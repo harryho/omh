@@ -10,7 +10,7 @@ definition-of-v1 criteria walked, so the project graduates.
 
 | | |
 |---|---|
-| **Author** | A · `zai-anthropic` · glm-5.3 · 22 Nov 2026 (fictional) |
+| **Author** | A · `zai-anthropic` · glm-5.4 · 22 Nov 2026 (fictional) |
 | **Milestone** | v1 — trailmark genesis complete (M1 repo birth + build milestones to first usable release) |
 | **Spec** | `spec-v1.md` → status **Shipped** 22 Nov 2026 (fictional) |
 | **Plan** | `plan-m1-repo-birth.md` (+ build-milestone plans to v1) |

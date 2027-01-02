@@ -9,7 +9,7 @@ specified.
 
 | | |
 |---|---|
-| **Author** | C · `kimi` · kimi-k2.7-code · 22 Nov 2026 (fictional) |
+| **Author** | C · `kimi` · kimi-k3.2-flash · 22 Nov 2026 (fictional) |
 | **Milestone** | v1 — trailmark genesis (spec round 2) |
 | **Round** | spec review (G5.5) — round 2, after one fix + re-review round |
 | **Spec** | `spec-v1.md` (status at review: Draft, revised after round-1 FAIL) |

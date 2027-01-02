@@ -27,9 +27,9 @@ escalations:                  # hard stops in every mode; edit only with a dated
   - parity-gap-outside-census
 preset: max-diversity
 roles:
-  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
+  A: { provider: zai-anthropic, model: glm-5.4, type: planner }
   B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
-  R: { provider: kimi, model: kimi-k2.7-code, type: reviewer }
+  R: { provider: kimi, model: kimi-k3.2-flash, type: reviewer }
   V: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash, type: verifier }
 independence: R-B, V-B, V-R   # three-vendor law — hard pairs, validator-enforced
 verification:

@@ -8,7 +8,7 @@ removed. "Is this a bug?" is the human's call — B pins and asks, never fixes i
 
 | | |
 |---|---|
-| **Role** | A · `zai-anthropic` · glm-5.3 · 2026-11-18 |
+| **Role** | A · `zai-anthropic` · glm-5.4 · 2026-11-18 |
 | **Rows** | 3 — resolved 0, deferred 3, fix-tranche 0 |
 
 | # | Finding (what happens) | Where met | Pinning test | Disposition | Why deferred | Date |

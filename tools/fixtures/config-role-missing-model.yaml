@@ -3,6 +3,6 @@ omh: v3
 harness: create
 project: fixture-role-missing-model
 roles:
-  A: { provider: zai-anthropic, model: glm-5.3, type: planner }
+  A: { provider: zai-anthropic, model: glm-5.4, type: planner }
   B: { provider: zai-anthropic, model: glm-5.3-flash, type: builder }
   C: { provider: kimi, type: reviewer }

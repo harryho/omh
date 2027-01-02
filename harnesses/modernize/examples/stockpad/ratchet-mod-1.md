@@ -10,7 +10,7 @@ A ratchet is a number chosen because its rise means rot. Two rules only, and the
 
 | | |
 |---|---|
-| **Role** | A · `zai-anthropic` · glm-5.3 · 2026-11-18 |
+| **Role** | A · `zai-anthropic` · glm-5.4 · 2026-11-18 |
 
 | Ratchet | What it counts | Floor (may not rise above) | First recorded | Acceptances (date · who · why) |
 |---|---|---|---|---|

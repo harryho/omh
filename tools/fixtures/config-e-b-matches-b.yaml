@@ -6,7 +6,7 @@ harness: rewrite
 project: fixture-e-b
 preset: budget
 roles:
-  A: { provider: zai-anthropic, model: glm-5.3 }
+  A: { provider: zai-anthropic, model: glm-5.4 }
   B: { provider: zai-anthropic, model: glm-5.3-flash }
   C: { provider: minimax-anthropic, model: MiniMax-M3.1-Flash }
   D: { provider: mimo, model: mimo-v2.6-flash }
