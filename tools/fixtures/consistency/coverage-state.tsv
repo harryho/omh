@@ -18,3 +18,7 @@ replay-parser	2027-01-01	ebe2e0c
 config-validator	2027-01-01	ebe2e0c
 consistency-gate	2027-01-01	ebe2e0c
 family-gate	2027-01-01	ebe2e0c
+replay-parser	2027-01-02	0943621
+config-validator	2027-01-02	0943621
+consistency-gate	2027-01-02	0943621
+family-gate	2027-01-02	0943621
